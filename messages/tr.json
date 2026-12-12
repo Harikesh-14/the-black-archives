@@ -86,5 +86,70 @@
       "copyright": "BAĞIMSIZ SORUŞTURMA AĞI / 2026",
       "status": "BAĞLANTI SONLANDIRILDI."
     }
+  },
+  "LanguageSwitcher": {
+    "heading": "BİR DİL SEÇİN"
+  },
+  "InvestigationsPage": {
+    "breadcrumb": "SORUŞTURMALAR",
+    "networkStatus": "ARŞİV AĞI ÇEVRİMİÇİ",
+    "eyebrow": "İSTİHBARAT OPERASYONLARI / DİZİN",
+    "heading": {
+      "line1": "SORUŞTURMA",
+      "line2": "DİZİNİ."
+    },
+    "description": "Belgelenmiş anomalilerin, yakalanan iletilerin ve çözülememiş istihbarat kayıtlarının dizini. Kanıtları incelemek ve gizli kalanları ortaya çıkarmak için bir soruşturma seçin.",
+    "metadata": {
+      "directory": "DİZİN TÜRÜ",
+      "classification": "ERİŞİM SINIFLANDIRMASI",
+      "archive": "ARŞİV REFERANSI"
+    },
+    "directory": {
+      "eyebrow": "ARŞİV / DOSYA DİZİNİ",
+      "heading": "Mevcut soruşturmalar",
+      "recordCount": "01 / KAYITLI DOSYA"
+    },
+    "case": {
+      "classification": "GİZLİ",
+      "description": "Kimliği belirlenemeyen bir iletim, kullanılmayan bir frekansta yakalandı. Kaynağı bilinmiyor, içeriği parçalı ve mevcut kayıtlar sinyalin ilk tespit edilenden çok daha fazlasını içerdiğine işaret ediyor.",
+      "open": "SORUŞTURMAYI AÇ",
+      "visualLabel": "SİNYAL ANALİZİ / ŞEKİL 001",
+      "recordDetails": "SORUŞTURMA PARAMETRELERİ",
+      "difficulty": "ZORLUK",
+      "type": "SORUŞTURMA TÜRÜ",
+      "reference": "DOSYA REFERANSI",
+      "access": "ERİŞİM DURUMU",
+      "accessValue": "ERİŞİME AÇIK"
+    },
+    "protocol": {
+      "eyebrow": "SORUŞTURMA ÇERÇEVESİ",
+      "heading": {
+        "line1": "GÖZLEMLE.",
+        "line2": "ARAŞTIR. DOĞRULA."
+      },
+      "description": "Her soruşturma dikkatli bir inceleme gerektirir. Kanıtlar farklı kayıtlar, formatlar ve kaynaklar arasında dağılmış olabilir. İlerleme; gözleme, akıl yürütmeye ve görünürde bağlantısız bulguları bir araya getirmeye bağlıdır.",
+      "steps": {
+        "evidence": {
+          "title": "Kanıtları incele",
+          "description": "Belgeleri, dosyaları, fotoğrafları, kayıtları ve yakalanan iletileri inceleyin."
+        },
+        "analysis": {
+          "title": "Bağlantıları belirle",
+          "description": "Örüntüleri tanıyın, ilgili bilgileri çıkarın ve bağımsız bulguları ilişkilendirin."
+        },
+        "decoding": {
+          "title": "Bulguları çözümle",
+          "description": "Gizli bilgileri ortaya çıkarmak ve bilinmeyenleri çözmek için analitik düşünme yöntemlerini kullanın."
+        },
+        "verification": {
+          "title": "Sonuçları doğrula",
+          "description": "Bulgularınızı gönderin, keşiflerinizi doğrulayın ve soruşturmada ilerleyin."
+        }
+      }
+    },
+    "footer": {
+      "copyright": "THE BLACK ARCHIVES / TÜM KAYITLAR SAKLIDIR",
+      "status": "SİSTEM ÇALIŞIR DURUMDA"
+    }
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { Check, ChevronDown, Languages } from "lucide-react";
@@ -27,6 +27,8 @@ export default function LanguageSwitcher() {
   const currentLanguage = languages.find(
     (language) => language.code === currentLocale
   );
+
+  const t = useTranslations("LanguageSwitcher")
 
   return (
     <div className="relative">
@@ -59,7 +61,7 @@ export default function LanguageSwitcher() {
 
           <div className="absolute right-0 top-full z-50 mt-2 w-48 border border-[#86B98A]/25 bg-[#101411] p-2 shadow-xl">
             <p className="px-3 py-2 font-mono text-[8px] tracking-[0.2em] text-[#69766C]">
-              SELECT LANGUAGE
+              {t("heading")}
             </p>
 
             <div className="border-t border-[#86B98A]/10 pt-2">

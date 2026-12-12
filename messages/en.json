@@ -86,5 +86,70 @@
       "copyright": "INDEPENDENT INVESTIGATION NETWORK / 2026",
       "status": "CONNECTION TERMINATED."
     }
+  },
+  "LanguageSwitcher": {
+    "heading": "SELECT A LANGUAGE"
+  },
+  "InvestigationsPage": {
+    "breadcrumb": "INVESTIGATIONS",
+    "networkStatus": "ARCHIVE NETWORK ONLINE",
+    "eyebrow": "INTELLIGENCE OPERATIONS / DIRECTORY",
+    "heading": {
+      "line1": "INVESTIGATION",
+      "line2": "INDEX."
+    },
+    "description": "A directory of documented anomalies, intercepted transmissions, and unresolved intelligence records. Select an investigation to examine its evidence and uncover what remains concealed.",
+    "metadata": {
+      "directory": "DIRECTORY TYPE",
+      "classification": "ACCESS CLASSIFICATION",
+      "archive": "ARCHIVE REFERENCE"
+    },
+    "directory": {
+      "eyebrow": "ARCHIVE / CASE DIRECTORY",
+      "heading": "Available investigations",
+      "recordCount": "01 / REGISTERED RECORDS"
+    },
+    "case": {
+      "classification": "CLASSIFIED",
+      "description": "An unidentified transmission was intercepted across a dormant frequency. Its origin remains unknown, its contents are fragmented, and the available records suggest that the signal contains more than initially detected.",
+      "open": "OPEN INVESTIGATION",
+      "visualLabel": "SIGNAL ANALYSIS / FIG. 001",
+      "recordDetails": "INVESTIGATION PARAMETERS",
+      "difficulty": "DIFFICULTY",
+      "type": "INVESTIGATION TYPE",
+      "reference": "CASE REFERENCE",
+      "access": "ACCESS STATUS",
+      "accessValue": "AVAILABLE"
+    },
+    "protocol": {
+      "eyebrow": "INVESTIGATION FRAMEWORK",
+      "heading": {
+        "line1": "OBSERVE.",
+        "line2": "INVESTIGATE. VERIFY."
+      },
+      "description": "Every investigation requires careful examination. Evidence may be distributed across multiple records, formats, and sources. Progress depends on observation, reasoning, and connecting otherwise unrelated findings.",
+      "steps": {
+        "evidence": {
+          "title": "Examine evidence",
+          "description": "Inspect documents, files, photographs, recordings, and intercepted transmissions."
+        },
+        "analysis": {
+          "title": "Identify connections",
+          "description": "Recognize patterns, extract relevant information, and connect independent findings."
+        },
+        "decoding": {
+          "title": "Decode findings",
+          "description": "Apply analytical reasoning to uncover concealed information and resolve unknowns."
+        },
+        "verification": {
+          "title": "Verify conclusions",
+          "description": "Submit findings, validate discoveries, and progress through the investigation."
+        }
+      }
+    },
+    "footer": {
+      "copyright": "THE BLACK ARCHIVES / ALL RECORDS RESERVED",
+      "status": "SYSTEM OPERATIONAL"
+    }
   }
 }
