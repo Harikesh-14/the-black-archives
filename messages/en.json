@@ -1,0 +1,90 @@
+{
+  "HomePage": {
+    "navigation": {
+      "investigations": "INVESTIGATIONS",
+      "dossier": "DOSSIER",
+      "initialize": "INITIALIZE",
+      "tagline": "INTELLIGENCE / RESEARCH / OPERATIONS"
+    },
+    "hero": {
+      "networkStatus": "NETWORK STATUS: OPERATIONAL",
+      "eyebrow": "AN UNAUTHORIZED LOOK INTO THE UNKNOWN",
+      "headline": {
+        "line1": "NOT",
+        "line2": "EVERYTHING",
+        "line3": "CAN BE",
+        "line4": "DECODED."
+      },
+      "description": "Buried transmissions. Encrypted records. Digital anomalies. A growing network of investigations designed to challenge everything you think you know.",
+      "explore": "EXPLORE INVESTIGATIONS",
+      "clearance": "NO PRIOR CLEARANCE REQUIRED."
+    },
+    "signal": {
+      "title": "SIGNAL INTERCEPT",
+      "interceptedData": "INTERCEPTED DATA",
+      "source": "SOURCE: UNIDENTIFIED",
+      "receiving": "RECEIVING"
+    },
+    "infoStrip": {
+      "encryption": "ENCRYPTION IS NOT INVISIBILITY.",
+      "records": "RECORDS: CONTINUOUSLY EXPANDING"
+    },
+    "collections": {
+      "eyebrow": "SYSTEM DIRECTORY / 001",
+      "heading": "Investigation",
+      "headingAccent": "sectors.",
+      "description": "Multiple disciplines. Different methods. One objective: uncover what remains hidden.",
+      "module": "MODULE",
+      "department": "DEPARTMENT",
+      "systemModule": "SYSTEM MODULE",
+      "digitalForensics": {
+        "name": "Digital Forensics",
+        "description": "Examine digital artifacts, inspect metadata, recover fragmented information and trace what was left behind."
+      },
+      "cryptography": {
+        "name": "Cryptographic Operations",
+        "description": "Encrypted communications, cipher systems, concealed messages and the mathematics of secrecy."
+      },
+      "sigint": {
+        "name": "Signal Intelligence",
+        "description": "Investigate intercepted transmissions, hidden patterns, encoded signals and anomalous frequencies."
+      },
+      "tags": {
+        "metadata": "METADATA",
+        "fileAnalysis": "FILE ANALYSIS",
+        "recovery": "RECOVERY",
+        "ciphers": "CIPHERS",
+        "encryption": "ENCRYPTION",
+        "decryption": "DECRYPTION",
+        "signals": "SIGNALS",
+        "steganography": "STEGANOGRAPHY",
+        "analysis": "ANALYSIS"
+      }
+    },
+    "philosophy": {
+      "eyebrow": "CORE PROTOCOL",
+      "protocols": {
+        "observe": "PROTOCOL_001 / OBSERVE",
+        "investigate": "PROTOCOL_002 / INVESTIGATE",
+        "decode": "PROTOCOL_003 / DECODE",
+        "verify": "PROTOCOL_004 / VERIFY"
+      },
+      "headline": {
+        "line1": "Every signal has a source.",
+        "line2": "Every cipher has a key.",
+        "line3": "Every secret leaves a trace."
+      },
+      "description": "The Black Archives is an independent collection of interactive investigations. Explore digital evidence, examine encrypted information, uncover concealed data and challenge your ability to connect the unknown."
+    },
+    "cta": {
+      "eyebrow": "THE NETWORK IS WAITING",
+      "headline": "LOOK CLOSER.",
+      "description": "The information is out there. The question is whether you can find it.",
+      "button": "ACCESS THE DATABASE"
+    },
+    "footer": {
+      "copyright": "INDEPENDENT INVESTIGATION NETWORK / 2026",
+      "status": "CONNECTION TERMINATED."
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "HomePage": {
+    "navigation": {
+      "investigations": "SORUŞTURMALAR",
+      "dossier": "DOSYA",
+      "initialize": "BAŞLAT",
+      "tagline": "İSTİHBARAT / ARAŞTIRMA / OPERASYONLAR"
+    },
+    "hero": {
+      "networkStatus": "AĞ DURUMU: ÇALIŞIYOR",
+      "eyebrow": "BİLİNMEYENE YETKİSİZ BİR BAKIŞ",
+      "headline": {
+        "line1": "HER ŞEY",
+        "line2": "GÖRÜNDÜĞÜ",
+        "line3": "GİBİ",
+        "line4": "ÇÖZÜLEMEZ."
+      },
+      "description": "Gizlenmiş iletiler. Şifrelenmiş kayıtlar. Dijital anomaliler. Bildiğiniz her şeyi sorgulamak için tasarlanmış, giderek büyüyen bir soruşturma ağı.",
+      "explore": "SORUŞTURMALARI KEŞFET",
+      "clearance": "ÖNCEDEN İZİN GEREKMEZ."
+    },
+    "signal": {
+      "title": "SİNYAL YAKALAMA",
+      "interceptedData": "YAKALANAN VERİ",
+      "source": "KAYNAK: TANIMLANAMADI",
+      "receiving": "ALINIYOR"
+    },
+    "infoStrip": {
+      "encryption": "ŞİFRELEME, GÖRÜNMEZLİK DEMEK DEĞİLDİR.",
+      "records": "KAYITLAR: SÜREKLİ GENİŞLİYOR"
+    },
+    "collections": {
+      "eyebrow": "SİSTEM DİZİNİ / 001",
+      "heading": "Soruşturma",
+      "headingAccent": "alanları.",
+      "description": "Birden fazla disiplin. Farklı yöntemler. Tek bir amaç: gizli kalanı ortaya çıkarmak.",
+      "module": "MODÜL",
+      "department": "BİRİM",
+      "systemModule": "SİSTEM MODÜLÜ",
+      "digitalForensics": {
+        "name": "Dijital Adli Bilişim",
+        "description": "Dijital izleri inceleyin, meta verileri analiz edin, parçalanmış bilgileri kurtarın ve geride bırakılan izleri takip edin."
+      },
+      "cryptography": {
+        "name": "Kriptografik Operasyonlar",
+        "description": "Şifrelenmiş iletişimler, şifre sistemleri, gizli mesajlar ve gizliliğin matematiği."
+      },
+      "sigint": {
+        "name": "Sinyal İstihbaratı",
+        "description": "Yakalanan iletimleri, gizli örüntüleri, kodlanmış sinyalleri ve olağandışı frekansları araştırın."
+      },
+      "tags": {
+        "metadata": "META VERİ",
+        "fileAnalysis": "DOSYA ANALİZİ",
+        "recovery": "KURTARMA",
+        "ciphers": "ŞİFRELER",
+        "encryption": "ŞİFRELEME",
+        "decryption": "ŞİFRE ÇÖZME",
+        "signals": "SİNYALLER",
+        "steganography": "STEGANOGRAFİ",
+        "analysis": "ANALİZ"
+      }
+    },
+    "philosophy": {
+      "eyebrow": "TEMEL PROTOKOL",
+      "protocols": {
+        "observe": "PROTOKOL_001 / GÖZLEM",
+        "investigate": "PROTOKOL_002 / ARAŞTIRMA",
+        "decode": "PROTOKOL_003 / ÇÖZÜMLEME",
+        "verify": "PROTOKOL_004 / DOĞRULAMA"
+      },
+      "headline": {
+        "line1": "Her sinyalin bir kaynağı vardır.",
+        "line2": "Her şifrenin bir anahtarı vardır.",
+        "line3": "Her sır bir iz bırakır."
+      },
+      "description": "The Black Archives, etkileşimli soruşturmalardan oluşan bağımsız bir koleksiyondur. Dijital kanıtları keşfedin, şifrelenmiş bilgileri inceleyin, gizli verileri ortaya çıkarın ve bilinmeyenler arasındaki bağlantıları kurma yeteneğinizi sınayın."
+    },
+    "cta": {
+      "eyebrow": "AĞ SİZİ BEKLİYOR",
+      "headline": "DAHA YAKINDAN BAK.",
+      "description": "Bilgi her yerde. Asıl soru, onu bulup bulamayacağınız.",
+      "button": "VERİ TABANINA ERİŞ"
+    },
+    "footer": {
+      "copyright": "BAĞIMSIZ SORUŞTURMA AĞI / 2026",
+      "status": "BAĞLANTI SONLANDIRILDI."
+    }
+  }
+}
