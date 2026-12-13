@@ -45,7 +45,7 @@ export default function StageAccessGuard({
 
           <button
             onClick={() =>
-              router.replace("/investigations/signal-across-the-indus")
+              router.replace("/investigation/signal-across-the-indus")
             }
             className="mt-7 border border-[#86B98A]/30 px-5 py-3 text-[10px] tracking-widest text-[#86B98A] hover:bg-[#86B98A]/10"
           >

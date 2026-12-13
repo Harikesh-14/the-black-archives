@@ -83,11 +83,94 @@ export default function SignalAcrossTheIndusPage() {
             <span className="text-[#86B98A]">THE INDUS.</span>
           </h1>
 
-          <p className="mt-8 max-w-2xl text-sm leading-8 text-[#89968A]">
-            A mysterious transmission. An impossible timestamp. An
-            uncharted location. Investigate the evidence, uncover the
-            source, and determine what happened behind the signal.
-          </p>
+
+          <div className="mt-8 max-w-3xl space-y-6 text-sm leading-8 text-[#89968A]">
+            <p>
+              At 2:14 AM on a humid monsoon night near the western
+              border of Rajasthan, you are sitting in front of your
+              SDR when your screen suddenly picks up a strange signal
+              you have never heard before.
+            </p>
+
+            <p>
+              The signal comes from a restricted frequency. It begins
+              with a clear sequence of five numbers, followed by a
+              calm voice speaking in Urdu with a military-style tone.
+            </p>
+
+            <p>
+              You are an independent signal analyst in India, spending
+              your nights searching for unusual radio signals near
+              the Line of Control and the Thar Desert.
+            </p>
+
+            <div className="border-l-2 border-[#B89559]/50 bg-[#0C100D] p-5 sm:p-6">
+              <p className="mb-5 text-[10px] tracking-[0.25em] text-[#B89559]">
+                THREE ANOMALIES / INITIAL FINDINGS
+              </p>
+
+              <div className="space-y-5">
+                <div>
+                  <p className="text-xs font-semibold tracking-wide text-[#D5DED5]">
+                    01. GHOST CALLSIGN
+                  </p>
+                  <p className="mt-2 text-xs leading-7 text-[#89968A]">
+                    The transmission uses a station name that is not
+                    registered and does not match any known Indian or
+                    Pakistani military or civilian callsign.
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold tracking-wide text-[#D5DED5]">
+                    02. IMPOSSIBLE TIMESTAMP
+                  </p>
+                  <p className="mt-2 text-xs leading-7 text-[#89968A]">
+                    The file details and signal logs show that the
+                    message was sent fourteen months in the future.
+                    However, the signal pattern matches the ionospheric
+                    weather over the Indus Basin tonight.
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold tracking-wide text-[#D5DED5]">
+                    03. PHANTOM SECTOR
+                  </p>
+                  <p className="mt-2 text-xs leading-7 text-[#89968A]">
+                    The voice repeatedly mentions a grid code called
+                    <span className="text-[#B89559]"> Sector 19-B, Kalar Nullah</span>.
+                    It describes a ridge and a dry riverbed, but neither
+                    appears on any known survey map or satellite image.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p>
+              You begin checking the logs, comparing border
+              communications, and following the signal&apos;s path
+              across the frontier. Three days later, your contact at
+              the listening post suddenly stops responding. One by
+              one, your own relay stations go offline.
+            </p>
+
+            <p>
+              Then, a locked folder appears on your computer. It
+              contains pieces of data recovered from your last session.
+            </p>
+
+            <div className="border border-[#86B98A]/20 bg-[#86B98A]/3 p-5 sm:p-6">
+              <p className="text-[10px] tracking-[0.25em] text-[#86B98A]">
+                YOUR MISSION
+              </p>
+              <p className="mt-3 text-sm leading-8 text-[#D5DED5]">
+                Find out who sent the signal, locate the mysterious
+                coordinates, and discover what is really happening
+                behind the strange radio transmissions near the border.
+              </p>
+            </div>
+          </div>
 
           <div className="mt-10 grid grid-cols-2 gap-4 border-y border-[#86B98A]/10 py-6 sm:grid-cols-4">
             {[
@@ -155,11 +238,10 @@ export default function SignalAcrossTheIndusPage() {
                   window.location.href =
                     `/investigation/signal-across-the-indus/stage/${stage.id}`;
                 }}
-                className={`group flex w-full items-center gap-5 border p-5 text-left transition ${
-                  unlocked
+                className={`group flex w-full items-center gap-5 border p-5 text-left transition ${unlocked
                     ? "border-[#86B98A]/20 bg-[#0C100D] hover:border-[#86B98A]/50"
                     : "cursor-not-allowed border-[#86B98A]/5 bg-[#0A0D0B] opacity-60 hover:border-[#B89559]/30"
-                }`}
+                  }`}
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#86B98A]/15 text-sm text-[#86B98A]">
                   {isCompleted ? (

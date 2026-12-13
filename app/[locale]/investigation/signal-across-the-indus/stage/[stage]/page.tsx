@@ -2,10 +2,11 @@ import { notFound } from "next/navigation";
 
 import StageAccessGuard from "../../stage-access-guard";
 import Stage01 from "./stage-01";
+import Stage02 from "./stage-02";
 
 const stageComponents: Record<number, React.ComponentType> = {
   1: Stage01,
-  // 2: Stage02,
+  2: Stage02,
   // 3: Stage03,
   // 4: Stage04,
   // 5: Stage05,
