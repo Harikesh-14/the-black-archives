@@ -151,5 +151,75 @@
       "copyright": "THE BLACK ARCHIVES / ALL RECORDS RESERVED",
       "status": "SYSTEM OPERATIONAL"
     }
+  },
+  "DossierPage": {
+    "breadcrumb": "DOSSIER",
+    "networkStatus": "ARCHIVE NETWORK ONLINE",
+    "eyebrow": "INTELLIGENCE RECORDS / REPOSITORY",
+    "heading": {
+      "line1": "THE DOSSIER",
+      "line2": "ARCHIVES."
+    },
+    "description": "A centralized repository of intelligence records, classified documents, intercepted transmissions, and archived evidence. Explore directories organized by intelligence agencies and research divisions.",
+    "metadata": {
+      "directories": "REGISTERED DIRECTORIES",
+      "documents": "ARCHIVED DOCUMENTS",
+      "classification": "HIGHEST CLASSIFICATION"
+    },
+    "directory": {
+      "eyebrow": "SYSTEM DIRECTORY / 002",
+      "heading": "Archive directories",
+      "recordCount": "06 / REGISTERED DIRECTORIES",
+      "storage": "ARCHIVE STORAGE / CENTRAL REPOSITORY",
+      "status": "ALL DIRECTORIES INDEXED"
+    },
+    "folders": {
+      "raw": {
+        "name": "RESEARCH & ANALYSIS WING",
+        "description": "Research records, analytical reports, intelligence assessments, and archived investigations."
+      },
+      "cia": {
+        "name": "CENTRAL INTELLIGENCE AGENCY",
+        "description": "Archived intelligence reports, classified documents, field records, and historical operations."
+      },
+      "mossad": {
+        "name": "INSTITUTE FOR INTELLIGENCE",
+        "description": "Intelligence archives, historical records, and classified investigative dossiers."
+      },
+      "ib": {
+        "name": "INTELLIGENCE BUREAU",
+        "description": "Domestic intelligence records, analytical reports, and archived investigations."
+      },
+      "mi6": {
+        "name": "SECRET INTELLIGENCE SERVICE",
+        "description": "Foreign intelligence archives, historical records, and classified intelligence documents."
+      },
+      "unassigned": {
+        "name": "UNVERIFIED RECORDS",
+        "description": "Documents awaiting verification, review, and organizational classification."
+      }
+    },
+    "protocol": {
+      "eyebrow": "ARCHIVE MANAGEMENT / PROTOCOL",
+      "heading": {
+        "line1": "CLASSIFY.",
+        "line2": "PRESERVE. VERIFY."
+      },
+      "description": "Every record belongs to a directory. Documents are organized according to their source, classification, and investigative relevance. Unverified records remain isolated until their authenticity and origin can be established.",
+      "steps": {
+        "classification": {
+          "title": "Document classification",
+          "description": "Records are organized into directories according to their source, origin, and assigned classification."
+        },
+        "storage": {
+          "title": "Secure archival",
+          "description": "Documents, evidence, and intelligence records are indexed and preserved for future examination."
+        }
+      }
+    },
+    "footer": {
+      "copyright": "THE BLACK ARCHIVES / ALL RECORDS RESERVED",
+      "status": "SYSTEM OPERATIONAL"
+    }
   }
 }

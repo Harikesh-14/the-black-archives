@@ -151,5 +151,75 @@
       "copyright": "THE BLACK ARCHIVES / TÜM KAYITLAR SAKLIDIR",
       "status": "SİSTEM ÇALIŞIR DURUMDA"
     }
+  },
+  "DossierPage": {
+    "breadcrumb": "DOSYALAR",
+    "networkStatus": "ARŞİV AĞI ÇEVRİM İÇİ",
+    "eyebrow": "İSTİHBARAT KAYITLARI / ARŞİV",
+    "heading": {
+      "line1": "GİZLİ DOSYA",
+      "line2": "ARŞİVLERİ."
+    },
+    "description": "İstihbarat kayıtları, gizli belgeler, ele geçirilen iletiler ve arşivlenmiş kanıtlardan oluşan merkezi bir depo. İstihbarat teşkilatlarına ve araştırma birimlerine göre düzenlenmiş dizinleri keşfedin.",
+    "metadata": {
+      "directories": "KAYITLI DİZİNLER",
+      "documents": "ARŞİVLENMİŞ BELGELER",
+      "classification": "EN YÜKSEK GİZLİLİK DERECESİ"
+    },
+    "directory": {
+      "eyebrow": "SİSTEM DİZİNİ / 002",
+      "heading": "Arşiv dizinleri",
+      "recordCount": "06 / KAYITLI DİZİN",
+      "storage": "ARŞİV DEPOLAMA / MERKEZİ VERİTABANI",
+      "status": "TÜM DİZİNLER İNDEKSLENDİ"
+    },
+    "folders": {
+      "raw": {
+        "name": "ARAŞTIRMA VE ANALİZ BİRİMİ",
+        "description": "Araştırma kayıtları, analitik raporlar, istihbarat değerlendirmeleri ve arşivlenmiş soruşturmalar."
+      },
+      "cia": {
+        "name": "MERKEZİ İSTİHBARAT TEŞKİLATI",
+        "description": "Arşivlenmiş istihbarat raporları, gizli belgeler, saha kayıtları ve tarihsel operasyonlar."
+      },
+      "mossad": {
+        "name": "İSTİHBARAT ENSTİTÜSÜ",
+        "description": "İstihbarat arşivleri, tarihsel kayıtlar ve gizli soruşturma dosyaları."
+      },
+      "ib": {
+        "name": "İSTİHBARAT BÜROSU",
+        "description": "Yurt içi istihbarat kayıtları, analitik raporlar ve arşivlenmiş soruşturmalar."
+      },
+      "mi6": {
+        "name": "GİZLİ İSTİHBARAT SERVİSİ",
+        "description": "Yabancı istihbarat arşivleri, tarihsel kayıtlar ve gizli istihbarat belgeleri."
+      },
+      "unassigned": {
+        "name": "DOĞRULANMAMIŞ KAYITLAR",
+        "description": "Doğrulama, inceleme ve kurumsal sınıflandırma bekleyen belgeler."
+      }
+    },
+    "protocol": {
+      "eyebrow": "ARŞİV YÖNETİMİ / PROTOKOL",
+      "heading": {
+        "line1": "SINIFLANDIR.",
+        "line2": "KORU. DOĞRULA."
+      },
+      "description": "Her kayıt belirli bir dizine aittir. Belgeler kaynaklarına, gizlilik derecelerine ve soruşturmayla olan ilgilerine göre düzenlenir. Doğrulanmamış kayıtlar, gerçeklikleri ve kaynakları belirlenene kadar ayrı tutulur.",
+      "steps": {
+        "classification": {
+          "title": "Belge sınıflandırması",
+          "description": "Kayıtlar kaynaklarına, kökenlerine ve belirlenen gizlilik derecelerine göre dizinlere ayrılır."
+        },
+        "storage": {
+          "title": "Güvenli arşivleme",
+          "description": "Belgeler, kanıtlar ve istihbarat kayıtları gelecekte incelenmek üzere indekslenir ve korunur."
+        }
+      }
+    },
+    "footer": {
+      "copyright": "THE BLACK ARCHIVES / TÜM KAYITLAR SAKLIDIR",
+      "status": "SİSTEM ÇALIŞIR DURUMDA"
+    }
   }
 }
