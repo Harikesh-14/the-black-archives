@@ -34,7 +34,7 @@ const investigations = [
       "SIGNAL INTELLIGENCE",
       "CRYPTOGRAPHY",
     ],
-    href: "/investigations/signal-across-the-indus",
+    href: "/investigation/signal-across-the-indus",
   },
 ];
 
