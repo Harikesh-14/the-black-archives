@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ArrowUpRight,
   Archive,
@@ -7,13 +9,57 @@ import {
   Radio,
   ShieldCheck,
   Terminal,
+  ChevronRight,
+  ChevronLeft,
 } from "lucide-react";
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { useState } from "react";
+
+const ITEMS_PER_PAGE = 5;
+
+const investigations = [
+  {
+    id: "RAW-001",
+    title: "SIGNAL ACROSS",
+    subtitle: "THE INDUS.",
+    reference: "RAW-001-SATI",
+    classification: "RESTRICTED",
+    descriptionKey: "case.description",
+    difficulty: "ADVANCED",
+    type: "MIXED",
+    categories: [
+      "DIGITAL FORENSICS",
+      "SIGNAL INTELLIGENCE",
+      "CRYPTOGRAPHY",
+    ],
+    href: "/investigations/signal-across-the-indus",
+  },
+];
 
 export default function InvestigationsPage() {
   const t = useTranslations("InvestigationsPage");
+
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const totalPages = Math.ceil(
+    investigations.length / ITEMS_PER_PAGE
+  );
+
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+
+  const currentInvestigations = investigations.slice(
+    startIndex,
+    startIndex + ITEMS_PER_PAGE
+  );
+
+  const startRecord = startIndex + 1;
+
+  const endRecord = Math.min(
+    startIndex + ITEMS_PER_PAGE,
+    investigations.length
+  );
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#080A09] text-[#D5DED5] selection:bg-[#86B98A]/30">
@@ -104,7 +150,7 @@ export default function InvestigationsPage() {
       </section>
 
       {/* INVESTIGATION DIRECTORY */}
-      <section className="mx-auto max-w-375 px-5 py-20 sm:px-8 lg:px-14 lg:py-28">
+      <section className="mx-auto max-w-375 px-5 sm:px-8 lg:px-14">
         {/* Section heading */}
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -125,166 +171,264 @@ export default function InvestigationsPage() {
           </span>
         </div>
 
-        {/* Investigation card */}
-        <article className="group relative border border-[#86B98A]/20 bg-[#0C100D] transition-colors duration-300 hover:border-[#86B98A]/45">
-          {/* Card top bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#86B98A]/15 px-5 py-4 sm:px-8">
-            <div className="flex items-center gap-3">
-              <span className="h-1.5 w-1.5 bg-[#B89559]" />
+        {/* Investigation cards */}
+        <div className="space-y-6">
+          {currentInvestigations.map((investigation) => (
+            <article
+              key={investigation.id}
+              className="group relative border border-[#86B98A]/20 bg-[#0C100D] transition-colors duration-300 hover:border-[#86B98A]/45"
+            >
+              {/* Card top bar */}
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#86B98A]/15 px-5 py-4 sm:px-8">
+                <div className="flex items-center gap-3">
+                  <span className="h-1.5 w-1.5 bg-[#B89559]" />
 
-              <span className="font-mono text-[9px] tracking-[0.2em] text-[#B89559]">
-                CLASSIFIED CASE 001
-              </span>
-            </div>
-
-            <span className="border border-[#B89559]/30 bg-[#B89559]/5 px-3 py-1.5 font-mono text-[8px] tracking-widest text-[#B89559]">
-              {t("case.classification")}
-            </span>
-          </div>
-
-          <div className="grid lg:grid-cols-[1.3fr_0.7fr]">
-            {/* Main case information */}
-            <div className="p-6 sm:p-10 lg:p-12">
-              <div className="mb-8 flex items-center gap-3">
-                <Radio size={15} className="text-[#86B98A]" />
-                <span className="font-mono text-[9px] tracking-[0.2em] text-[#69766C]">
-                  CASE REF / TBA-001-DF
-                </span>
-              </div>
-
-              <h3 className="max-w-2xl text-4xl font-black leading-[0.95] tracking-[-0.06em] text-[#E0E9DF] sm:text-6xl">
-                THE DEAD
-                <br />
-                <span className="text-[#86B98A]">FREQUENCY.</span>
-              </h3>
-
-              <p className="mt-8 max-w-xl text-sm leading-7 text-[#89968A]">
-                {t("case.description")}
-              </p>
-
-              {/* Case attributes */}
-              <div className="mt-10 flex flex-wrap gap-2">
-                <span className="border border-[#86B98A]/20 px-3 py-2 font-mono text-[8px] tracking-widest text-[#89968A]">
-                  DIGITAL FORENSICS
-                </span>
-
-                <span className="border border-[#86B98A]/20 px-3 py-2 font-mono text-[8px] tracking-widest text-[#89968A]">
-                  SIGNAL INTELLIGENCE
-                </span>
-
-                <span className="border border-[#86B98A]/20 px-3 py-2 font-mono text-[8px] tracking-widest text-[#89968A]">
-                  CRYPTOGRAPHY
-                </span>
-              </div>
-
-              {/* Action */}
-              <div className="mt-12">
-                <Link
-                  href="/investigations/dead-frequency"
-                  className="group/button inline-flex items-center gap-4 bg-[#86B98A] px-6 py-4 font-mono text-[10px] font-bold tracking-widest text-[#080A09] transition-colors hover:bg-[#A3D0A7]"
-                >
-                  {t("case.open")}
-                  <ArrowUpRight
-                    size={15}
-                    className="transition-transform group-hover/button:-translate-y-1 group-hover/button:translate-x-1"
-                  />
-                </Link>
-              </div>
-            </div>
-
-            {/* Case metadata panel */}
-            <div className="flex flex-col border-t border-[#86B98A]/15 bg-[#101411]/60 lg:border-l lg:border-t-0">
-              {/* Visual */}
-              <div className="relative flex min-h-64 flex-1 items-center justify-center overflow-hidden border-b border-[#86B98A]/15">
-                <div
-                  className="absolute inset-0 opacity-[0.12]"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(#86B98A 1px, transparent 1px), linear-gradient(90deg, #86B98A 1px, transparent 1px)",
-                    backgroundSize: "28px 28px",
-                  }}
-                />
-
-                <div className="relative flex h-44 w-44 items-center justify-center">
-                  <div className="absolute inset-0 rounded-full border border-[#86B98A]/20" />
-                  <div className="absolute inset-5 rounded-full border border-[#86B98A]/20" />
-                  <div className="absolute inset-10 rounded-full border border-[#86B98A]/20" />
-
-                  <div className="absolute h-px w-full bg-[#86B98A]/20" />
-                  <div className="absolute h-full w-px bg-[#86B98A]/20" />
-
-                  <div className="absolute h-28 w-28 animate-[spin_12s_linear_infinite] rounded-full border border-transparent border-t-[#86B98A]/50" />
-
-                  <div className="relative flex h-14 w-14 items-center justify-center border border-[#86B98A]/40 bg-[#86B98A]/10">
-                    <Fingerprint
-                      size={27}
-                      strokeWidth={1}
-                      className="text-[#86B98A]"
-                    />
-                  </div>
-
-                  <span className="absolute left-0 top-0 font-mono text-[8px] text-[#69766C]">
-                    SIG / 001
-                  </span>
-
-                  <span className="absolute bottom-0 right-0 font-mono text-[8px] text-[#69766C]">
-                    RX / LOST
+                  <span className="font-mono text-[9px] tracking-[0.2em] text-[#B89559]">
+                    CLASSIFIED CASE {investigation.id}
                   </span>
                 </div>
 
-                <span className="absolute bottom-4 left-5 font-mono text-[8px] tracking-widest text-[#69766C]">
-                  {t("case.visualLabel")}
+                <span className="border border-[#B89559]/30 bg-[#B89559]/5 px-3 py-1.5 font-mono text-[8px] tracking-widest text-[#B89559]">
+                  {investigation.classification}
                 </span>
               </div>
 
-              {/* Metadata */}
-              <div className="p-6 sm:p-8">
-                <p className="mb-5 font-mono text-[9px] tracking-[0.2em] text-[#69766C]">
-                  {t("case.recordDetails")}
+              <div className="grid lg:grid-cols-[1.3fr_0.7fr]">
+                {/* Main case information */}
+                <div className="p-6 sm:p-10 lg:p-12">
+                  <div className="mb-8 flex items-center gap-3">
+                    <Radio size={15} className="text-[#86B98A]" />
+
+                    <span className="font-mono text-[9px] tracking-[0.2em] text-[#69766C]">
+                      CASE REF / {investigation.reference}
+                    </span>
+                  </div>
+
+                  <h3 className="max-w-2xl text-4xl font-black leading-[0.95] tracking-[-0.06em] text-[#E0E9DF] sm:text-6xl">
+                    {investigation.title}
+                    <br />
+                    <span className="text-[#86B98A]">
+                      {investigation.subtitle}
+                    </span>
+                  </h3>
+
+                  <p className="mt-8 max-w-xl text-sm leading-7 text-[#89968A]">
+                    {t(investigation.descriptionKey)}
+                  </p>
+
+                  {/* Case attributes */}
+                  <div className="mt-10 flex flex-wrap gap-2">
+                    {investigation.categories.map((category) => (
+                      <span
+                        key={category}
+                        className="border border-[#86B98A]/20 px-3 py-2 font-mono text-[8px] tracking-widest text-[#89968A]"
+                      >
+                        {category}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Action */}
+                  <div className="mt-12">
+                    <Link
+                      href={investigation.href}
+                      className="group/button inline-flex items-center gap-4 bg-[#86B98A] px-6 py-4 font-mono text-[10px] font-bold tracking-widest text-[#080A09] transition-colors hover:bg-[#A3D0A7]"
+                    >
+                      {t("case.open")}
+
+                      <ArrowUpRight
+                        size={15}
+                        className="transition-transform group-hover/button:-translate-y-1 group-hover/button:translate-x-1"
+                      />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Case metadata panel */}
+                <div className="flex flex-col border-t border-[#86B98A]/15 bg-[#101411]/60 lg:border-l lg:border-t-0">
+                  <div className="relative flex min-h-64 flex-1 items-center justify-center overflow-hidden border-b border-[#86B98A]/15">
+                    <div
+                      className="absolute inset-0 opacity-[0.12]"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(#86B98A 1px, transparent 1px), linear-gradient(90deg, #86B98A 1px, transparent 1px)",
+                        backgroundSize: "28px 28px",
+                      }}
+                    />
+
+                    <div className="relative flex h-44 w-44 items-center justify-center">
+                      <div className="absolute inset-0 rounded-full border border-[#86B98A]/20" />
+                      <div className="absolute inset-5 rounded-full border border-[#86B98A]/20" />
+                      <div className="absolute inset-10 rounded-full border border-[#86B98A]/20" />
+
+                      <div className="absolute h-px w-full bg-[#86B98A]/20" />
+                      <div className="absolute h-full w-px bg-[#86B98A]/20" />
+
+                      <div className="absolute h-28 w-28 animate-[spin_12s_linear_infinite] rounded-full border border-transparent border-t-[#86B98A]/50" />
+
+                      <div className="relative flex h-14 w-14 items-center justify-center border border-[#86B98A]/40 bg-[#86B98A]/10">
+                        <Fingerprint
+                          size={27}
+                          strokeWidth={1}
+                          className="text-[#86B98A]"
+                        />
+                      </div>
+
+                      <span className="absolute left-0 top-0 font-mono text-[8px] text-[#69766C]">
+                        SIG / {investigation.id}
+                      </span>
+
+                      <span className="absolute bottom-0 right-0 font-mono text-[8px] text-[#69766C]">
+                        RX / LOST
+                      </span>
+                    </div>
+
+                    <span className="absolute bottom-4 left-5 font-mono text-[8px] tracking-widest text-[#69766C]">
+                      {t("case.visualLabel")}
+                    </span>
+                  </div>
+
+                  {/* Metadata */}
+                  <div className="p-6 sm:p-8">
+                    <p className="mb-5 font-mono text-[9px] tracking-[0.2em] text-[#69766C]">
+                      {t("case.recordDetails")}
+                    </p>
+
+                    <div className="space-y-5">
+                      <div className="flex items-center justify-between border-b border-[#86B98A]/10 pb-3">
+                        <span className="font-mono text-[9px] text-[#69766C]">
+                          {t("case.difficulty")}
+                        </span>
+
+                        <span className="font-mono text-[9px] tracking-widest text-[#B89559]">
+                          {investigation.difficulty}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between border-b border-[#86B98A]/10 pb-3">
+                        <span className="font-mono text-[9px] text-[#69766C]">
+                          {t("case.type")}
+                        </span>
+
+                        <span className="font-mono text-[9px] tracking-widest text-[#D5DED5]">
+                          {investigation.type}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between border-b border-[#86B98A]/10 pb-3">
+                        <span className="font-mono text-[9px] text-[#69766C]">
+                          {t("case.reference")}
+                        </span>
+
+                        <span className="font-mono text-[9px] tracking-widest text-[#D5DED5]">
+                          {investigation.id}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[9px] text-[#69766C]">
+                          {t("case.access")}
+                        </span>
+
+                        <span className="flex items-center gap-2 font-mono text-[9px] tracking-widest text-[#86B98A]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#86B98A]" />
+                          {t("case.accessValue")}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div className="mt-12 border-t border-[#86B98A]/15 pt-8">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+
+              {/* Record information */}
+              <div>
+                <p className="font-mono text-[9px] tracking-widest text-[#69766C]">
+                  DISPLAYING RECORDS
                 </p>
 
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between border-b border-[#86B98A]/10 pb-3">
-                    <span className="font-mono text-[9px] text-[#69766C]">
-                      {t("case.difficulty")}
-                    </span>
-                    <span className="font-mono text-[9px] tracking-widest text-[#B89559]">
-                      ADVANCED
-                    </span>
-                  </div>
+                <p className="mt-2 font-mono text-xs tracking-widest text-[#D5DED5]">
+                  <span className="text-[#86B98A]">
+                    {String(startRecord).padStart(2, "0")}
+                    {" — "}
+                    {String(endRecord).padStart(2, "0")}
+                  </span>
 
-                  <div className="flex items-center justify-between border-b border-[#86B98A]/10 pb-3">
-                    <span className="font-mono text-[9px] text-[#69766C]">
-                      {t("case.type")}
-                    </span>
-                    <span className="font-mono text-[9px] tracking-widest text-[#D5DED5]">
-                      MIXED
-                    </span>
-                  </div>
+                  <span className="mx-2 text-[#69766C]">/</span>
 
-                  <div className="flex items-center justify-between border-b border-[#86B98A]/10 pb-3">
-                    <span className="font-mono text-[9px] text-[#69766C]">
-                      {t("case.reference")}
-                    </span>
-                    <span className="font-mono text-[9px] tracking-widest text-[#D5DED5]">
-                      TBA-001
-                    </span>
-                  </div>
+                  {String(investigations.length).padStart(2, "0")}
+                  <span className="ml-2 text-[#69766C]">
+                    TOTAL RECORDS
+                  </span>
+                </p>
+              </div>
 
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[9px] text-[#69766C]">
-                      {t("case.access")}
-                    </span>
-                    <span className="flex items-center gap-2 font-mono text-[9px] tracking-widest text-[#86B98A]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#86B98A]" />
-                      {t("case.accessValue")}
-                    </span>
-                  </div>
-                </div>
+              {/* Navigation */}
+              <div className="flex flex-wrap items-center gap-2">
+
+                {/* Previous */}
+                <button
+                  onClick={() =>
+                    setCurrentPage((prev) => Math.max(prev - 1, 1))
+                  }
+                  disabled={currentPage === 1}
+                  className="flex h-10 items-center gap-2 border border-[#86B98A]/20 px-4 font-mono text-[9px] tracking-widest text-[#89968A] transition-colors hover:border-[#86B98A]/50 hover:text-[#86B98A] disabled:cursor-not-allowed disabled:opacity-30"
+                >
+                  <ChevronLeft size={14} />
+                  PREV
+                </button>
+
+                {/* Page numbers */}
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                  (page) => (
+                    <button
+                      key={page}
+                      onClick={() => setCurrentPage(page)}
+                      aria-current={currentPage === page ? "page" : undefined}
+                      className={`flex h-10 min-w-10 items-center justify-center border px-3 font-mono text-[10px] transition-colors ${currentPage === page
+                          ? "border-[#86B98A] bg-[#86B98A] font-bold text-[#080A09]"
+                          : "border-[#86B98A]/20 text-[#89968A] hover:border-[#86B98A]/50 hover:text-[#86B98A]"
+                        }`}
+                    >
+                      {String(page).padStart(2, "0")}
+                    </button>
+                  )
+                )}
+
+                {/* Next */}
+                <button
+                  onClick={() =>
+                    setCurrentPage((prev) =>
+                      Math.min(prev + 1, totalPages)
+                    )
+                  }
+                  disabled={currentPage === totalPages}
+                  className="flex h-10 items-center gap-2 border border-[#86B98A]/20 px-4 font-mono text-[9px] tracking-widest text-[#89968A] transition-colors hover:border-[#86B98A]/50 hover:text-[#86B98A] disabled:cursor-not-allowed disabled:opacity-30"
+                >
+                  NEXT
+                  <ChevronRight size={14} />
+                </button>
               </div>
             </div>
+
+            {/* Page indicator */}
+            <div className="mt-6 h-px w-full bg-[#86B98A]/10">
+              <div
+                className="h-px bg-[#86B98A] transition-all duration-500"
+                style={{
+                  width: `${(currentPage / totalPages) * 100}%`,
+                }}
+              />
+            </div>
           </div>
-        </article>
+        )}
       </section>
 
       {/* INVESTIGATION PROTOCOL */}

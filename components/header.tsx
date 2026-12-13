@@ -10,7 +10,7 @@ export default function Header() {
   const t = useTranslations("HomePage");
 
   return (
-    <header className="relative z-50 border-b border-[#86B98A]/10 bg-[#080A09]/95">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#86B98A]/10 bg-[#080A09]/95 backdrop-blur-md">
       <nav className="mx-auto flex h-18 max-w-375 items-center justify-between px-5 sm:px-8 lg:px-14">
         {/* BRAND */}
         <Link href="/" className="flex items-center gap-3">
