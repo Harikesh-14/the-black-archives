@@ -46,7 +46,7 @@ The recovered message contains a radio frequency and a key identifier. Both are 
 ];
 
 // Replace this with the verified Stage 01 solution.
-const STAGE_01_ANSWER = "REPLACE_WITH_EXPECTED_ANSWER";
+const STAGE_01_ANSWER = "RF 9840.5 KHZ / KEY: INDUS-07";
 
 function normalizeAnswer(value: string) {
   return value.trim().toUpperCase();
@@ -121,7 +121,7 @@ export default function Stage01() {
         {/* BREADCRUMB */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <button
-            onClick={() => router.push("/investigations/signal-across-the-indus")}
+            onClick={() => router.push("/investigation/signal-across-the-indus")}
             className="flex items-center gap-2 text-[10px] tracking-widest text-[#89968A] transition hover:text-[#86B98A]"
           >
             <ArrowLeft size={14} />
@@ -355,7 +355,7 @@ HxLtBGt0ZP41VRgVJvNiVRgSJGbtFH5RIIZgZQp=
                 <button
                   onClick={() =>
                     router.push(
-                      "/investigations/signal-across-the-indus/stage/2"
+                      "/investigation/signal-across-the-indus/stage/2"
                     )
                   }
                   className="mt-6 flex items-center gap-3 border border-[#86B98A]/30 px-6 py-3 text-[10px] tracking-[0.2em] text-[#86B98A] transition hover:bg-[#86B98A]/10"

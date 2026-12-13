@@ -316,7 +316,7 @@ Do not discard earlier evidence.
           </p>
 
           <Stage02Receiver
-            expectedAnswer="REPLACE_WITH_EXPECTED_ANSWER"
+            expectedAnswer="GRID: 26.8N-70.4E"
             onCorrectAnswer={() => {
               completeStage(2);
               setSolved(true);
@@ -350,7 +350,7 @@ Do not discard earlier evidence.
             <button
               onClick={() =>
                 router.push(
-                  "/investigations/signal-across-the-indus/stage/3"
+                  "/investigation/signal-across-the-indus/stage/3"
                 )
               }
               className="mt-5 flex items-center gap-2 bg-[#86B98A] px-5 py-3 font-mono text-xs font-semibold tracking-widest text-[#080A09] transition hover:bg-[#A4CDA5]"
