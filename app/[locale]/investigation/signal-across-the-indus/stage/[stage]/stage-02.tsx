@@ -101,7 +101,7 @@ export default function Stage02() {
         <section className="space-y-5">
           <div className="flex flex-wrap items-center gap-3">
             <span className="border border-[#86B98A]/30 bg-[#86B98A]/5 px-3 py-1 font-mono text-[10px] tracking-widest text-[#86B98A]">
-              CASE IND-019
+              CASE RAW-001
             </span>
             <span className="font-mono text-[10px] tracking-widest text-[#69766C]">
               STAGE 02 / 06

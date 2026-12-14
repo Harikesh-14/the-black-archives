@@ -137,7 +137,7 @@ export default function Stage04() {
         <section className="border-b border-[#86B98A]/15 pb-10">
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <span className="border border-[#B89559]/30 bg-[#B89559]/5 px-3 py-1.5 text-[9px] tracking-[0.2em] text-[#B89559]">
-              CASE IND-019
+              CASE RAW-001
             </span>
 
             <span className="border border-[#86B98A]/20 px-3 py-1.5 text-[9px] tracking-[0.2em] text-[#86B98A]">

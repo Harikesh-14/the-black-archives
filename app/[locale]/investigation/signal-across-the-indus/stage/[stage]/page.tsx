@@ -5,13 +5,14 @@ import Stage01 from "./stage-01";
 import Stage02 from "./stage-02";
 import Stage03 from "./stage-03";
 import Stage04 from "./stage-04";
+import Stage05 from "./stage-05";
 
 const stageComponents: Record<number, React.ComponentType> = {
   1: Stage01,
   2: Stage02,
   3: Stage03,
   4: Stage04,
-  // 5: Stage05,
+  5: Stage05,
   // 6: Stage06,
 };
 
