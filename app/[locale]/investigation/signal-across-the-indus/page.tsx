@@ -19,8 +19,8 @@ import {
 
 const stages = [
   { id: 1, title: "The First Transmission", subtitle: "Signal Acquisition", type: "INITIAL ANALYSIS" },
-  { id: 2, title: "The Ghost Callsign", subtitle: "Identity Verification", type: "SIGNAL ANALYSIS" },
-  { id: 3, title: "The Impossible Timestamp", subtitle: "Metadata Investigation", type: "DIGITAL FORENSICS" },
+  { id: 2, title: "The Secondary Signal", subtitle: "Identity Verification", type: "SIGNAL ANALYSIS" },
+  { id: 3, title: "The Silent Photograph", subtitle: "Metadata Investigation", type: "DIGITAL FORENSICS" },
   { id: 4, title: "Sector 19-B", subtitle: "Geographic Anomaly", type: "EVIDENCE ANALYSIS" },
   { id: 5, title: "The Missing Logs", subtitle: "Archive Investigation", type: "RECORDS SEARCH" },
   { id: 6, title: "The Final Transmission", subtitle: "Case Resolution", type: "FINAL REPORT" },

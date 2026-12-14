@@ -89,7 +89,7 @@ export default function Stage02() {
         {/* Breadcrumb */}
         <button
           onClick={() =>
-            router.push("/investigations/signal-across-the-indus")
+            router.push("/investigation/signal-across-the-indus")
           }
           className="flex items-center gap-2 font-mono text-[10px] tracking-widest text-[#89968A] transition hover:text-[#B8D6B9]"
         >
