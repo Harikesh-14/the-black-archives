@@ -25,7 +25,7 @@ const investigations = [
     title: "SIGNAL ACROSS",
     subtitle: "THE INDUS.",
     reference: "RAW-001-SATI",
-    classification: "RESTRICTED",
+    // classification: "RESTRICTED",
     descriptionKey: "case.description",
     difficulty: "ADVANCED",
     type: "MIXED",
@@ -124,7 +124,7 @@ export default function InvestigationsPage() {
                 {t("metadata.directory")}
               </p>
               <p className="mt-2 font-mono text-xs text-[#D5DED5]">
-                INVESTIGATION INDEX
+                {t("metadata.investigationIndex")}
               </p>
             </div>
 
@@ -133,7 +133,7 @@ export default function InvestigationsPage() {
                 {t("metadata.classification")}
               </p>
               <p className="mt-2 font-mono text-xs text-[#B89559]">
-                RESTRICTED
+                {t("metadata.restricted")}
               </p>
             </div>
 
@@ -142,7 +142,7 @@ export default function InvestigationsPage() {
                 {t("metadata.archive")}
               </p>
               <p className="mt-2 font-mono text-xs text-[#86B98A]">
-                TBA / ARCHIVE-001
+                {t("metadata.archiveValue")}
               </p>
             </div>
           </div>
@@ -184,12 +184,12 @@ export default function InvestigationsPage() {
                   <span className="h-1.5 w-1.5 bg-[#B89559]" />
 
                   <span className="font-mono text-[9px] tracking-[0.2em] text-[#B89559]">
-                    CLASSIFIED CASE {investigation.id}
+                    {t("case01.classifiedCase01")}
                   </span>
                 </div>
 
                 <span className="border border-[#B89559]/30 bg-[#B89559]/5 px-3 py-1.5 font-mono text-[8px] tracking-widest text-[#B89559]">
-                  {investigation.classification}
+                {t("case01.restricted")}
                 </span>
               </div>
 
@@ -200,15 +200,15 @@ export default function InvestigationsPage() {
                     <Radio size={15} className="text-[#86B98A]" />
 
                     <span className="font-mono text-[9px] tracking-[0.2em] text-[#69766C]">
-                      CASE REF / {investigation.reference}
+                      {t("case01.case01Reference")}
                     </span>
                   </div>
 
                   <h3 className="max-w-2xl text-4xl font-black leading-[0.95] tracking-[-0.06em] text-[#E0E9DF] sm:text-6xl">
-                    {investigation.title}
+                    {t("case01.title01")}
                     <br />
                     <span className="text-[#86B98A]">
-                      {investigation.subtitle}
+                      {t("case01.title02")}
                     </span>
                   </h3>
 
@@ -218,7 +218,7 @@ export default function InvestigationsPage() {
 
                   {/* Case attributes */}
                   <div className="mt-10 flex flex-wrap gap-2">
-                    {investigation.categories.map((category) => (
+                    {t.raw("case01.tags").map((category: string) => (
                       <span
                         key={category}
                         className="border border-[#86B98A]/20 px-3 py-2 font-mono text-[8px] tracking-widest text-[#89968A]"
@@ -301,7 +301,7 @@ export default function InvestigationsPage() {
                         </span>
 
                         <span className="font-mono text-[9px] tracking-widest text-[#B89559]">
-                          {investigation.difficulty}
+                          {t('case01.advanced')}
                         </span>
                       </div>
 
@@ -311,7 +311,7 @@ export default function InvestigationsPage() {
                         </span>
 
                         <span className="font-mono text-[9px] tracking-widest text-[#D5DED5]">
-                          {investigation.type}
+                          {t('case01.mixed')}
                         </span>
                       </div>
 
@@ -351,7 +351,7 @@ export default function InvestigationsPage() {
               {/* Record information */}
               <div>
                 <p className="font-mono text-[9px] tracking-widest text-[#69766C]">
-                  DISPLAYING RECORDS
+                  {t("pagination.displayingRecords")}
                 </p>
 
                 <p className="mt-2 font-mono text-xs tracking-widest text-[#D5DED5]">
@@ -365,7 +365,7 @@ export default function InvestigationsPage() {
 
                   {String(investigations.length).padStart(2, "0")}
                   <span className="ml-2 text-[#69766C]">
-                    TOTAL RECORDS
+                    {t("pagination.totalRecords")}
                   </span>
                 </p>
               </div>
@@ -382,7 +382,7 @@ export default function InvestigationsPage() {
                   className="flex h-10 items-center gap-2 border border-[#86B98A]/20 px-4 font-mono text-[9px] tracking-widest text-[#89968A] transition-colors hover:border-[#86B98A]/50 hover:text-[#86B98A] disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   <ChevronLeft size={14} />
-                  PREV
+                  {t("pagination.prev")}
                 </button>
 
                 {/* Page numbers */}
@@ -393,8 +393,8 @@ export default function InvestigationsPage() {
                       onClick={() => setCurrentPage(page)}
                       aria-current={currentPage === page ? "page" : undefined}
                       className={`flex h-10 min-w-10 items-center justify-center border px-3 font-mono text-[10px] transition-colors ${currentPage === page
-                          ? "border-[#86B98A] bg-[#86B98A] font-bold text-[#080A09]"
-                          : "border-[#86B98A]/20 text-[#89968A] hover:border-[#86B98A]/50 hover:text-[#86B98A]"
+                        ? "border-[#86B98A] bg-[#86B98A] font-bold text-[#080A09]"
+                        : "border-[#86B98A]/20 text-[#89968A] hover:border-[#86B98A]/50 hover:text-[#86B98A]"
                         }`}
                     >
                       {String(page).padStart(2, "0")}
@@ -412,7 +412,7 @@ export default function InvestigationsPage() {
                   disabled={currentPage === totalPages}
                   className="flex h-10 items-center gap-2 border border-[#86B98A]/20 px-4 font-mono text-[9px] tracking-widest text-[#89968A] transition-colors hover:border-[#86B98A]/50 hover:text-[#86B98A] disabled:cursor-not-allowed disabled:opacity-30"
                 >
-                  NEXT
+                  {t("pagination.next")}
                   <ChevronRight size={14} />
                 </button>
               </div>
@@ -491,7 +491,7 @@ export default function InvestigationsPage() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[10px] tracking-widest text-[#86B98A]">
-                      {step.number} / PROTOCOL
+                      {step.number} / {t("protocol.protocol")}
                     </span>
                     <Icon size={16} className="text-[#69766C]" />
                   </div>

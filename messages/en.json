@@ -107,8 +107,11 @@
     "description": "A directory of documented anomalies, intercepted transmissions, and unresolved intelligence records. Select an investigation to examine its evidence and uncover what remains concealed.",
     "metadata": {
       "directory": "DIRECTORY TYPE",
+      "investigationIndex": "INVESTIGATION INDEX",
       "classification": "ACCESS CLASSIFICATION",
-      "archive": "ARCHIVE REFERENCE"
+      "restricted": "RESTRICTED",
+      "archive": "ARCHIVE REFERENCE",
+      "archiveValue": "TBA / ARCHIVE-001"
     },
     "directory": {
       "eyebrow": "ARCHIVE / CASE DIRECTORY",
@@ -128,6 +131,7 @@
       "accessValue": "AVAILABLE"
     },
     "protocol": {
+      "protocol": "PROTOCOL",
       "eyebrow": "INVESTIGATION FRAMEWORK",
       "heading": {
         "line1": "OBSERVE.",
@@ -156,6 +160,22 @@
     "footer": {
       "copyright": "THE BLACK ARCHIVES / ALL RECORDS RESERVED",
       "status": "SYSTEM OPERATIONAL"
+    },
+    "case01": {
+      "classifiedCase01": "CLASSIFIED CASE RAW-001",
+      "case01Reference": "CASE REF / RAW-001-SATI",
+      "title01": "SIGNAL ACROSS",
+      "title02": "THE INDUS",
+      "tags": ["DIGITAL FORENSICS", "SIGNAL INTELLIGENCE", "CRYPTOGRAPHY"],
+      "restricted": "RESTRICTED",
+      "advanced": "ADVANCED",
+      "mixed": "MIXED"
+    },
+    "pagination": {
+      "displayingRecords": "DISPLAYING RECORDS",
+      "totalRecords": "TOTAL RECORDS",
+      "prev": "PREV",
+      "next": "NEXT"
     }
   },
   "DossierPage": {

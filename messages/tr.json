@@ -107,8 +107,11 @@
     "description": "Belgelenmiş anomalilerin, yakalanan iletilerin ve çözülememiş istihbarat kayıtlarının dizini. Kanıtları incelemek ve gizli kalanları ortaya çıkarmak için bir soruşturma seçin.",
     "metadata": {
       "directory": "DİZİN TÜRÜ",
+      "investigationIndex": "SORUŞTURMA DİZİNİ",
       "classification": "ERİŞİM SINIFLANDIRMASI",
-      "archive": "ARŞİV REFERANSI"
+      "restricted": "ERİŞİM KISITLI",
+      "archive": "ARŞİV REFERANSI",
+      "archiveValue": "BELİRLENMEDİ / ARŞİV-001"
     },
     "directory": {
       "eyebrow": "ARŞİV / DOSYA DİZİNİ",
@@ -128,6 +131,7 @@
       "accessValue": "ERİŞİME AÇIK"
     },
     "protocol": {
+      "protocol": "PROTOKOL",
       "eyebrow": "SORUŞTURMA ÇERÇEVESİ",
       "heading": {
         "line1": "GÖZLEMLE.",
@@ -156,6 +160,26 @@
     "footer": {
       "copyright": "THE BLACK ARCHIVES / TÜM KAYITLAR SAKLIDIR",
       "status": "SİSTEM ÇALIŞIR DURUMDA"
+    },
+    "case01": {
+      "classifiedCase01": "GİZLİ DOSYA RAW-001",
+      "case01Reference": "DOSYA REF / RAW-001-SATI",
+      "title01": "İNDUS ÜZERİNDEN",
+      "title02": "GELEN SİNYAL",
+      "tags": [
+        "DİJİTAL ADLİ BİLİŞİM",
+        "SİNYAL İSTİHBARATI",
+        "KRİPTOGRAFİ"
+      ],
+      "restricted": "ERİŞİM KISITLI",
+      "advanced": "İLERİ SEVİYE",
+      "mixed": "KARMA"
+    },
+    "pagination": {
+      "displayingRecords": "GÖSTERİLEN KAYITLAR",
+      "totalRecords": "TOPLAM KAYIT",
+      "prev": "ÖNCEKİ",
+      "next": "SONRAKİ"
     }
   },
   "DossierPage": {
