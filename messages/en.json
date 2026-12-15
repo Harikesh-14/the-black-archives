@@ -6,6 +6,9 @@
       "initialize": "INITIALIZE",
       "tagline": "INTELLIGENCE / RESEARCH / OPERATIONS"
     },
+    "status": {
+      "pseudocode": "NODE: TBA-001 / ACCESS: OPEN"
+    },
     "hero": {
       "networkStatus": "NETWORK STATUS: OPERATIONAL",
       "eyebrow": "AN UNAUTHORIZED LOOK INTO THE UNKNOWN",
@@ -85,6 +88,9 @@
     "footer": {
       "copyright": "INDEPENDENT INVESTIGATION NETWORK / 2026",
       "status": "CONNECTION TERMINATED."
+    },
+    "misc": {
+      "signalTransmitterSubtitle": "FIG. 001 / LIVE"
     }
   },
   "LanguageSwitcher": {

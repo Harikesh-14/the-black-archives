@@ -6,6 +6,9 @@
       "initialize": "BAŞLAT",
       "tagline": "İSTİHBARAT / ARAŞTIRMA / OPERASYONLAR"
     },
+    "status": {
+      "pseudocode": "DÜĞÜM: TBA-001 / ERİŞİM: AÇIK"
+    },
     "hero": {
       "networkStatus": "AĞ DURUMU: ÇALIŞIYOR",
       "eyebrow": "BİLİNMEYENE YETKİSİZ BİR BAKIŞ",
@@ -85,6 +88,9 @@
     "footer": {
       "copyright": "BAĞIMSIZ SORUŞTURMA AĞI / 2026",
       "status": "BAĞLANTI SONLANDIRILDI."
+    },
+    "misc": {
+      "signalTransmitterSubtitle": "ŞEK. 001 / CANLI"
     }
   },
   "LanguageSwitcher": {
