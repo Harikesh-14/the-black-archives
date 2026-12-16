@@ -6,6 +6,7 @@ import Stage02 from "./stage-02";
 import Stage03 from "./stage-03";
 import Stage04 from "./stage-04";
 import Stage05 from "./stage-05";
+import Stage06 from "./stage-06";
 
 const stageComponents: Record<number, React.ComponentType> = {
   1: Stage01,
@@ -13,7 +14,7 @@ const stageComponents: Record<number, React.ComponentType> = {
   3: Stage03,
   4: Stage04,
   5: Stage05,
-  // 6: Stage06,
+  6: Stage06,
 };
 
 export default async function StagePage({
