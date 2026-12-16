@@ -65,7 +65,7 @@ export default function Stage05() {
   const [error, setError] = useState("");
   const [solved, setSolved] = useState(false);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (!identifier.trim()) {
@@ -171,7 +171,7 @@ export default function Stage05() {
             </p>
 
             <p className="font-mono text-[10px] tracking-wider text-[#86B98A]">
-              REQUIRED RESPONSE: SIGNAL LOG CODE (SIG-XX-X-XX)
+              REQUIRED RESPONSE: SIGNAL LOG CODE (XXX-XX-X-XX)
             </p>
           </div>
         </section>
@@ -337,7 +337,7 @@ export default function Stage05() {
                       setIdentifier(event.target.value);
                       setError("");
                     }}
-                    placeholder="SIG-XX-X-XX"
+                    placeholder="XXX-XX-X-XX"
                     autoComplete="off"
                     spellCheck={false}
                     className="w-full border border-[#86B98A]/20 bg-[#080A09] px-4 py-3 font-mono text-sm tracking-widest text-[#D5DED5] outline-none transition placeholder:text-[#455348] focus:border-[#86B98A]"
