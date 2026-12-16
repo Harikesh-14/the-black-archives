@@ -22,27 +22,19 @@ import HintPanel from "@/components/hints-panel";
 const hints = [
   `HINT 01 — FOLLOW THE DATES
 
-The archive is organized into daily folders.
+The archive is organized into daily folders across four dates.
 
-You do not need to read every entry individually.
-
-Look across the four available dates. One of the records contains something relevant to the investigation.`,
+Scan for anomalies or references tied to the Kalar Nullah / Sector 19B trail rather than reading every routine entry line by line.`,
 
   `HINT 02 — SEARCH THE TAG
 
-Recall the reference discovered during the earlier investigation: NULLAH-19.
-
-You can search through all log files at once using grep -rn "NULLAH-19" logs_05/.
-
-Alternatively, inspect the numbered entries individually.`,
+Search the extracted daily logs for NULLAH-19 using command-line search tools (such as grep) or by inspecting the numbered entries directly.`,
 
   `HINT 03 — THE PAIRED IDENTIFIER
 
-Finding NULLAH-19 is only half the task.
+Once you locate the matching record containing NULLAH-19, read the full entry carefully.
 
-Examine the complete matching record.
-
-The signal identifier is enclosed in square brackets near the beginning of the entry. Do not confuse it with the frequency, timestamp, or relay coordinates.`,
+Extract the signal code in SIG-XX-X-XX format—it will be required as the fourth part of the Stage 06 master key.`,
 ];
 
 function EvidenceFile({
@@ -53,8 +45,8 @@ function EvidenceFile({
   description: string;
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-lg border border-[#29352D] bg-[#0B100D] p-3">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#354338] bg-[#131B15]">
+    <div className="flex items-center gap-3 border border-[#86B98A]/15 bg-[#0B100D] p-3">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#86B98A]/20 bg-[#131B15]">
         <FileText className="h-5 w-5 text-[#86B98A]" />
       </div>
 
@@ -77,7 +69,7 @@ export default function Stage05() {
     event.preventDefault();
 
     if (!identifier.trim()) {
-      setError("Enter the recovered signal identifier.");
+      setError("NO RESPONSE DETECTED. ENTER THE SIGNAL IDENTIFIER.");
       return;
     }
 
@@ -87,7 +79,7 @@ export default function Stage05() {
       .replace(/\s+/g, "");
 
     if (normalized !== "SIG-19B-04") {
-      setError("Identifier not recognized. Re-examine the recovered logs.");
+      setError("IDENTIFIER NOT RECOGNIZED. RE-EXAMINE THE RECOVERED LOGS.");
       return;
     }
 
@@ -99,6 +91,7 @@ export default function Stage05() {
   return (
     <main className="min-h-screen bg-[#080A09] px-5 pb-20 pt-28 text-[#D5DED5] sm:px-8">
       <div className="mx-auto max-w-5xl">
+        {/* BREADCRUMB */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() =>
@@ -116,6 +109,7 @@ export default function Stage05() {
           </div>
         </div>
 
+        {/* STAGE HEADER */}
         <section className="border-b border-[#86B98A]/15 pb-10">
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <span className="border border-[#B89559]/30 bg-[#B89559]/5 px-3 py-1.5 text-[9px] tracking-[0.2em] text-[#B89559]">
@@ -129,7 +123,7 @@ export default function Stage05() {
 
           <p className="mb-3 flex items-center gap-2 text-[10px] tracking-[0.3em] text-[#86B98A]">
             <File size={14} />
-            SIGNAL INTELLIGENCE / GEOGRAPHICAL ANALYSIS
+            SIGNAL INTELLIGENCE / ARCHIVE CORRELATION
           </p>
 
           <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
@@ -138,67 +132,63 @@ export default function Stage05() {
           </h1>
 
           <p className="mt-5 max-w-2xl text-sm leading-8 text-[#89968A]">
-            A log book is discovered and it contains a code. What is this code about? Where does it leads?
+            Following the shifted coordinates and sector 19B lead from
+            Stage 04, a four-day relay log archive was recovered. Locate
+            the matching record and extract its signal code for the final
+            stage.
           </p>
         </section>
 
-        {/* Mission briefing */}
-        <section className="mb-8">
+        {/* MISSION BRIEFING */}
+        <section className="py-10">
           <div className="mb-4 flex items-center gap-2">
             <ShieldAlert className="h-4 w-4 text-[#B89559]" />
-            <h2 className="font-mono text-sm tracking-widest text-[#B89559]">
+            <h2 className="font-mono text-xs tracking-[0.2em] text-[#B89559]">
               MISSION BRIEFING
             </h2>
           </div>
 
-          <div className="space-y-4 rounded-lg border border-[#29352D] bg-[#0C110E] p-5 sm:p-6">
+          <div className="space-y-4 border border-[#86B98A]/15 bg-[#0C100D] p-5 sm:p-6">
             <div>
               <p className="mb-2 font-mono text-xs text-[#78877B]">
                 DOCUMENT: RELAY ARCHIVE RECOVERY REPORT
               </p>
               <p className="text-sm leading-7 text-[#B8C4B9]">
-                A collection of daily relay monitoring records has been
-                recovered from an unidentified source. The archive contains
-                operational logs spanning four consecutive days.
+                Analysts recovered four days of daily relay monitoring logs
+                tied to the regional sector trail. Most entries record
+                routine carrier checks, equipment status, and background
+                noise.
               </p>
             </div>
 
             <p className="text-sm leading-7 text-[#B8C4B9]">
-              Most records document routine transmission checks, carrier
-              activity, equipment status, and background interference.
-              Initial inspection has revealed no obvious indication of the
-              transmission associated with this investigation.
+              Correlate the archive against the{" "}
+              <span className="font-mono font-semibold text-[#86B98A]">
+                NULLAH-19
+              </span>{" "}
+              reference to isolate the relevant record and retrieve its
+              paired signal identifier.
             </p>
 
-            <div className="border-l-2 border-[#B89559] bg-[#15150F] px-4 py-3">
-              <p className="mb-1 font-mono text-xs tracking-wider text-[#B89559]">
-                INVESTIGATOR&apos;S OBJECTIVE
-              </p>
-              <p className="text-sm leading-7 text-[#D5DED5]">
-                Previous evidence established a connection to the reference
-                <span className="mx-1 font-mono font-semibold text-[#86B98A]">
-                  NULLAH-19
-                </span>
-                . Search the recovered archive, locate the relevant record,
-                and recover its associated signal identifier.
-              </p>
-            </div>
+            <p className="font-mono text-[10px] tracking-wider text-[#86B98A]">
+              REQUIRED RESPONSE: SIGNAL LOG CODE (SIG-XX-X-XX)
+            </p>
           </div>
         </section>
 
-        {/* Evidence package */}
-        <section className="mb-8">
+        {/* EVIDENCE PACKAGE */}
+        <section className="mb-10">
           <div className="mb-4 flex items-center gap-2">
             <Archive className="h-4 w-4 text-[#86B98A]" />
-            <h2 className="font-mono text-sm tracking-widest text-[#86B98A]">
+            <h2 className="font-mono text-xs tracking-[0.2em] text-[#86B98A]">
               EVIDENCE PACKAGE
             </h2>
           </div>
 
-          <div className="rounded-lg border border-[#29352D] bg-[#0C110E] p-5 sm:p-6">
+          <div className="border border-[#86B98A]/15 bg-[#0C100D] p-5 sm:p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#354338] bg-[#131B15]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#86B98A]/20 bg-[#131B15]">
                   <Archive className="h-6 w-6 text-[#86B98A]" />
                 </div>
 
@@ -215,14 +205,14 @@ export default function Stage05() {
               <a
                 href="/relay_logs_05.zip"
                 download="relay_logs_05.zip"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-[#526C55] bg-[#17221A] px-4 py-2.5 font-mono text-xs tracking-wider text-[#A9C7AA] transition hover:border-[#86B98A] hover:bg-[#1C2C20]"
+                className="inline-flex items-center justify-center gap-2 border border-[#86B98A]/30 bg-[#86B98A]/5 px-4 py-2.5 font-mono text-xs tracking-wider text-[#A9C7AA] transition hover:bg-[#86B98A]/10"
               >
                 <Download className="h-4 w-4" />
                 DOWNLOAD ARCHIVE
               </a>
             </div>
 
-            <div className="my-5 border-t border-[#29352D]" />
+            <div className="my-5 border-t border-[#86B98A]/10" />
 
             <div className="grid gap-3 sm:grid-cols-2">
               <EvidenceFile
@@ -243,7 +233,7 @@ export default function Stage05() {
               />
             </div>
 
-            <div className="mt-5 rounded-md border border-[#29352D] bg-[#080D0A] p-4">
+            <div className="mt-5 border border-[#86B98A]/10 bg-[#080A09] p-4">
               <div className="mb-2 flex items-center gap-2 text-[#B89559]">
                 <Terminal className="h-4 w-4" />
                 <span className="font-mono text-xs tracking-wider">
@@ -252,10 +242,9 @@ export default function Stage05() {
               </div>
 
               <p className="text-sm leading-6 text-[#9BA99D]">
-                Extract the archive and inspect the daily logs. You may search
-                through the files using command-line tools or examine their
-                entries individually. The relevant information is contained
-                within the records.
+                Extract the archive and inspect the daily log files using
+                terminal utilities or a text editor to locate the matching
+                entry.
               </p>
             </div>
 
@@ -267,46 +256,59 @@ export default function Stage05() {
           </div>
         </section>
 
-        {/* Search guidance */}
-        <section className="mb-8">
+        {/* FIELD NOTES */}
+        <section className="mb-10">
           <div className="mb-4 flex items-center gap-2">
             <Search className="h-4 w-4 text-[#86B98A]" />
-            <h2 className="font-mono text-sm tracking-widest text-[#86B98A]">
+            <h2 className="font-mono text-xs tracking-[0.2em] text-[#86B98A]">
               FIELD NOTES
             </h2>
           </div>
 
-          <div className="rounded-lg border border-[#29352D] bg-[#0C110E] p-5 sm:p-6">
+          <div className="border border-[#86B98A]/15 bg-[#0C100D] p-5 sm:p-6">
             <p className="text-sm leading-7 text-[#AAB7AC]">
-              The recovered records follow a consistent structure. Each entry
-              contains a timestamp, a record identifier, an event description,
-              and additional transmission information.
+              Entries across the daily logs follow a consistent format with
+              timestamps, record identifiers, event notes, and routing
+              details.
             </p>
 
             <p className="mt-3 text-sm leading-7 text-[#AAB7AC]">
-              The investigation has already established several relevant
-              details. Determine which record connects to the earlier
-              findings, then extract the identifier associated with that
-              record.
+              Identify the entry tied to{" "}
+              <span className="font-mono text-[#D5DED5]">NULLAH-19</span>{" "}
+              and record its signal code before moving to the final lock in
+              Stage 06.
             </p>
           </div>
         </section>
 
-        {/* Hints */}
-        <section className="mb-8">
+        {/* HINTS */}
+        <section className="mb-10 space-y-4">
+          <div>
+            <p className="text-[10px] tracking-[0.25em] text-[#86B98A]">
+              ANALYST ASSISTANCE
+            </p>
+            <h2 className="mt-2 text-xl font-medium">
+              Investigation hints
+            </h2>
+          </div>
           <HintPanel hints={hints} />
         </section>
 
-        {/* Answer submission */}
-        <section className="mb-8">
-          <div className="mb-4 flex items-center gap-2">
+        {/* ANSWER SUBMISSION */}
+        <section className="mb-12 border border-[#86B98A]/20 bg-[#0C100D]">
+          <div className="flex items-center gap-3 border-b border-[#86B98A]/10 p-5">
             <LockKeyhole className="h-4 w-4 text-[#B89559]" />
-            <h2 className="font-mono text-sm tracking-widest text-[#B89559]">
-              IDENTIFIER RECOVERY TERMINAL
-            </h2>
+            <div>
+              <p className="text-[9px] tracking-[0.25em] text-[#86B98A]">
+                ANALYST TERMINAL
+              </p>
+              <h2 className="mt-1 text-sm">
+                Identifier recovery terminal
+              </h2>
+            </div>
           </div>
 
-          <div className="rounded-lg border border-[#354338] bg-[#0C110E] p-5 sm:p-6">
+          <div className="p-5 sm:p-7">
             {!solved ? (
               <>
                 <div className="mb-5">
@@ -314,7 +316,7 @@ export default function Stage05() {
                     AWAITING ANALYST INPUT
                   </p>
                   <p className="mt-2 text-sm leading-6 text-[#AAB7AC]">
-                    Enter the signal identifier recovered from the relevant
+                    Enter the signal identifier recovered from the matching
                     relay log entry.
                   </p>
                 </div>
@@ -338,7 +340,7 @@ export default function Stage05() {
                     placeholder="SIG-XX-X-XX"
                     autoComplete="off"
                     spellCheck={false}
-                    className="w-full rounded-md border border-[#354338] bg-[#080D0A] px-4 py-3 font-mono text-sm tracking-widest text-[#D5DED5] outline-none transition placeholder:text-[#455348] focus:border-[#86B98A]"
+                    className="w-full border border-[#86B98A]/20 bg-[#080A09] px-4 py-3 font-mono text-sm tracking-widest text-[#D5DED5] outline-none transition placeholder:text-[#455348] focus:border-[#86B98A]"
                   />
 
                   {error && (
@@ -349,7 +351,7 @@ export default function Stage05() {
 
                   <button
                     type="submit"
-                    className="mt-6 flex items-center gap-3 border border-[#86B98A]/30 px-6 py-3 text-[10px] tracking-[0.2em] text-[#86B98A] transition hover:bg-[#86B98A]/10"
+                    className="mt-6 flex items-center gap-3 border border-[#86B98A]/30 bg-[#86B98A]/5 px-6 py-3 text-[10px] tracking-[0.2em] text-[#86B98A] transition hover:bg-[#86B98A]/10"
                   >
                     <Search className="h-4 w-4" />
                     VERIFY IDENTIFIER
@@ -370,7 +372,7 @@ export default function Stage05() {
                   </div>
                 </div>
 
-                <div className="my-5 rounded-md border border-[#354338] bg-[#080D0A] p-4">
+                <div className="my-5 border border-[#86B98A]/20 bg-[#080A09] p-4">
                   <p className="font-mono text-[11px] text-[#78877B]">
                     INVESTIGATION STATUS
                   </p>
@@ -378,8 +380,8 @@ export default function Stage05() {
                     STAGE 05 COMPLETE
                   </p>
                   <p className="mt-2 text-sm text-[#9BA99D]">
-                    A final evidence package has been recovered. Proceed to
-                    final review.
+                    Log identifier recorded. Proceed to Stage 06 to assemble
+                    the final key and decrypt dead_frequency.enc.
                   </p>
                 </div>
 
@@ -399,15 +401,11 @@ export default function Stage05() {
           </div>
         </section>
 
-        {/* Footer */}
-        <footer className="border-t border-[#29352D] pt-5 text-center">
-          <p className="font-mono text-[10px] tracking-[0.2em] text-[#536055]">
-            INVESTIGATION 001 // THE DEAD FREQUENCY
-          </p>
-          <p className="mt-2 text-[11px] text-[#455348]">
-            UNAUTHORIZED ACCESS TO CLASSIFIED EVIDENCE IS PROHIBITED
-          </p>
-        </footer>
+        {/* FOOTER */}
+        <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-[#86B98A]/10 pt-5 text-[9px] tracking-widest text-[#69766C]">
+          <span>THE BLACK ARCHIVES / IND-019</span>
+          <span>END OF STAGE 05 RECORD</span>
+        </div>
       </div>
     </main>
   );

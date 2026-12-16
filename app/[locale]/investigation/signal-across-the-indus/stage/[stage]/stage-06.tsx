@@ -1,46 +1,70 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import { useRouter } from "@/i18n/navigation";
 import {
   ArrowLeft,
+  Archive,
   CheckCircle2,
   Download,
   FileText,
   Fingerprint,
-  KeyRound,
   LockOpen,
   Radio,
   ShieldAlert,
   Terminal,
+  Upload,
+  Search,
 } from "lucide-react";
 
 import { completeStage } from "../../progress";
 import HintPanel from "@/components/hints-panel";
 
+// --------------------------------------------------
+// STAGE 06 HINTS
+// --------------------------------------------------
+
 const hints = [
-  `HINT 01 — ASSEMBLING THE MASTER KEY
+  `HINT 01 — THE PREVIOUS ARCHIVE
 
-Review the exact values recovered in earlier stages:
-- Stage 01 key tag: INDUS-07
-- Stage 02 grid coordinate: 26.8N-70.4E
-- Stage 04 sector code: 19B
-- Stage 05 log identifier: SIG-19B-04
+The Stage 05 investigation was not the end of the evidence collection.
 
-Join all four segments with single underscores (_) and no spaces.`,
+Return to the ZIP archive downloaded during Stage 05.
 
-  `HINT 02 — REPEATING-KEY XOR MECHANICS
+The archive may contain something that was not part of the ordinary daily log records.
 
-Convert your assembled master key string into raw UTF-8 byte values (ASCII/UTF-8 char codes).
+Inspect its extracted contents carefully.`,
 
-Read the hex bytes of dead_frequency.enc in pairs (0x00–0xFF). For byte index i, XOR ciphertextByte[i] with keyBytes[i % keyBytes.length].`,
+  `HINT 02 — BEYOND THE LOGS
 
-  `HINT 03 — DECODING THE OUTPUT
+Not every file in an intelligence archive is meant to be read directly.
 
-Once every byte is XORed with the repeating key, decode the resulting byte array as UTF-8 text.
+Pay attention to file extensions.
 
-The decrypted message will confirm your evaluation status and unlock the directorate's final note.`,
+Look for an artifact that uses an encryption-related file extension rather than an ordinary text or log extension.
+
+Do not attempt to open it as a normal document.`,
+
+  `HINT 03 — THE FINAL ARTIFACT
+
+You are looking for a file ending in .enc.
+
+Extract that file from the Stage 05 archive and return here.
+
+The terminal is capable of processing the encrypted artifact directly. Upload the file rather than copying its contents.`,
+
+  `HINT 04 — RECOVERY PROTOCOL
+
+The recovered artifact contains hexadecimal ciphertext.
+
+The terminal already possesses the master key reconstruction protocol.
+
+Once you upload the correct artifact, execute the decryption process to recover the final directorate transmission.`,
 ];
+
+// --------------------------------------------------
+// FINAL DIRECTORATE NOTE
+// --------------------------------------------------
 
 const FINAL_NOTE_CONTENT = `====================================================================
 CLASSIFICATION: EYES ONLY // PROJECT SARASWATI - SIGNAL DIRECTORATE
@@ -75,11 +99,21 @@ NOTE:         "When the second carrier wakes, you will already know
                where to look."
 ====================================================================`;
 
-function normalizePart(value: string) {
-  return value.trim().toUpperCase().replace(/\s+/g, "");
-}
+// --------------------------------------------------
+// MASTER KEY
+// --------------------------------------------------
 
-function decryptRepeatingKeyXorHex(hexInput: string, keyText: string): {
+const MASTER_KEY =
+  "INDUS-07_26.8N-70.4E_19B_SIG-19B-04";
+
+// --------------------------------------------------
+// XOR DECRYPTION
+// --------------------------------------------------
+
+function decryptRepeatingKeyXorHex(
+  hexInput: string,
+  keyText: string
+): {
   ok: boolean;
   text?: string;
   error?: string;
@@ -87,36 +121,47 @@ function decryptRepeatingKeyXorHex(hexInput: string, keyText: string): {
   const cleanedHex = hexInput.replace(/[^0-9a-fA-F]/g, "");
 
   if (!cleanedHex.length) {
-    return { ok: false, error: "HEX PAYLOAD IS EMPTY." };
+    return {
+      ok: false,
+      error: "ENCRYPTED PAYLOAD IS EMPTY.",
+    };
   }
 
   if (cleanedHex.length % 2 !== 0) {
     return {
       ok: false,
-      error: "INVALID HEX LENGTH. EXPECTED EVEN NUMBER OF HEX DIGITS.",
+      error: "INVALID HEX PAYLOAD. INCOMPLETE BYTE DETECTED.",
     };
   }
 
   const encoder = new TextEncoder();
   const keyBytes = encoder.encode(keyText);
-  if (keyBytes.length === 0) {
-    return { ok: false, error: "MASTER KEY CANNOT BE EMPTY." };
-  }
 
   const outputBytes = new Uint8Array(cleanedHex.length / 2);
+
   for (let i = 0; i < outputBytes.length; i++) {
-    const byteVal = parseInt(cleanedHex.slice(i * 2, i * 2 + 2), 16);
+    const byteVal = parseInt(
+      cleanedHex.slice(i * 2, i * 2 + 2),
+      16
+    );
+
     outputBytes[i] = byteVal ^ keyBytes[i % keyBytes.length];
   }
 
   try {
-    const decoder = new TextDecoder("utf-8", { fatal: true });
-    return { ok: true, text: decoder.decode(outputBytes) };
+    const decoder = new TextDecoder("utf-8", {
+      fatal: true,
+    });
+
+    return {
+      ok: true,
+      text: decoder.decode(outputBytes),
+    };
   } catch {
     return {
       ok: false,
       error:
-        "DECRYPTION PRODUCED INVALID UTF-8 BYTES. CHECK MASTER KEY OR HEX INPUT.",
+        "DECRYPTION FAILED. THE RECOVERED DATA IS NOT VALID UTF-8.",
     };
   }
 }
@@ -124,62 +169,106 @@ function decryptRepeatingKeyXorHex(hexInput: string, keyText: string): {
 export default function Stage06() {
   const router = useRouter();
 
-  const [stage01Key, setStage01Key] = useState("");
-  const [stage02Tag, setStage02Tag] = useState("");
-  const [stage04Sector, setStage04Sector] = useState("");
-  const [stage05Code, setStage05Code] = useState("");
+  const [selectedFile, setSelectedFile] = useState("");
   const [hexCipher, setHexCipher] = useState("");
 
   const [decryptedOutput, setDecryptedOutput] = useState("");
   const [error, setError] = useState("");
   const [solved, setSolved] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const assembledKey = useMemo(() => {
-    const p1 = normalizePart(stage01Key);
-    const p2 = normalizePart(stage02Tag);
-    const p4 = normalizePart(stage04Sector);
-    const p5 = normalizePart(stage05Code);
-    return `${p1}_${p2}_${p4}_${p5}`;
-  }, [stage01Key, stage02Tag, stage04Sector, stage05Code]);
+  // ------------------------------------------------
+  // FILE UPLOAD
+  // ------------------------------------------------
 
-  function handleDecrypt(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function handleFileUpload(
+    event: ChangeEvent<HTMLInputElement>
+  ) {
+    const file = event.target.files?.[0];
 
-    if (
-      !stage01Key.trim() ||
-      !stage02Tag.trim() ||
-      !stage04Sector.trim() ||
-      !stage05Code.trim()
-    ) {
-      setError("ALL FOUR KEY SEGMENTS ARE REQUIRED TO ASSEMBLE THE MASTER KEY.");
-      return;
-    }
+    if (!file) return;
 
-    const result = decryptRepeatingKeyXorHex(hexCipher, assembledKey);
-    if (!result.ok || !result.text) {
-      setError(result.error ?? "UNABLE TO DECRYPT PAYLOAD.");
-      return;
-    }
+    setError("");
+    setSolved(false);
+    setDecryptedOutput("");
+    setHexCipher("");
+    setSelectedFile("");
 
-    const upperText = result.text.toUpperCase();
-    const looksValid =
-      upperText.includes("SARASWATI") ||
-      upperText.includes("EVALUATION") ||
-      upperText.includes("SILENT MONSOON") ||
-      upperText.includes("CASE-002");
-
-    if (!looksValid) {
-      setDecryptedOutput(result.text);
-      setSolved(false);
+    if (!file.name.toLowerCase().endsWith(".enc")) {
       setError(
-        "DECRYPTED TEXT DOES NOT MATCH EXPECTED DIRECTORATE MARKERS. VERIFY YOUR 4-PART KEY AND HEX FILE."
+        "INVALID ARTIFACT. THE TERMINAL EXPECTS AN ENCRYPTED .ENC FILE."
+      );
+
+      event.target.value = "";
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const content = await file.text();
+
+      if (!content.trim()) {
+        throw new Error("THE UPLOADED ARTIFACT IS EMPTY.");
+      }
+
+      setHexCipher(content);
+      setSelectedFile(file.name);
+
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "UNABLE TO READ THE UPLOADED ARTIFACT."
+      );
+
+      event.target.value = "";
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // ------------------------------------------------
+  // DECRYPTION
+  // ------------------------------------------------
+
+  function handleDecrypt() {
+    setError("");
+    setSolved(false);
+    setDecryptedOutput("");
+
+    if (!selectedFile || !hexCipher) {
+      setError(
+        "NO ENCRYPTED ARTIFACT DETECTED. RECOVER AND UPLOAD THE FILE FIRST."
+      );
+      return;
+    }
+
+    const result = decryptRepeatingKeyXorHex(
+      hexCipher,
+      MASTER_KEY
+    );
+
+    if (!result.ok || result.text === undefined) {
+      setError(
+        result.error ?? "UNABLE TO DECRYPT THE ARTIFACT."
+      );
+      return;
+    }
+
+    setDecryptedOutput(result.text);
+
+    // Verify the complete recovered transmission.
+    // A partial keyword match is not sufficient.
+
+    if (result.text !== FINAL_NOTE_CONTENT) {
+      setError(
+        "DECRYPTION OUTPUT DOES NOT MATCH THE EXPECTED DIRECTORATE TRANSMISSION. VERIFY THE RECOVERED ARTIFACT."
       );
       return;
     }
 
     completeStage(6);
-    setDecryptedOutput(result.text);
-    setError("");
     setSolved(true);
   }
 
@@ -187,11 +276,14 @@ export default function Stage06() {
     const blob = new Blob([FINAL_NOTE_CONTENT], {
       type: "text/plain;charset=utf-8",
     });
+
     const url = URL.createObjectURL(blob);
+
     const link = document.createElement("a");
     link.href = url;
     link.download = "final_note.txt";
     link.click();
+
     URL.revokeObjectURL(url);
   }
 
@@ -230,7 +322,7 @@ export default function Stage06() {
 
           <p className="mb-3 flex items-center gap-2 text-[10px] tracking-[0.3em] text-[#86B98A]">
             <Radio size={14} />
-            ARCHIVE DECRYPTION / DIRECTORATE HANDOFF
+            ARCHIVE RECOVERY / DIRECTORATE HANDOFF
           </p>
 
           <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
@@ -239,14 +331,16 @@ export default function Stage06() {
           </h1>
 
           <p className="mt-5 max-w-2xl text-sm leading-8 text-[#89968A]">
-            Every earlier artifact pointed toward a single encrypted file:
-            dead_frequency.enc. Assemble the four-part master key from
-            your prior findings and apply repeating-key XOR to open the
-            final transmission.
+            The final investigation has uncovered evidence of
+            an additional encrypted artifact hidden within the
+            previously recovered archive.
+
+            Locate the artifact, extract it, and submit it to
+            the directorate terminal for final analysis.
           </p>
         </section>
 
-        {/* BRIEFING */}
+        {/* DIRECTORATE BRIEFING */}
         <section className="py-10">
           <div className="mb-6 flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center border border-[#86B98A]/20 text-[#86B98A]">
@@ -255,35 +349,135 @@ export default function Stage06() {
 
             <div>
               <p className="text-[9px] tracking-[0.25em] text-[#86B98A]">
-                FINAL LOCK // INDUS-WEST ARCHIVE
+                PRIORITY MESSAGE // INDUS-WEST ARCHIVE
               </p>
+
               <h2 className="mt-1 text-sm tracking-wide">
-                Cipher protocol & key structure
+                Final recovery instructions
               </h2>
             </div>
           </div>
 
           <div className="border border-[#B89559]/20 bg-[#0C100D] p-5 font-mono text-xs leading-7 text-[#AAB6AA] sm:p-6">
             <p className="text-[#B89559]">
-              === FINAL LOCK // INDUS-WEST ARCHIVE ===
+              === DIRECTORATE MEMORANDUM ===
             </p>
-            <p className="mt-2">
-              To decrypt dead_frequency.enc, assemble the 4-part master key:
-            </p>
-            <p className="mt-2 text-[#D5DED5]">
-              [STAGE-01 KEY]_[STAGE-02 TAG]_[STAGE-04 SECTOR]_[STAGE-05 LOG CODE]
-            </p>
+
             <p className="mt-4">
-              Cipher: Repeating-Key XOR (Hex input -&gt; UTF-8 output)
+              Analyst,
             </p>
+
+            <p className="mt-3">
+              Your previous investigation has concluded.
+              However, our review of the recovered evidence
+              archive has identified an additional artifact
+              that was not part of the ordinary intelligence
+              records.
+            </p>
+
+            <p className="mt-3">
+              The artifact was deliberately separated from
+              the visible investigation material and remains
+              concealed within the archive recovered during
+              the previous stage.
+            </p>
+
+            <p className="mt-3 text-[#D5DED5]">
+              Your final assignment is to locate this artifact,
+              extract it, and submit it to the archive recovery
+              terminal below.
+            </p>
+
+            <p className="mt-4 text-[#86B98A]">
+              RECOVERY SOURCE: STAGE 05 DOWNLOADED ARCHIVE
+            </p>
+
             <p className="text-[#86B98A]">
-              Note: Do not add spaces. Use uppercase letters and hyphens
-              exactly as recovered.
+              SUBMISSION: ENCRYPTED ARTIFACT FILE
+            </p>
+
+            <p className="mt-4">
+              The terminal will handle the cryptographic
+              recovery procedure automatically.
+            </p>
+
+            <p className="mt-4 text-[#B89559]">
+              Do not modify the recovered artifact.
+              Its integrity is essential.
+            </p>
+
+            <p className="mt-4">
+              Good luck, Analyst.
+            </p>
+
+            <p className="mt-4 text-[#69766C]">
+              === END OF MEMORANDUM ===
             </p>
           </div>
         </section>
 
-        {/* KEY ASSEMBLER & XOR CONSOLE */}
+        {/* RECOVERY GUIDANCE */}
+
+        <section className="mb-10 border border-[#86B98A]/15 bg-[#0C100D] p-5 sm:p-6">
+
+          <div className="mb-5 flex items-center gap-3">
+
+            <Search size={17} className="text-[#86B98A]" />
+
+            <div>
+              <p className="text-[9px] tracking-[0.25em] text-[#86B98A]">
+                ANALYST REFERENCE
+              </p>
+              <h2 className="mt-1 text-sm">
+                Artifact recovery protocol
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-3">
+            <div>
+              <Archive size={19} className="mb-3 text-[#B89559]" />
+
+              <p className="font-mono text-[10px] tracking-widest text-[#D5DED5]">
+                01 / RETURN
+              </p>
+
+              <p className="mt-2 text-xs leading-6 text-[#89968A]">
+                Locate the ZIP archive downloaded during
+                Stage 05.
+              </p>
+            </div>
+
+            <div>
+              <Search size={19} className="mb-3 text-[#B89559]" />
+
+              <p className="font-mono text-[10px] tracking-widest text-[#D5DED5]">
+                02 / INVESTIGATE
+              </p>
+
+              <p className="mt-2 text-xs leading-6 text-[#89968A]">
+                Extract the archive and inspect its contents
+                for the concealed encrypted artifact.
+              </p>
+            </div>
+
+            <div>
+              <Upload size={19} className="mb-3 text-[#B89559]" />
+
+              <p className="font-mono text-[10px] tracking-widest text-[#D5DED5]">
+                03 / SUBMIT
+              </p>
+
+              <p className="mt-2 text-xs leading-6 text-[#89968A]">
+                Upload the recovered artifact to this
+                terminal without modifying its contents.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ARCHIVE UPLOAD TERMINAL */}
+
         <section className="border border-[#86B98A]/20 bg-[#0C100D]">
           <div className="flex items-center gap-3 border-b border-[#86B98A]/10 p-5">
             <Terminal size={17} className="text-[#86B98A]" />
@@ -292,154 +486,107 @@ export default function Stage06() {
                 ANALYST TERMINAL
               </p>
               <h2 className="mt-1 text-sm">
-                Master key assembler &amp; XOR decryptor
+                Encrypted artifact recovery
               </h2>
             </div>
           </div>
 
-          <form onSubmit={handleDecrypt} className="space-y-6 p-5 sm:p-7">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="k1"
-                  className="mb-2 block font-mono text-[10px] tracking-widest text-[#86B98A]"
-                >
-                  01 / STAGE-01 KEY
-                </label>
-                <input
-                  id="k1"
-                  type="text"
-                  value={stage01Key}
-                  onChange={(e) => {
-                    setStage01Key(e.target.value);
-                    setError("");
-                  }}
-                  placeholder="e.g. INDUS-07"
-                  autoComplete="off"
-                  spellCheck={false}
-                  className="w-full border border-[#86B98A]/20 bg-[#080A09] px-4 py-3 font-mono text-xs uppercase text-[#D5DED5] outline-none focus:border-[#86B98A]/60"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="k2"
-                  className="mb-2 block font-mono text-[10px] tracking-widest text-[#86B98A]"
-                >
-                  02 / STAGE-02 TAG
-                </label>
-                <input
-                  id="k2"
-                  type="text"
-                  value={stage02Tag}
-                  onChange={(e) => {
-                    setStage02Tag(e.target.value);
-                    setError("");
-                  }}
-                  placeholder="e.g. 26.8N-70.4E"
-                  autoComplete="off"
-                  spellCheck={false}
-                  className="w-full border border-[#86B98A]/20 bg-[#080A09] px-4 py-3 font-mono text-xs uppercase text-[#D5DED5] outline-none focus:border-[#86B98A]/60"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="k4"
-                  className="mb-2 block font-mono text-[10px] tracking-widest text-[#86B98A]"
-                >
-                  03 / STAGE-04 SECTOR
-                </label>
-                <input
-                  id="k4"
-                  type="text"
-                  value={stage04Sector}
-                  onChange={(e) => {
-                    setStage04Sector(e.target.value);
-                    setError("");
-                  }}
-                  placeholder="e.g. 19B"
-                  autoComplete="off"
-                  spellCheck={false}
-                  className="w-full border border-[#86B98A]/20 bg-[#080A09] px-4 py-3 font-mono text-xs uppercase text-[#D5DED5] outline-none focus:border-[#86B98A]/60"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="k5"
-                  className="mb-2 block font-mono text-[10px] tracking-widest text-[#86B98A]"
-                >
-                  04 / STAGE-05 LOG CODE
-                </label>
-                <input
-                  id="k5"
-                  type="text"
-                  value={stage05Code}
-                  onChange={(e) => {
-                    setStage05Code(e.target.value);
-                    setError("");
-                  }}
-                  placeholder="e.g. SIG-19B-04"
-                  autoComplete="off"
-                  spellCheck={false}
-                  className="w-full border border-[#86B98A]/20 bg-[#080A09] px-4 py-3 font-mono text-xs uppercase text-[#D5DED5] outline-none focus:border-[#86B98A]/60"
-                />
-              </div>
-            </div>
-
-            {/* ASSEMBLED KEY PREVIEW */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border border-[#86B98A]/15 bg-[#080A09] px-4 py-3">
-              <div className="flex items-center gap-2 font-mono text-[10px] tracking-widest text-[#69766C]">
-                <KeyRound size={14} className="text-[#B89559]" />
-                <span>ASSEMBLED MASTER KEY</span>
-              </div>
-              <span className="break-all font-mono text-xs text-[#B89559]">
-                {assembledKey}
-              </span>
-            </div>
-
-            {/* HEX PAYLOAD INPUT */}
+          <div className="space-y-6 p-5 sm:p-7">
+            {/* UPLOAD AREA */}
             <div>
+              <p className="mb-3 font-mono text-[10px] tracking-widest text-[#86B98A]">
+                01 / SUBMIT RECOVERED ARTIFACT
+              </p>
+
               <label
-                htmlFor="hex-payload"
-                className="mb-2 block font-mono text-[10px] tracking-widest text-[#69766C]"
+                htmlFor="artifact-upload"
+                className="group flex cursor-pointer flex-col items-center justify-center border border-dashed border-[#86B98A]/30 bg-[#080A09] px-5 py-12 text-center transition hover:border-[#86B98A]/60 hover:bg-[#86B98A]/3"
               >
-                DEAD_FREQUENCY.ENC (HEX BYTES)
+
+                <div className="mb-4 flex h-14 w-14 items-center justify-center border border-[#86B98A]/20 text-[#86B98A] transition group-hover:border-[#86B98A]/50">
+                  <Upload size={23} />
+                </div>
+
+                <p className="font-mono text-xs tracking-widest text-[#D5DED5]">
+                  {loading
+                    ? "READING ARTIFACT..."
+                    : "SELECT RECOVERED ARTIFACT"}
+                </p>
+
+                <p className="mt-2 max-w-sm text-xs leading-6 text-[#69766C]">
+                  Upload the encrypted file extracted
+                  from the Stage 05 evidence archive.
+                </p>
+
+                <span className="mt-4 border border-[#86B98A]/30 px-4 py-2 font-mono text-[9px] tracking-widest text-[#86B98A] transition group-hover:bg-[#86B98A]/10">
+                  BROWSE FILES
+                </span>
+
+                <input
+                  id="artifact-upload"
+                  type="file"
+                  accept=".enc"
+                  onChange={handleFileUpload}
+                  disabled={loading || solved}
+                  className="sr-only"
+                />
               </label>
-              <textarea
-                id="hex-payload"
-                rows={4}
-                value={hexCipher}
-                onChange={(e) => {
-                  setHexCipher(e.target.value);
-                  setError("");
-                }}
-                placeholder="PASTE HEX BYTES FROM DEAD_FREQUENCY.ENC..."
-                autoComplete="off"
-                spellCheck={false}
-                className="w-full border border-[#86B98A]/20 bg-[#080A09] p-4 font-mono text-xs leading-6 text-[#D5DED5] outline-none focus:border-[#86B98A]/60"
-              />
             </div>
 
+            {/* SELECTED FILE */}
+
+            {selectedFile && (
+              <div className="flex flex-wrap items-center justify-between gap-3 border border-[#86B98A]/20 bg-[#080A09] p-4">
+                <div className="flex min-w-0 items-center gap-3">
+                  <FileText
+                    size={20}
+                    className="shrink-0 text-[#86B98A]"
+                  />
+                  <div className="min-w-0">
+                    <p className="break-all font-mono text-xs text-[#D5DED5]">
+                      {selectedFile}
+                    </p>
+                    <p className="mt-1 font-mono text-[9px] tracking-widest text-[#86B98A]">
+                      ARTIFACT LOADED SUCCESSFULLY
+                    </p>
+                  </div>
+                </div>
+
+                <CheckCircle2
+                  size={17}
+                  className="shrink-0 text-[#86B98A]"
+                />
+              </div>
+            )}
+
+            {/* ERROR */}
             {error && (
-              <div className="flex items-start gap-2 border border-red-500/30 bg-red-950/20 p-3 font-mono text-xs text-red-400">
-                <ShieldAlert size={15} className="mt-0.5 shrink-0" />
+              <div className="flex items-start gap-2 border border-red-500/30 bg-red-950/20 p-3 font-mono text-xs leading-6 text-red-400">
+                <ShieldAlert size={15} className="mt-1 shrink-0" />
                 <span>{error}</span>
               </div>
             )}
 
-            <button
-              type="submit"
-              className="flex items-center gap-3 border border-[#86B98A]/40 bg-[#86B98A]/10 px-6 py-4 font-mono text-[10px] tracking-[0.2em] text-[#86B98A] transition hover:bg-[#86B98A]/20"
-            >
-              <LockOpen size={15} />
-              EXECUTE XOR DECRYPTION
-            </button>
-          </form>
+            {/* DECRYPT */}
+            <div className="border-t border-[#86B98A]/10 pt-6">
+              <p className="mb-3 font-mono text-[10px] tracking-widest text-[#69766C]">
+                02 / EXECUTE ARCHIVE RECOVERY
+              </p>
 
-          {/* DECRYPTED OUTPUT & FINAL NOTE UNLOCK */}
-          {(decryptedOutput || solved) && (
+              <button
+                type="button"
+                onClick={handleDecrypt}
+                disabled={!selectedFile || loading || solved}
+                className="flex items-center gap-3 border border-[#86B98A]/40 bg-[#86B98A]/10 px-6 py-4 font-mono text-[10px] tracking-[0.2em] text-[#86B98A] transition hover:bg-[#86B98A]/20 disabled:cursor-not-allowed disabled:opacity-30"
+              >
+                <LockOpen size={15} />
+                EXECUTE DECRYPTION
+              </button>
+            </div>
+          </div>
+
+          {/* DECRYPTED OUTPUT */}
+          {decryptedOutput && (
             <div className="space-y-6 border-t border-[#86B98A]/15 bg-[#080A09] p-5 sm:p-7">
               <div>
                 <p className="font-mono text-[10px] tracking-[0.25em] text-[#86B98A]">
@@ -450,11 +597,16 @@ export default function Stage06() {
                 </pre>
               </div>
 
+              {/* SUCCESS */}
               {solved && (
                 <div className="border border-[#B89559]/30 bg-[#0C100D] p-5 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#86B98A]/10 pb-4">
                     <div className="flex items-center gap-3">
-                      <CheckCircle2 size={20} className="text-[#86B98A]" />
+                      <CheckCircle2
+                        size={20}
+                        className="text-[#86B98A]"
+                      />
+
                       <div>
                         <p className="font-mono text-[10px] tracking-[0.25em] text-[#86B98A]">
                           EVALUATION COMPLETE // DOSSIER UNLOCKED
@@ -478,8 +630,8 @@ export default function Stage06() {
                   <div className="mt-4 flex items-start gap-2 font-mono text-xs text-[#B89559]">
                     <FileText size={15} className="mt-0.5 shrink-0" />
                     <span>
-                      EYES ONLY // PROJECT SARASWATI — NEXT CASE QUEUED:
-                      CASE-002 // &quot;SILENT MONSOON&quot;
+                      EYES ONLY // PROJECT SARASWATI —
+                      NEXT CASE QUEUED: CASE-002 // "SILENT MONSOON"
                     </span>
                   </div>
 
@@ -501,6 +653,10 @@ export default function Stage06() {
             <h2 className="mt-2 text-xl font-medium">
               Investigation hints
             </h2>
+            <p className="mt-2 text-xs leading-6 text-[#69766C]">
+              Need assistance locating the final artifact?
+              Consult the recovery hints progressively.
+            </p>
           </div>
           <HintPanel hints={hints} />
         </section>
