@@ -20,36 +20,36 @@ import HintPanel from "@/components/hints-panel";
 const hints = [
   `HINT 1 — PATTERN RECOGNITION
 
-The intercepted transmission is not random noise.
+The intercepted payload is not random noise.
 
-Examine its structure carefully. A combination of uppercase and lowercase letters, numbers, and special characters ending with '=' may reveal something about the encoding used.
-
-Start by identifying the format before attempting to decipher the message.`,
+Look closely at its character set and trailing '=' padding. That pattern is a classic clue about how the data was encoded before transport.`,
 
   `HINT 2 — CIPHER IDENTIFICATION
 
-The transmission involves two different transformations: one changes how the data is represented, while the other alters the alphabetic characters.
+The burst uses two distinct layers: one shifts alphabetic letters by a fixed offset, while the other encodes byte representations.
 
-Think about reversing these transformations in the correct order.
+Reverse the outer framing layer first, then handle the letter shift in the right order.`,
 
-A familiar letter-substitution technique involving a shift of 13 positions might be relevant.`,
+  `HINT 3 — PIPELINE EXECUTION
 
-  `HINT 3 — DECRYPTION TRAIL
+Follow the transform order noted in the raw burst header:
 
-The intercepted transmission requires the following sequence of operations:
+1. Apply ROT13 to the payload string.
+2. Decode the Base64 result into hex bytes.
+3. Convert the hex bytes into ASCII text.
 
-1. Apply ROT13 to the original payload.
-2. Decode the resulting string from Base64 into hexadecimal.
-3. Convert the hexadecimal bytes into ASCII text.
-
-The recovered message contains a radio frequency and a key identifier. Both are important for proceeding with the investigation.`,
+Keep the recovered frequency and key tag—both feed directly into later stages of the case.`,
 ];
 
-// Replace this with the verified Stage 01 solution.
 const STAGE_01_ANSWER = "RF 9840.5 KHZ / KEY: INDUS-07";
 
 function normalizeAnswer(value: string) {
-  return value.trim().toUpperCase();
+  return value
+    .trim()
+    .toUpperCase()
+    .replace(/\s*\/\s*/g, " / ")
+    .replace(/\s*:\s*/g, ": ")
+    .replace(/\s+/g, " ");
 }
 
 function EvidenceFile({
@@ -81,9 +81,7 @@ function EvidenceFile({
         </span>
       </div>
 
-      <div className="overflow-x-auto p-5">
-        {children}
-      </div>
+      <div className="overflow-x-auto p-5">{children}</div>
     </div>
   );
 }
@@ -101,10 +99,7 @@ export default function Stage01() {
       return;
     }
 
-    if (
-      normalizeAnswer(answer) !==
-      normalizeAnswer(STAGE_01_ANSWER)
-    ) {
+    if (normalizeAnswer(answer) !== normalizeAnswer(STAGE_01_ANSWER)) {
       setError("INCORRECT FINDING. EVIDENCE DOES NOT MATCH.");
       return;
     }
@@ -117,11 +112,12 @@ export default function Stage01() {
   return (
     <main className="min-h-screen bg-[#080A09] px-5 pb-20 pt-28 text-[#D5DED5] sm:px-8">
       <div className="mx-auto max-w-5xl">
-
         {/* BREADCRUMB */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <button
-            onClick={() => router.push("/investigation/signal-across-the-indus")}
+            onClick={() =>
+              router.push("/investigation/signal-across-the-indus")
+            }
             className="flex items-center gap-2 text-[10px] tracking-widest text-[#89968A] transition hover:text-[#86B98A]"
           >
             <ArrowLeft size={14} />
@@ -157,9 +153,9 @@ export default function Stage01() {
           </h1>
 
           <p className="mt-5 max-w-2xl text-sm leading-8 text-[#89968A]">
-            Your first objective is to recover the information hidden
-            inside an intercepted transmission. The payload contains
-            information required to access the next piece of evidence.
+            Decode the initial burst captured on node RJR-04 to recover
+            the follow-on frequency and key tag needed to continue the
+            investigation.
           </p>
         </section>
 
@@ -182,31 +178,32 @@ export default function Stage01() {
 
           <div className="space-y-5 text-sm leading-8 text-[#AAB6AA]">
             <p>
-              At 02:14 AM on a humid monsoon night near the western
-              border of Rajasthan, an independent signal analyst
-              monitoring unusual radio activity picks up a transmission
-              unlike anything previously recorded.
+              At 02:14 AM during a humid monsoon night near the western
+              border of Rajasthan, receiving node RJR-04 logs an anomalous
+              1.8-second burst on 14,285.0 kHz. Unlike typical static or
+              drift, the carrier locks cleanly with a sharp digital-voice
+              sideband before cutting out.
             </p>
 
             <p>
-              The signal originates from a restricted frequency.
-              It begins with a clear sequence of five numbers, followed
-              by a calm voice speaking in Urdu with a military-style tone.
+              A short five-digit preamble precedes a calm, disciplined Urdu
+              voice reading a check sequence under callsign UNK-00. No
+              external relay station is confirmed on adjacent bands, and
+              the burst behaves more like a targeted test packet than random
+              border chatter.
             </p>
 
             <p>
-              The transmission is associated with an unknown station
-              identifier. Its origin and purpose remain unverified.
-              The available recording is incomplete, but the recovered
-              data packet appears to contain information that may unlock
-              another audio recording.
+              Extracting the hidden routing line from this packet reveals
+              both where to tune next and the key identifier required for
+              downstream verification.
             </p>
           </div>
 
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
             {[
               ["GHOST CALLSIGN", "UNK-00"],
-              ["FREQUENCY", "14,285.0 kHz"],
+              ["INITIAL FREQUENCY", "14,285.0 kHz"],
               ["RECEIVING NODE", "RJR-04"],
             ].map(([label, value]) => (
               <div
@@ -234,17 +231,19 @@ export default function Stage01() {
           </div>
 
           <h2 className="text-lg font-medium">
-            Recover the hidden transmission data.
+            Recover the hidden routing frequency and key tag.
           </h2>
 
           <p className="mt-3 text-sm leading-7 text-[#89968A]">
-            Examine the recovered payload and identify the radio
-            frequency and key identifier contained within it.
-            Both values are required to proceed with the investigation.
+            Decode the payload inside{" "}
+            <span className="font-mono text-[#D5DED5]">intercept_01.txt</span>{" "}
+            to extract the next radio frequency and key identifier. Record
+            both values carefully—the key tag will be needed again later in
+            the archive.
           </p>
 
           <p className="mt-4 font-mono text-[10px] tracking-wider text-[#86B98A]">
-            REQUIRED RESPONSE: FREQUENCY + KEY IDENTIFIER
+            EXPECTED FORMAT: RF &lt;FREQUENCY&gt; KHZ / KEY: &lt;KEY_TAG&gt;
           </p>
         </section>
 
@@ -258,8 +257,8 @@ export default function Stage01() {
               Evidence files
             </h2>
             <p className="mt-2 text-xs leading-6 text-[#69766C]">
-              Three recovered files have been attached to this case.
-              Examine their contents carefully.
+              Two recovered files have been attached to this case.
+              Inspect both before submitting your finding.
             </p>
           </div>
 
@@ -304,11 +303,10 @@ HxLtBGt0ZP41VRgVJvNiVRgSJGbtFH5RIIZgZQp=
               </p>
 
               <p>
-                A second voice clip on 9840.5 kHz was logged right
-                after the burst, but the audio file only opens once
-                you extract the key tag from this text packet.
-                Ignore the UNK-00 header for now—focus on decoding
-                the payload string.
+                A follow-on voice capture was logged right after the
+                burst, but the operator&apos;s routing line is locked
+                inside the encoded payload. Decode the string to recover
+                the target frequency and key tag.
               </p>
             </div>
           </EvidenceFile>
@@ -344,12 +342,12 @@ HxLtBGt0ZP41VRgVJvNiVRgSJGbtFH5RIIZgZQp=
                 </p>
 
                 <h3 className="mt-3 text-xl">
-                  Evidence recovered.
+                  Routing frequency and key recovered.
                 </h3>
 
                 <p className="mt-3 text-sm leading-7 text-[#89968A]">
-                  Your findings have been verified. The next stage
-                  of this investigation is now accessible.
+                  Your finding is verified. Proceed to Stage 02 to tune
+                  the receiver and trace the follow-on transmission.
                 </p>
 
                 <button
@@ -366,12 +364,6 @@ HxLtBGt0ZP41VRgVJvNiVRgSJGbtFH5RIIZgZQp=
               </div>
             ) : (
               <>
-                <p className="mb-5 text-sm leading-7 text-[#89968A]">
-                  Enter the recovered frequency and key identifier
-                  in the required format. Your submission will be
-                  checked against the investigation records.
-                </p>
-
                 <label
                   htmlFor="stage-answer"
                   className="mb-3 block text-[9px] tracking-[0.2em] text-[#69766C]"
@@ -389,22 +381,19 @@ HxLtBGt0ZP41VRgVJvNiVRgSJGbtFH5RIIZgZQp=
                   onKeyDown={(event) => {
                     if (event.key === "Enter") handleSubmit();
                   }}
-                  placeholder="ENTER FREQUENCY AND KEY IDENTIFIER..."
                   autoComplete="off"
                   spellCheck={false}
                   className="w-full border border-[#86B98A]/20 bg-[#080A09] px-4 py-4 font-mono text-sm text-[#D5DED5] outline-none transition placeholder:text-[#465248] focus:border-[#86B98A]/60"
                 />
 
                 {error && (
-                  <p className="mt-3 text-xs text-red-400">
-                    {error}
-                  </p>
+                  <p className="mt-3 text-xs text-red-400">{error}</p>
                 )}
 
                 <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <p className="text-[10px] leading-5 text-[#69766C]">
-                    All submitted findings are case-sensitive only
-                    where explicitly specified.
+                    Case-insensitive matching is active; preserve hyphens
+                    and decimal values accurately.
                   </p>
 
                   <button
