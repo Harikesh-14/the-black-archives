@@ -17,37 +17,25 @@ import HintPanel from "@/components/hints-panel";
 import Stage02Receiver from "../../components/stage-02-receiver";
 
 const hints = [
-  `HINT 1 — Following the Clue
+  `HINT 1 — FOLLOWING THE CLUE
 
-The note attached to the receiver contains more than just a cryptic statement.
+Look at the geographical context and the maintenance annotation together:
 
 "The river's name is the key. It repeats where the signal begins."
 
-Pay attention to the words "river" and "repeats". They may describe something directly related to the encryption rather than the physical transmission itself.
+Focus on how a keyword tied to the region's river can act as a repeating shift across alphabetic characters.`,
 
-Do not overlook the geographical clues in the previous evidence.`,
+  `HINT 2 — UNDERSTANDING THE CIPHER
 
-  `HINT 2 — Understanding the Cipher
+Unlike a single fixed shift such as ROT13, a repeating keyword changes the shift letter-by-letter and cycles back to its first letter once exhausted.
 
-The message may have been encrypted using a repeating-key substitution cipher.
+Examine which characters in the ciphered fragment are letters versus numbers or punctuation.`,
 
-In this method, a keyword is used to determine how each letter of the original message is shifted. Once the keyword ends, it starts again from the beginning.
+  `HINT 3 — THE DECRYPTION APPROACH
 
-This is different from a fixed-shift cipher like ROT13.
+Use the river name associated with the case sector as a Vigenère key starting at the beginning of the encrypted fragment.
 
-The attached note provides an important clue about the nature of this keyword and how it is used.`,
-
-  `HINT 3 — The Decryption Approach
-
-Investigate the river associated with the location or sector referenced in the previous evidence.
-
-Its name may provide the keyword required to decrypt the intercepted message.
-
-A cipher that uses a repeating keyword to determine different alphabetical shifts is commonly known as the Vigenère cipher.
-
-Try using the suspected river name as the repeating key. Pay attention to the beginning of the intercepted message, where the key sequence starts.
-
-The correct keyword and cipher configuration should turn the unreadable transmission into something meaningful.`,
+Once decoded into the grid format (GRID: <LAT>-<LON>), retain that grid coordinate for Stage 03.`,
 ];
 
 function EvidenceFile({
@@ -116,10 +104,10 @@ export default function Stage02() {
               THE SECONDARY SIGNAL.
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-[#89968A]">
-              A second transmission has surfaced in the receiver logs.
-              The voice recording is short, the source is unknown, and
-              the accompanying text appears to be encrypted. Recover
-              what the operator intended to conceal.
+              Tuning to the frequency recovered in Stage 01 yields an
+              18-second voice capture and an accompanying coded string.
+              Decode the hidden grid location to direct Stage 03
+              reconnaissance.
             </p>
           </div>
 
@@ -142,10 +130,10 @@ export default function Stage02() {
             </div>
             <div className="border border-[#86B98A]/10 bg-[#0C100D] p-4">
               <p className="font-mono text-[9px] tracking-widest text-[#69766C]">
-                ENCRYPTION
+                PAYLOAD STATE
               </p>
               <p className="mt-2 font-mono text-sm text-[#B89559]">
-                SUSPECTED
+                ENCODED
               </p>
             </div>
           </div>
@@ -162,25 +150,15 @@ export default function Stage02() {
 
           <div className="border border-[#86B98A]/15 bg-[#0C100D] p-5 sm:p-6">
             <p className="text-sm leading-7 text-[#89968A]">
-              Following the recovery of the first data packet, the
-              communications division identified a secondary transmission
-              recorded by node RJR-04. Unlike the previous burst, this
-              transmission contains a spoken message.
+              With the routing frequency from Stage 01 locked in, node
+              RJR-04 isolates a clean 18-second voice transmission on
+              9840.5 kHz. The speaker references Sector 19-B, Kalar
+              Nullah, and a confirmation code before signing off.
             </p>
             <p className="mt-4 text-sm leading-7 text-[#89968A]">
-              The recording references Sector 19-B and Kalar Nullah.
-              Alongside it, analysts recovered an encrypted fragment:
-            </p>
-            <div className="my-5 border border-[#B89559]/20 bg-[#080A09] px-4 py-4 text-center">
-              <p className="font-mono text-lg tracking-[0.15em] text-[#B89559] sm:text-xl">
-                OELX: 26.8F-70.4M
-              </p>
-            </div>
-            <p className="text-sm leading-7 text-[#89968A]">
-              A handwritten note suggests that the river's name is
-              connected to the encryption. Your task is to recover the
-              transmission and determine what the encrypted fragment
-              represents.
+              A short coded string attached to the log appears to mask
+              target coordinates. Recover the clear grid designation so a
+              reconnaissance team can be tasked for Stage 03.
             </p>
           </div>
         </section>
@@ -204,66 +182,38 @@ Classification: INTERCEPTED / RESTRICTED
 
 --------------------------------------------------
 
-SECONDARY TRANSMISSION RECOVERED
-
-A second transmission has been detected within the receiver's scanning range.
-
-Initial analysis suggests that the signal is being transmitted from an unidentified location within the Rajasthan sector.
-
-The receiver has registered multiple signals across the monitored frequency spectrum. Most contain nothing beyond continuous background noise.
-
-However, one frequency produces a stable transmission.
-
-SIGNAL IDENTIFICATION
+SECONDARY TRANSMISSION LOGGED
 
 Frequency: 9840.5 kHz
 Source: UNKNOWN
 Signal Type: VOICE
-Encryption: SUSPECTED
 Duration: 00:18.0
 
 --------------------------------------------------
 
-PRELIMINARY TRANSCRIPTION
-
-The recovered audio contains a short spoken message:
+TRANSCRIPTION
 
 "Relay check on nine-eight-four-zero decimal five.
 Sector one-nine-bravo, Kalar Nullah.
 Confirm zero-seven."
 
-The transmission appears deliberate. The speaker provides no further identification.
-
 --------------------------------------------------
 
-ADDITIONAL INTELLIGENCE
-
-A fragment of encrypted text was recovered alongside the transmission:
+ATTACHED PACKET FRAGMENT
 
 OELX: 26.8F-70.4M
 
-The fragment appears to contain geographical information, although its meaning remains uncertain.
-
-A handwritten annotation was found on the receiver's maintenance log:
-
+Maintenance log note:
 "The river's name is the key.
 It repeats where the signal begins."
 
-Earlier intelligence suggests that this may involve the same encryption technique encountered in the previous investigation.
-
 --------------------------------------------------
 
-INVESTIGATION DIRECTIVE
+DIRECTIVE
 
-1. Verify the transmission using the recovered frequency.
-2. Examine the spoken message for geographical references.
-3. Investigate the encrypted fragment.
-4. Reconsider the significance of the river mentioned in the maintenance log.
-5. Preserve all recovered coordinates and identifiers for the next investigation.
-
-Do not assume that the spoken transmission contains the complete message.
-
-The receiver may have revealed only what the operator intended investigators to hear.
+1. Confirm the 9840.5 kHz carrier on the receiver terminal.
+2. Decode the attached packet fragment into a clear grid location.
+3. Carry the recovered grid designation forward to Stage 03.
 
 — END OF NOTE —`}
           </EvidenceFile>
@@ -276,25 +226,13 @@ The receiver may have revealed only what the operator intended investigators to 
 Logged by: Communications Division
 Classification: INTERCEPTED / RESTRICTED
 
-The secondary transmission has been recovered.
+Across the scanned band, only 9840.5 kHz held a steady carrier without
+rolling into static. The voice read-back repeats the same check line
+with flat cadence and no callsign broadcast.
 
-The receiver was configured to scan a narrow frequency range, but only one signal produced a stable response. The frequency recovered from the previous data packet appears to correspond to this transmission.
-
-Signal identification:
-    Frequency: 9840.5 kHz
-    Source: UNKNOWN
-    Encryption: SUSPECTED
-
-The intercepted message does not appear to be ordinary radio chatter. Its contents have been transcribed, but the text remains unreadable.
-
-A note was found attached to the receiver:
-
-"The river's name is the key.
-It repeats where the signal begins."
-
-The previous packet may contain more than just the frequency required to locate this transmission.
-
-Do not discard earlier evidence.
+The attached fragment sits alongside the voice timestamp, but its
+coordinate markers are altered. Recover the true grid designation and
+log it for reconnaissance tasking.
 
 — END OF NOTE —`}
           </EvidenceFile>
@@ -310,9 +248,9 @@ Do not discard earlier evidence.
           </div>
 
           <p className="text-sm leading-7 text-[#89968A]">
-            The recovered frequency range is available on the field
-            receiver. Tune the dial, lock onto a frequency, and listen
-            to the resulting transmission.
+            Tune the field receiver to lock onto the secondary
+            transmission, decode the attached fragment, and submit the
+            recovered grid designation.
           </p>
 
           <Stage02Receiver
@@ -343,8 +281,8 @@ Do not discard earlier evidence.
             </div>
 
             <p className="mt-3 text-sm leading-7 text-[#89968A]">
-              The recovered information has been accepted and added to
-              the investigation record.
+              Grid designation confirmed. Proceed to Stage 03 to examine
+              photographic evidence captured from the area.
             </p>
 
             <button
