@@ -5,10 +5,8 @@ import { useRouter } from "@/i18n/navigation";
 import {
   ArrowLeft,
   ArrowRight,
-  Binary,
   CheckCircle2,
   Download,
-  FileText,
   Fingerprint,
   Image as ImageIcon,
   ScanSearch,
@@ -69,7 +67,6 @@ export default function Stage03() {
     }
 
     const normalized = normalizeAnswer(answer);
-
     const hasCoordinate = normalized.includes("27.2000N70.2000E");
 
     if (!hasCoordinate) {
@@ -87,9 +84,7 @@ export default function Stage03() {
   return (
     <main className="min-h-screen bg-[#080A09] px-5 pb-20 pt-28 text-[#D5DED5] sm:px-8">
       <div className="mx-auto max-w-5xl">
-
         {/* BREADCRUMB */}
-
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() =>
@@ -108,7 +103,6 @@ export default function Stage03() {
         </div>
 
         {/* STAGE HEADER */}
-
         <section className="border-b border-[#86B98A]/15 pb-10">
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <span className="border border-[#B89559]/30 bg-[#B89559]/5 px-3 py-1.5 text-[9px] tracking-[0.2em] text-[#B89559]">
@@ -131,15 +125,14 @@ export default function Stage03() {
           </h1>
 
           <p className="mt-5 max-w-2xl text-sm leading-8 text-[#89968A]">
-            The coordinates recovered from the secondary transmission
-            have led investigators to a remote reconnaissance location.
-            A photograph was recovered from the site, but its contents
-            may be more significant than they initially appear.
+            Following the grid recovered in Stage 02, a reconnaissance
+            capture from the sector was returned for forensic review.
+            Inspect the raw file to extract the next survey location and
+            identifier.
           </p>
         </section>
 
         {/* MISSION BRIEFING */}
-
         <section className="py-10">
           <div className="mb-6 flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center border border-[#86B98A]/20 text-[#86B98A]">
@@ -158,37 +151,26 @@ export default function Stage03() {
 
           <div className="space-y-5 text-sm leading-8 text-[#AAB6AA]">
             <p>
-              Following the recovery of the encrypted coordinates in
-              the previous investigation, a reconnaissance team was
-              directed to a remote location in the Rajasthan sector.
+              Acting on the grid designation from the secondary signal, a
+              field unit recovered a single image from a dry ridge and
+              scrubland stretch in the Rajasthan sector.
             </p>
 
             <p>
-              The team recovered a single digital photograph from
-              the designated location. The image depicts a dry,
-              eroded ridge surrounded by sparse scrubland and
-              sun-baked earth.
+              Visually, the frame shows sun-baked earth, sparse scrub, and
+              no visible markers or structures. Analysts flagged the file
+              after noting anomalies in its container and channel data.
             </p>
 
             <p>
-              Nothing unusual appears in the photograph. There are
-              no visible structures, markings, or identifiable
-              objects. However, an initial inspection suggests that
-              the file may contain information that cannot be
-              discovered through ordinary viewing.
-            </p>
-
-            <p>
-              The photograph has been transferred to the digital
-              forensics division for a complete examination.
-              Investigators suspect that multiple layers of
-              information have been concealed within the file.
+              Recover the survey coordinates and associated identifier
+              embedded within the file to advance the trace toward Stage 04.
             </p>
           </div>
 
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
             {[
-              ["RECON LOCATION", "33.6164° N, 73.0997° E"],
+              ["RECON GRID", "26.8000° N, 70.4000° E"],
               ["FILE IDENTIFIER", "RECON_03.PNG"],
               ["IMAGE FORMAT", "PNG / RGB"],
             ].map(([label, value]) => (
@@ -209,7 +191,6 @@ export default function Stage03() {
         </section>
 
         {/* PRIMARY OBJECTIVE */}
-
         <section className="mb-10 border border-[#B89559]/20 bg-[#0C100D] p-5 sm:p-6">
           <div className="mb-4 flex items-center gap-3">
             <ShieldAlert size={17} className="text-[#B89559]" />
@@ -220,23 +201,21 @@ export default function Stage03() {
           </div>
 
           <h2 className="text-lg font-medium">
-            Determine what the photograph is hiding.
+            Extract the concealed survey coordinates and identifier.
           </h2>
 
           <p className="mt-3 text-sm leading-7 text-[#89968A]">
-            Conduct a digital forensic examination of the recovered
-            photograph. Investigate its metadata, internal file
-            structure, and pixel data to uncover the information
-            concealed within it.
+            Examine the downloaded PNG file to recover the new survey
+            coordinates and paired identifier required to continue the
+            investigation.
           </p>
 
           <p className="mt-4 font-mono text-[10px] tracking-wider text-[#86B98A]">
-            REQUIRED RESPONSE: NEW COORDINATES + IDENTIFIER
+            REQUIRED RESPONSE: SURVEY COORDINATES + IDENTIFIER
           </p>
         </section>
 
         {/* PHOTOGRAPH */}
-
         <section className="mb-12">
           <div className="mb-5">
             <p className="text-[10px] tracking-[0.25em] text-[#86B98A]">
@@ -249,7 +228,7 @@ export default function Stage03() {
 
             <p className="mt-2 text-xs leading-6 text-[#69766C]">
               Original photographic evidence recovered from the
-              designated reconnaissance location.
+              designated reconnaissance sector.
             </p>
           </div>
 
@@ -298,15 +277,13 @@ export default function Stage03() {
           </div>
 
           <p className="mt-3 text-[10px] leading-6 text-[#69766C]">
-            Note: Download the original image before beginning
-            your examination. Avoid using screenshots or
-            re-encoded copies, as they may alter the underlying
-            file data.
+            Download the original file directly rather than using
+            screenshots or re-encoded copies so embedded bytes remain
+            intact.
           </p>
         </section>
 
         {/* HINTS */}
-
         <section className="mt-10 space-y-4">
           <div>
             <p className="text-[10px] tracking-[0.25em] text-[#86B98A]">
@@ -318,9 +295,8 @@ export default function Stage03() {
             </h2>
 
             <p className="mt-2 text-xs leading-6 text-[#69766C]">
-              Stuck during the forensic examination? Request
-              hints progressively. Each hint reveals another
-              part of the investigation.
+              Open hints progressively if you need guidance on where data
+              is stored inside the image.
             </p>
           </div>
 
@@ -328,7 +304,6 @@ export default function Stage03() {
         </section>
 
         {/* ANSWER SUBMISSION */}
-
         <section className="mt-12 border border-[#86B98A]/20 bg-[#0C100D]">
           <div className="flex items-center gap-3 border-b border-[#86B98A]/10 p-5">
             <Terminal size={17} className="text-[#86B98A]" />
@@ -361,10 +336,9 @@ export default function Stage03() {
                 </h3>
 
                 <p className="mt-3 text-sm leading-7 text-[#89968A]">
-                  The coordinates and identifier have been
-                  verified. The reconnaissance investigation
-                  has revealed another location that requires
-                  further examination.
+                  Survey coordinates verified. Proceed to Stage 04 to
+                  correlate these coordinates with sector and relay
+                  intelligence.
                 </p>
 
                 <button
@@ -382,9 +356,8 @@ export default function Stage03() {
             ) : (
               <>
                 <p className="mb-5 text-sm leading-7 text-[#89968A]">
-                  Enter the new geographical coordinates and
-                  the associated identifier recovered from
-                  your forensic examination.
+                  Enter the survey coordinates and identifier recovered
+                  from your forensic examination.
                 </p>
 
                 <label
@@ -404,7 +377,6 @@ export default function Stage03() {
                   onKeyDown={(event) => {
                     if (event.key === "Enter") handleSubmit();
                   }}
-                  placeholder="ENTER COORDINATES AND IDENTIFIER..."
                   autoComplete="off"
                   spellCheck={false}
                   className="w-full border border-[#86B98A]/20 bg-[#080A09] px-4 py-4 font-mono text-sm text-[#D5DED5] outline-none transition placeholder:text-[#465248] focus:border-[#86B98A]/60"
@@ -418,8 +390,8 @@ export default function Stage03() {
 
                 <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <p className="text-[10px] leading-5 text-[#69766C]">
-                    Both the geographical coordinates and
-                    identifier are required.
+                    Include the survey coordinates and identifier from the
+                    recovered payload.
                   </p>
 
                   <button
@@ -436,7 +408,6 @@ export default function Stage03() {
         </section>
 
         {/* FOOTER */}
-
         <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-[#86B98A]/10 pt-5 text-[9px] tracking-widest text-[#69766C]">
           <span>THE BLACK ARCHIVES / IND-019</span>
           <span>END OF STAGE 03 RECORD</span>
