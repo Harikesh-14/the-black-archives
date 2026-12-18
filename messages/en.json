@@ -946,5 +946,17 @@
     },
     "verified": "FINDING VERIFIED",
     "submit": "SUBMIT FINDING"
+  },
+  "HintPanel": {
+    "protocol": "ASSISTANCE PROTOCOL",
+    "title": "Investigation hints",
+    "accessed": "ACCESSED",
+    "declassified": "DECLASSIFIED",
+    "noHints": "NO HINTS DECLASSIFIED",
+    "emptyDescription": "Request assistance to access the first hint.",
+    "progressDescription": "Each hint reveals an additional piece of guidance.",
+    "revealFirst": "REVEAL FIRST HINT",
+    "revealNext": "REVEAL NEXT HINT",
+    "allAccessed": "ALL HINTS ACCESSED"
   }
 }

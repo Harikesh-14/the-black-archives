@@ -946,5 +946,17 @@
     },
     "verified": "BULGU DOĞRULANDI",
     "submit": "BULGUYU GÖNDER"
+  },
+  "HintPanel": {
+    "protocol": "YARDIM PROTOKOLÜ",
+    "title": "Soruşturma ipuçları",
+    "accessed": "ERİŞİLDİ",
+    "declassified": "GİZLİLİĞİ KALDIRILDI",
+    "noHints": "HENÜZ İPUCU AÇILMADI",
+    "emptyDescription": "İlk ipucuna erişmek için yardım isteyin.",
+    "progressDescription": "Her ipucu ek bir rehberlik sağlar.",
+    "revealFirst": "İLK İPUCUNU GÖSTER",
+    "revealNext": "SONRAKİ İPUCUNU GÖSTER",
+    "allAccessed": "TÜM İPUÇLARINA ERİŞİLDİ"
   }
 }
