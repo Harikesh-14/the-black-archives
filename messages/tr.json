@@ -928,5 +928,11 @@
       "caseReference": "SİYAH ARŞİVLER / IND-019",
       "status": "RAW-001 DOSYASININ SONU"
     }
+  },
+  "StageAccessGuard": {
+    "securityClearance": "GÜVENLİK İZNİ / REDDEDİLDİ",
+    "restrictedAccess": "Erişim kısıtlandı.",
+    "completePreviousStage": "Bu aşamaya erişmeden önce {stage}. Aşamayı tamamlamalısınız.",
+    "returnToInvestigation": "SORUŞTURMAYA GERİ DÖN"
   }
 }

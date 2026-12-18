@@ -928,5 +928,11 @@
       "caseReference": "THE BLACK ARCHIVES / IND-019",
       "status": "END OF CASE RAW-001"
     }
+  },
+  "StageAccessGuard": {
+    "securityClearance": "SECURITY CLEARANCE / DENIED",
+    "restrictedAccess": "Restricted access.",
+    "completePreviousStage": "You must complete Stage {stage} before accessing this stage.",
+    "returnToInvestigation": "RETURN TO INVESTIGATION"
   }
 }
