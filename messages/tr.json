@@ -459,6 +459,65 @@
       "status": "AŞAMA 01 KAYDININ SONU"
     }
   },
+  "SignalAcrossTheIndusStage02": {
+    "navigation": {
+      "returnToInvestigation": "SORUŞTURMAYA GERİ DÖN"
+    },
+    "header": {
+      "caseReference": "DOSYA RAW-001",
+      "stageIndicator": "AŞAMA 02 / 06",
+      "classification": "YAKALANAN İLETİŞİM",
+      "headline": "İKİNCİL SİNYAL.",
+      "description": "Aşama 01'de elde edilen frekansa ayar yapıldığında 18 saniyelik bir ses kaydı ve beraberinde şifrelenmiş bir metin elde edilir. Aşama 03 keşif çalışmalarına yön vermek için gizli koordinatı çöz.",
+      "facts": {
+        "transmission": {
+          "label": "İLETİM"
+        },
+        "source": {
+          "label": "KAYNAK"
+        },
+        "payloadState": {
+          "label": "VERİ DURUMU",
+          "value": "ŞİFRELİ"
+        }
+      }
+    },
+    "missionBriefing": {
+      "title": "GÖREV BİLGİLENDİRMESİ",
+      "paragraph1": "Aşama 01'de elde edilen yönlendirme frekansı sabitlendikten sonra RJR-04 düğümü, 9840.5 kHz üzerinde 18 saniyelik temiz bir ses iletimi tespit eder. Konuşmacı bağlantıyı kesmeden önce 19-B Sektörü, Kalar Nullah ve bir doğrulama kodundan bahseder.",
+      "paragraph2": "Kayıtla birlikte gelen kısa şifreli metin, hedef koordinatları gizliyor gibi görünmektedir. Aşama 03 için keşif ekibinin görevlendirilebilmesi amacıyla gerçek koordinat bilgisini ortaya çıkar."
+    },
+    "evidence": {
+      "title": "ELE GEÇİRİLEN KANITLAR",
+      "files": {
+        "intercept": {
+          "classification": "KISITLI ERİŞİM // HAM KAYIT",
+          "content": "TEKNİK NOT — NODE RJR-04 (RAJASTHAN BÖLGESİ)\nKaydeden: İletişim Birimi\nSınıflandırma: YAKALANAN / KISITLI\n\n--------------------------------------------------\n\nİKİNCİL İLETİM KAYDEDİLDİ\n\nFrekans: 9840.5 kHz\nKaynak: BİLİNMİYOR\nSinyal Türü: SES\nSüre: 00:18.0\n\n--------------------------------------------------\n\nKONUŞMA DÖKÜMÜ\n\n\"Aktarma kontrolü, dokuz-sekiz-dört-sıfır virgül beş.\nOn dokuz-bravo sektörü, Kalar Nullah.\nSıfır-yedi onaylandı.\"\n\n--------------------------------------------------\n\nEKLİ VERİ PARÇASI\n\nOELX: 26.8F-70.4M\n\nBakım kayıt notu:\n\"Nehrin adı anahtardır.\nSinyalin başladığı yerde tekrar eder.\"\n\n--------------------------------------------------\n\nTALİMAT\n\n1. Alıcı terminalinde 9840.5 kHz taşıyıcı frekansını doğrula.\n2. Ekli veri parçasını çözerek açık koordinat bilgisini elde et.\n3. Bulunan koordinat bilgisini Aşama 03'e aktar.\n\n— NOT SONU —"
+        },
+        "techNote": {
+          "classification": "KISITLI ERİŞİM // SAHA NOTU",
+          "content": "TEKNİK NOT — NODE RJR-04 (RAJASTHAN BÖLGESİ)\nKaydeden: İletişim Birimi\nSınıflandırma: YAKALANAN / KISITLI\n\nTaranan frekans bandında yalnızca 9840.5 kHz, parazite dönüşmeden\nsabit bir taşıyıcı sinyal sağladı. Sesli teyit kaydı aynı kontrol\nifadesini düz ve değişmeyen bir tonla tekrar ediyor; herhangi bir\nçağrı işareti yayınlanmıyor.\n\nEkli veri parçası ses kaydıyla aynı zaman damgasında bulunuyor,\nancak koordinat işaretleri değiştirilmiş. Gerçek koordinat bilgisini\nelde et ve keşif görevlendirmesi için kaydet.\n\n— NOT SONU —"
+        }
+      }
+    },
+    "receiver": {
+      "title": "SİNYAL YAKALAMA TERMİNALİ",
+      "description": "İkincil iletimi yakalamak için saha alıcısını ayarla, ekli veri parçasını çöz ve elde ettiğin koordinat bilgisini gönder."
+    },
+    "hints": {
+      "title": "ANALİST DESTEĞİ",
+      "items": {
+        "hint1": "İPUCU 1 — İZİ TAKİP ETME\n\nCoğrafi bağlamı ve bakım notunu birlikte değerlendir:\n\n\"Nehrin adı anahtardır. Sinyalin başladığı yerde tekrar eder.\"\n\nBölgedeki nehirle ilişkili bir kelimenin alfabetik karakterler üzerinde tekrarlanan bir kaydırma anahtarı olarak nasıl kullanılabileceğine odaklan.",
+        "hint2": "İPUCU 2 — ŞİFREYİ ANLAMA\n\nROT13 gibi sabit bir kaydırmanın aksine, tekrarlanan bir anahtar kelime her harfin kaydırma miktarını değiştirir ve anahtar bittiğinde ilk harfe geri döner.\n\nŞifreli metindeki karakterlerden hangilerinin harf, hangilerinin sayı veya noktalama işareti olduğunu incele.",
+        "hint3": "İPUCU 3 — ŞİFRE ÇÖZME YÖNTEMİ\n\nVigenère anahtarı olarak bölgeyle ilişkili nehrin adını kullan ve şifreli metnin başından itibaren uygula.\n\nMetni koordinat biçimine (GRID: <LAT>-<LON>) çözdükten sonra bu koordinatı Aşama 03 için sakla."
+      }
+    },
+    "completion": {
+      "title": "BULGU DOĞRULANDI",
+      "description": "Koordinat bilgisi doğrulandı. Bölgeden elde edilen fotoğrafik kanıtları incelemek için Aşama 03'e geç.",
+      "continue": "AŞAMA 03'E GEÇ"
+    }
+  },
   "SignalAcrossTheIndusStage05": {
     "navigation": {
       "returnToInvestigation": "SORUŞTURMAYA GERİ DÖN",

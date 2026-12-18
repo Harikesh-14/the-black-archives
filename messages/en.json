@@ -459,6 +459,65 @@
       "status": "END OF STAGE 01 RECORD"
     }
   },
+  "SignalAcrossTheIndusStage02": {
+    "navigation": {
+      "returnToInvestigation": "RETURN TO INVESTIGATION"
+    },
+    "header": {
+      "caseReference": "CASE RAW-001",
+      "stageIndicator": "STAGE 02 / 06",
+      "classification": "INTERCEPTED TRANSMISSION",
+      "headline": "THE SECONDARY SIGNAL.",
+      "description": "Tuning to the frequency recovered in Stage 01 yields an 18-second voice capture and an accompanying coded string. Decode the hidden grid location to direct Stage 03 reconnaissance.",
+      "facts": {
+        "transmission": {
+          "label": "TRANSMISSION"
+        },
+        "source": {
+          "label": "SOURCE"
+        },
+        "payloadState": {
+          "label": "PAYLOAD STATE",
+          "value": "ENCODED"
+        }
+      }
+    },
+    "missionBriefing": {
+      "title": "MISSION BRIEFING",
+      "paragraph1": "With the routing frequency from Stage 01 locked in, node RJR-04 isolates a clean 18-second voice transmission on 9840.5 kHz. The speaker references Sector 19-B, Kalar Nullah, and a confirmation code before signing off.",
+      "paragraph2": "A short coded string attached to the log appears to mask target coordinates. Recover the clear grid designation so a reconnaissance team can be tasked for Stage 03."
+    },
+    "evidence": {
+      "title": "RECOVERED EVIDENCE",
+      "files": {
+        "intercept": {
+          "classification": "RESTRICTED // RAW TRANSCRIPT",
+          "content": "TECHNICAL NOTE — NODE RJR-04 (RAJASTHAN SECTOR)\nLogged by: Communications Division\nClassification: INTERCEPTED / RESTRICTED\n\n--------------------------------------------------\n\nSECONDARY TRANSMISSION LOGGED\n\nFrequency: 9840.5 kHz\nSource: UNKNOWN\nSignal Type: VOICE\nDuration: 00:18.0\n\n--------------------------------------------------\n\nTRANSCRIPTION\n\n\"Relay check on nine-eight-four-zero decimal five.\nSector one-nine-bravo, Kalar Nullah.\nConfirm zero-seven.\"\n\n--------------------------------------------------\n\nATTACHED PACKET FRAGMENT\n\nOELX: 26.8F-70.4M\n\nMaintenance log note:\n\"The river's name is the key.\nIt repeats where the signal begins.\"\n\n--------------------------------------------------\n\nDIRECTIVE\n\n1. Confirm the 9840.5 kHz carrier on the receiver terminal.\n2. Decode the attached packet fragment into a clear grid location.\n3. Carry the recovered grid designation forward to Stage 03.\n\n— END OF NOTE —"
+        },
+        "techNote": {
+          "classification": "RESTRICTED // FIELD NOTE",
+          "content": "TECHNICAL NOTE — NODE RJR-04 (RAJASTHAN SECTOR)\nLogged by: Communications Division\nClassification: INTERCEPTED / RESTRICTED\n\nAcross the scanned band, only 9840.5 kHz held a steady carrier without\nrolling into static. The voice read-back repeats the same check line\nwith flat cadence and no callsign broadcast.\n\nThe attached fragment sits alongside the voice timestamp, but its\ncoordinate markers are altered. Recover the true grid designation and\nlog it for reconnaissance tasking.\n\n— END OF NOTE —"
+        }
+      }
+    },
+    "receiver": {
+      "title": "SIGNAL INTERCEPTION TERMINAL",
+      "description": "Tune the field receiver to lock onto the secondary transmission, decode the attached fragment, and submit the recovered grid designation."
+    },
+    "hints": {
+      "title": "ANALYST ASSISTANCE",
+      "items": {
+        "hint1": "HINT 1 — FOLLOWING THE CLUE\n\nLook at the geographical context and the maintenance annotation together:\n\n\"The river's name is the key. It repeats where the signal begins.\"\n\nFocus on how a keyword tied to the region's river can act as a repeating shift across alphabetic characters.",
+        "hint2": "HINT 2 — UNDERSTANDING THE CIPHER\n\nUnlike a single fixed shift such as ROT13, a repeating keyword changes the shift letter-by-letter and cycles back to its first letter once exhausted.\n\nExamine which characters in the ciphered fragment are letters versus numbers or punctuation.",
+        "hint3": "HINT 3 — THE DECRYPTION APPROACH\n\nUse the river name associated with the case sector as a Vigenère key starting at the beginning of the encrypted fragment.\n\nOnce decoded into the grid format (GRID: <LAT>-<LON>), retain that grid coordinate for Stage 03."
+      }
+    },
+    "completion": {
+      "title": "FINDING VERIFIED",
+      "description": "Grid designation confirmed. Proceed to Stage 03 to examine photographic evidence captured from the area.",
+      "continue": "PROCEED TO STAGE 03"
+    }
+  },
   "SignalAcrossTheIndusStage05": {
     "navigation": {
       "returnToInvestigation": "RETURN TO INVESTIGATION",
