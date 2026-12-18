@@ -829,5 +829,104 @@
       "copyright": "THE BLACK ARCHIVES / IND-019",
       "status": "AŞAMA 05 KAYDININ SONU"
     }
+  },
+  "SignalAcrossTheIndusStage06": {
+    "navigation": {
+      "returnToInvestigation": "SORUŞTURMAYA GERİ DÖN",
+      "sessionStatus": "GÜVENLİ OTURUM AKTİF"
+    },
+    "header": {
+      "caseReference": "DOSYA RAW-001",
+      "stageIndicator": "AŞAMA 06 / 06 // SON KİLİT",
+      "department": "ARŞİV KURTARMA / DİREKTÖRLÜK DEVİR İŞLEMİ",
+      "headline": {
+        "line1": "SON",
+        "line2": "İLETİM."
+      },
+      "description": "Son soruşturma, daha önce kurtarılan arşivin içinde gizlenmiş ek bir şifreli dosyanın varlığını ortaya çıkardı. Dosyayı bulun, çıkarın ve son analiz için direktörlük terminaline gönderin."
+    },
+    "briefing": {
+      "eyebrow": "ÖNCELİKLİ MESAJ // INDUS-WEST ARŞİVİ",
+      "title": "Son kurtarma talimatları",
+      "memoTitle": "=== DİREKTÖRLÜK BİLGİLENDİRMESİ ===",
+      "greeting": "Analist,",
+      "paragraph1": "Önceki soruşturmanız tamamlandı. Ancak kurtarılan kanıt arşivinin incelenmesi sırasında, olağan istihbarat kayıtlarının bir parçası olmayan ek bir dosya tespit edildi.",
+      "paragraph2": "Bu dosya, görünür soruşturma materyallerinden kasıtlı olarak ayrılmış ve önceki aşamada kurtarılan arşivin içinde gizlenmiştir.",
+      "paragraph3": "Son göreviniz bu dosyayı bulmak, çıkarmak ve aşağıdaki arşiv kurtarma terminaline göndermektir.",
+      "recoverySource": "KURTARMA KAYNAĞI: AŞAMA 05'TE İNDİRİLEN ARŞİV",
+      "submission": "GÖNDERİM: ŞİFRELİ DOSYA",
+      "paragraph4": "Terminal, şifre çözme ve kurtarma işlemini otomatik olarak gerçekleştirecektir.",
+      "warning": "Kurtarılan dosyayı değiştirmeyin. Dosyanın bütünlüğü kritik öneme sahiptir.",
+      "closing": "Bol şans, Analist.",
+      "end": "=== BİLGİLENDİRMENİN SONU ==="
+    },
+    "recovery": {
+      "eyebrow": "ANALİST REFERANSI",
+      "title": "Dosya kurtarma protokolü",
+      "steps": {
+        "step1": {
+          "title": "01 / GERİ DÖN",
+          "description": "Aşama 05 sırasında indirilen ZIP arşivini bulun."
+        },
+        "step2": {
+          "title": "02 / İNCELE",
+          "description": "Arşivi çıkarın ve gizlenmiş şifreli dosyayı bulmak için içeriğini inceleyin."
+        },
+        "step3": {
+          "title": "03 / GÖNDER",
+          "description": "Kurtarılan dosyanın içeriğini değiştirmeden bu terminale yükleyin."
+        }
+      }
+    },
+    "terminal": {
+      "eyebrow": "ANALİST TERMİNALİ",
+      "title": "Şifreli dosya kurtarma",
+      "upload": {
+        "step": "01 / KURTARILAN DOSYAYI GÖNDER",
+        "loading": "DOSYA OKUNUYOR...",
+        "title": "KURTARILAN DOSYAYI SEÇ",
+        "description": "Aşama 05 kanıt arşivinden çıkarılan şifreli dosyayı yükleyin.",
+        "browse": "DOSYALARA GÖZ AT",
+        "loaded": "DOSYA BAŞARIYLA YÜKLENDİ"
+      },
+      "decrypt": {
+        "step": "02 / ARŞİV KURTARMA İŞLEMİNİ BAŞLAT",
+        "button": "ŞİFREYİ ÇÖZ"
+      },
+      "errors": {
+        "invalidFile": "GEÇERSİZ DOSYA. TERMİNAL .ENC UZANTILI ŞİFRELİ BİR DOSYA BEKLİYOR.",
+        "emptyFile": "YÜKLENEN DOSYA BOŞ.",
+        "readFailure": "YÜKLENEN DOSYA OKUNAMADI.",
+        "noArtifact": "ŞİFRELİ DOSYA TESPİT EDİLEMEDİ. ÖNCE DOSYAYI BULUP YÜKLEYİN.",
+        "emptyPayload": "ŞİFRELİ VERİ YÜKÜ BOŞ.",
+        "invalidHex": "GEÇERSİZ HEX VERİSİ. EKSİK BAYT TESPİT EDİLDİ.",
+        "invalidUtf8": "ŞİFRE ÇÖZME BAŞARISIZ. KURTARILAN VERİ GEÇERLİ UTF-8 BİÇİMİNDE DEĞİL.",
+        "decryptionFailure": "DOSYANIN ŞİFRESİ ÇÖZÜLEMEDİ.",
+        "outputMismatch": "ŞİFRE ÇÖZME ÇIKTISI BEKLENEN DİREKTÖRLÜK İLETİMİYLE EŞLEŞMİYOR. KURTARILAN DOSYAYI DOĞRULAYIN."
+      }
+    },
+    "output": {
+      "eyebrow": "KURTARILAN AÇIK METİN // UTF-8"
+    },
+    "success": {
+      "status": "DEĞERLENDİRME TAMAMLANDI // DOSYA KİLİDİ AÇILDI",
+      "download": "FINAL_NOTE.TXT DOSYASINI İNDİR",
+      "nextCase": "YALNIZCA GÖZLER İÇİN // PROJECT SARASWATI — SIRADAKİ DOSYA: CASE-002 // \"SILENT MONSOON\""
+    },
+    "hints": {
+      "eyebrow": "ANALİST DESTEĞİ",
+      "title": "Soruşturma ipuçları",
+      "description": "Son dosyayı bulmakta yardıma mı ihtiyacınız var? Kurtarma ipuçlarını sırayla inceleyin.",
+      "items": {
+        "hint1": "İPUCU 01 — ÖNCEKİ ARŞİV\n\nAşama 05 soruşturması, kanıt toplama sürecinin sonu değildi.\n\nAşama 05 sırasında indirilen ZIP arşivine geri dönün.\n\nArşiv, sıradan günlük kayıtlarının bir parçası olmayan bir dosya içerebilir.\n\nÇıkarılan arşivin içeriğini dikkatlice inceleyin.",
+        "hint2": "İPUCU 02 — KAYITLARIN ÖTESİNDE\n\nBir istihbarat arşivindeki her dosya doğrudan okunmak için hazırlanmış değildir.\n\nDosya uzantılarına dikkat edin.\n\nSıradan metin veya günlük dosyaları yerine şifrelemeyle ilişkili bir uzantıya sahip dosyayı arayın.\n\nDosyayı normal bir belge gibi açmaya çalışmayın.",
+        "hint3": "İPUCU 03 — SON DOSYA\n\nAradığınız dosya .enc uzantısıyla bitiyor.\n\nBu dosyayı Aşama 05 arşivinden çıkarın ve buraya geri dönün.\n\nTerminal, şifreli dosyayı doğrudan işleyebilir. İçeriğini kopyalamak yerine dosyanın kendisini yükleyin.",
+        "hint4": "İPUCU 04 — KURTARMA PROTOKOLÜ\n\nKurtarılan dosya, onaltılık biçimde şifrelenmiş veri içeriyor.\n\nTerminal, ana anahtarın yeniden oluşturulması için gereken protokole zaten sahip.\n\nDoğru dosyayı yükledikten sonra son direktörlük iletimini kurtarmak için şifre çözme işlemini başlatın."
+      }
+    },
+    "footer": {
+      "caseReference": "SİYAH ARŞİVLER / IND-019",
+      "status": "RAW-001 DOSYASININ SONU"
+    }
   }
 }

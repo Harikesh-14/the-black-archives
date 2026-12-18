@@ -829,5 +829,104 @@
       "copyright": "THE BLACK ARCHIVES / IND-019",
       "status": "END OF STAGE 05 RECORD"
     }
+  },
+  "SignalAcrossTheIndusStage06": {
+    "navigation": {
+      "returnToInvestigation": "RETURN TO INVESTIGATION",
+      "sessionStatus": "SECURE SESSION ACTIVE"
+    },
+    "header": {
+      "caseReference": "CASE RAW-001",
+      "stageIndicator": "STAGE 06 / 06 // FINAL LOCK",
+      "department": "ARCHIVE RECOVERY / DIRECTORATE HANDOFF",
+      "headline": {
+        "line1": "THE FINAL",
+        "line2": "TRANSMISSION."
+      },
+      "description": "The final investigation has uncovered evidence of an additional encrypted artifact hidden within the previously recovered archive. Locate the artifact, extract it, and submit it to the directorate terminal for final analysis."
+    },
+    "briefing": {
+      "eyebrow": "PRIORITY MESSAGE // INDUS-WEST ARCHIVE",
+      "title": "Final recovery instructions",
+      "memoTitle": "=== DIRECTORATE MEMORANDUM ===",
+      "greeting": "Analyst,",
+      "paragraph1": "Your previous investigation has concluded. However, our review of the recovered evidence archive has identified an additional artifact that was not part of the ordinary intelligence records.",
+      "paragraph2": "The artifact was deliberately separated from the visible investigation material and remains concealed within the archive recovered during the previous stage.",
+      "paragraph3": "Your final assignment is to locate this artifact, extract it, and submit it to the archive recovery terminal below.",
+      "recoverySource": "RECOVERY SOURCE: STAGE 05 DOWNLOADED ARCHIVE",
+      "submission": "SUBMISSION: ENCRYPTED ARTIFACT FILE",
+      "paragraph4": "The terminal will handle the cryptographic recovery procedure automatically.",
+      "warning": "Do not modify the recovered artifact. Its integrity is essential.",
+      "closing": "Good luck, Analyst.",
+      "end": "=== END OF MEMORANDUM ==="
+    },
+    "recovery": {
+      "eyebrow": "ANALYST REFERENCE",
+      "title": "Artifact recovery protocol",
+      "steps": {
+        "step1": {
+          "title": "01 / RETURN",
+          "description": "Locate the ZIP archive downloaded during Stage 05."
+        },
+        "step2": {
+          "title": "02 / INVESTIGATE",
+          "description": "Extract the archive and inspect its contents for the concealed encrypted artifact."
+        },
+        "step3": {
+          "title": "03 / SUBMIT",
+          "description": "Upload the recovered artifact to this terminal without modifying its contents."
+        }
+      }
+    },
+    "terminal": {
+      "eyebrow": "ANALYST TERMINAL",
+      "title": "Encrypted artifact recovery",
+      "upload": {
+        "step": "01 / SUBMIT RECOVERED ARTIFACT",
+        "loading": "READING ARTIFACT...",
+        "title": "SELECT RECOVERED ARTIFACT",
+        "description": "Upload the encrypted file extracted from the Stage 05 evidence archive.",
+        "browse": "BROWSE FILES",
+        "loaded": "ARTIFACT LOADED SUCCESSFULLY"
+      },
+      "decrypt": {
+        "step": "02 / EXECUTE ARCHIVE RECOVERY",
+        "button": "EXECUTE DECRYPTION"
+      },
+      "errors": {
+        "invalidFile": "INVALID ARTIFACT. THE TERMINAL EXPECTS AN ENCRYPTED .ENC FILE.",
+        "emptyFile": "THE UPLOADED ARTIFACT IS EMPTY.",
+        "readFailure": "UNABLE TO READ THE UPLOADED ARTIFACT.",
+        "noArtifact": "NO ENCRYPTED ARTIFACT DETECTED. RECOVER AND UPLOAD THE FILE FIRST.",
+        "emptyPayload": "ENCRYPTED PAYLOAD IS EMPTY.",
+        "invalidHex": "INVALID HEX PAYLOAD. INCOMPLETE BYTE DETECTED.",
+        "invalidUtf8": "DECRYPTION FAILED. THE RECOVERED DATA IS NOT VALID UTF-8.",
+        "decryptionFailure": "UNABLE TO DECRYPT THE ARTIFACT.",
+        "outputMismatch": "DECRYPTION OUTPUT DOES NOT MATCH THE EXPECTED DIRECTORATE TRANSMISSION. VERIFY THE RECOVERED ARTIFACT."
+      }
+    },
+    "output": {
+      "eyebrow": "RECOVERED PLAINTEXT // UTF-8"
+    },
+    "success": {
+      "status": "EVALUATION COMPLETE // DOSSIER UNLOCKED",
+      "download": "DOWNLOAD FINAL_NOTE.TXT",
+      "nextCase": "EYES ONLY // PROJECT SARASWATI — NEXT CASE QUEUED: CASE-002 // \"SILENT MONSOON\""
+    },
+    "hints": {
+      "eyebrow": "ANALYST ASSISTANCE",
+      "title": "Investigation hints",
+      "description": "Need assistance locating the final artifact? Consult the recovery hints progressively.",
+      "items": {
+        "hint1": "HINT 01 — THE PREVIOUS ARCHIVE\n\nThe Stage 05 investigation was not the end of the evidence collection.\n\nReturn to the ZIP archive downloaded during Stage 05.\n\nThe archive may contain something that was not part of the ordinary daily log records.\n\nInspect its extracted contents carefully.",
+        "hint2": "HINT 02 — BEYOND THE LOGS\n\nNot every file in an intelligence archive is meant to be read directly.\n\nPay attention to file extensions.\n\nLook for an artifact that uses an encryption-related file extension rather than an ordinary text or log extension.\n\nDo not attempt to open it as a normal document.",
+        "hint3": "HINT 03 — THE FINAL ARTIFACT\n\nYou are looking for a file ending in .enc.\n\nExtract that file from the Stage 05 archive and return here.\n\nThe terminal is capable of processing the encrypted artifact directly. Upload the file rather than copying its contents.",
+        "hint4": "HINT 04 — RECOVERY PROTOCOL\n\nThe recovered artifact contains hexadecimal ciphertext.\n\nThe terminal already possesses the master key reconstruction protocol.\n\nOnce you upload the correct artifact, execute the decryption process to recover the final directorate transmission."
+      }
+    },
+    "footer": {
+      "caseReference": "THE BLACK ARCHIVES / IND-019",
+      "status": "END OF CASE RAW-001"
+    }
   }
 }
