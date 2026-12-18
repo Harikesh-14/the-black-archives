@@ -600,6 +600,120 @@
       "status": "AŞAMA 03 KAYDININ SONU"
     }
   },
+  "SignalAcrossTheIndusStage04": {
+    "navigation": {
+      "returnToInvestigation": "SORUŞTURMAYA GERİ DÖN",
+      "sessionStatus": "GÜVENLİ OTURUM AKTİF"
+    },
+    "header": {
+      "caseReference": "DOSYA RAW-001",
+      "stageIndicator": "AŞAMA 04 / 06",
+      "department": "SİNYAL İSTİHBARATI / COĞRAFİ ANALİZ",
+      "headline": {
+        "line1": "SON",
+        "line2": "KOORDİNATLAR."
+      },
+      "description": "Aşama 03'te elde edilen hedef ve kodu, 9840.5 kHz iletim kaydıyla karşılaştırarak düzeltilmiş koordinatları ve sektör kodunu belirleyin."
+    },
+    "missionBriefing": {
+      "eyebrow": "SAHA İSTİHBARATI",
+      "title": "Görev bilgilendirmesi",
+      "paragraph1": "Aşama 03'te keşif görüntüsünden bir hedef koordinatı ve kaydırma kodu elde edildi. Bu değerlerin 9840.5 kHz ses kaydıyla karşılaştırılması, Kalar Nullah bölgesine ve fonetik bir sektör bildirimine işaret ediyor.",
+      "paragraph2": "Aşama 03 kodunda belirtilen koordinat kaydırmasını uygulayın ve analistlerin Aşama 05'te röle arşivini sorgulayabilmesi için kısa sektör kodunu doğrulayın.",
+      "facts": {
+        "transmission": {
+          "label": "İLETİM",
+          "value": "9840.5 kHz"
+        },
+        "geographicalReference": {
+          "label": "COĞRAFİ REFERANS",
+          "value": "Kalar Nullah"
+        },
+        "spokenSector": {
+          "label": "SÖZLÜ SEKTÖR BİLDİRİMİ",
+          "value": "Bir-Dokuz-Bravo"
+        }
+      }
+    },
+    "objective": {
+      "eyebrow": "BİRİNCİL HEDEF",
+      "title": "Kaydırılmış koordinatları hesaplayın ve sektör kodunu doğrulayın.",
+      "description": "Güncellenmiş koordinatları ve sektör tanımını göndermek için Aşama 03'teki hedefi ve kaydırma talimatını ele geçirilen ses kaydıyla birlikte kullanın.",
+      "expectedFormat": "GEREKLİ YANIT: KAYDIRILMIŞ KOORDİNATLAR + SEKTÖR KODU"
+    },
+    "evidence": {
+      "eyebrow": "ELE GEÇİRİLEN MATERYAL / 004",
+      "title": "Dinleme raporu",
+      "description": "İletişim biriminden elde edilen orijinal istihbarat raporu.",
+      "files": {
+        "intercept": {
+          "filename": "intercept_04.txt",
+          "classification": "KISITLI ERİŞİM // DİNLEME RAPORU",
+          "documentTitle": "SORUŞTURMA 001 — ÖLÜ FREKANS",
+          "document": "BELGE: DİNLEME RAPORU",
+          "origin": "KAYNAK: BİLİNMEYEN RADYO KAYNAĞI",
+          "summaryHeading": "DİNLEME ÖZETİ",
+          "summary": "9840.5 kHz frekansında düşük güçlü bir iletim kaydedildi. Kısa bir sesli kontrolün ardından sinyal yeniden taşıyıcı gürültüsüne döndü.",
+          "frequency": "FREKANS: 9840.5 kHz",
+          "fragmentHeading": "İLETİM PARÇASI",
+          "fragment": {
+            "line1": "\"Dokuz-sekiz-dört-sıfır virgül beş üzerinde röle kontrolü.",
+            "line2": "Bir-dokuz-bravo sektörü, Kalar Nullah.",
+            "line3": "Sıfır-yedi'yi doğrulayın.\""
+          },
+          "fieldNotesHeading": "SAHA NOTLARI",
+          "fieldNotes": "Sesli kontrol, bir-dokuz-bravo sektörünü Kalar Nullah ile ilişkilendiriyor. Düzeltilmiş konumu kaydetmek için bunu Aşama 03'teki hedef ve kaydırma koduyla karşılaştırın.",
+          "endOfReport": "DİNLEME RAPORUNUN SONU."
+        }
+      }
+    },
+    "investigationDirective": {
+      "eyebrow": "SORUŞTURMA TALİMATI",
+      "items": {
+        "item1": "Güncellenmiş coğrafi koordinatları elde etmek için Aşama 03'teki kaydırma talimatını uygulayın.",
+        "item2": "Sözlü sektör bildirimini kısa sektör koduna dönüştürün."
+      }
+    },
+    "hints": {
+      "eyebrow": "ANALİST DESTEĞİ",
+      "title": "Soruşturma ipuçları",
+      "description": "Kaydırma kodunu veya sektör bildirimini uygulamakta yardıma ihtiyaç duyarsanız ipuçlarını sırayla açın.",
+      "items": {
+        "hint1": "İPUCU 01 — KAYDIRMA KODU\n\nAşama 03'te hedef koordinatlarla birlikte elde edilen kodu hatırlayın (SHIFT-04).\n\nBu kodu, koordinatları olduğu gibi kabul etmek yerine onları kaydırmak için bir talimat olarak değerlendirin.",
+        "hint2": "İPUCU 02 — KAYDIRMANIN UYGULANMASI\n\nAşama 03'teki hedefin (27.2000N, 70.2000E) kuzey enlemine 0.4 derece ekleyin ve doğu boylamından 0.4 derece çıkarın.\n\nKaydırılmış enlem ve boylamı yazarken dört ondalık basamak kullanın.",
+        "hint3": "İPUCU 03 — SEKTÖR TANIMI\n\nSözlü fonetik bildirimi (\"one-nine-bravo\") kısa sektör koduna (19B) dönüştürün.\n\nDoğrulamanın ardından Kalar Nullah / NULLAH-19 referansını Aşama 05'teki kayıt arşivine taşıyın."
+      }
+    },
+    "answerSubmission": {
+      "eyebrow": "ANALİST TERMİNALİ",
+      "title": "Bulgularınızı gönderin",
+      "errors": {
+        "empty": "EKSİK BULGU. HER İKİ ALANIN DA DOLDURULMASI GEREKİYOR.",
+        "invalid": "HATALI BULGU. KOORDİNATLAR VEYA SEKTÖR TANIMI EŞLEŞMİYOR."
+      },
+      "success": {
+        "status": "DOĞRULAMA BAŞARILI",
+        "heading": "Kaydırılmış koordinatlar ve sektör doğrulandı.",
+        "description": "Her iki bulgu da kaydedildi. Kalar Nullah / 19-B referansını kullanarak röle kayıtlarını aramak için Aşama 05'e geçin.",
+        "continue": "AŞAMA 05'E GEÇ"
+      },
+      "input": {
+        "description": "Kaydırılmış coğrafi koordinatları ve sektör kodunu ilgili alanlara girin.",
+        "coordinates": {
+          "label": "BULGU 01 / KAYDIRILMIŞ KOORDİNATLAR"
+        },
+        "sector": {
+          "label": "BULGU 02 / SEKTÖR KODU"
+        },
+        "note": "Her iki alan da kaydırılmış koordinatlarla ve sektör koduyla eşleşmelidir.",
+        "submit": "BULGULARI DOĞRULA"
+      }
+    },
+    "footer": {
+      "caseReference": "SİYAH ARŞİVLER / IND-019",
+      "status": "AŞAMA 04 KAYDININ SONU"
+    }
+  },
   "SignalAcrossTheIndusStage05": {
     "navigation": {
       "returnToInvestigation": "SORUŞTURMAYA GERİ DÖN",

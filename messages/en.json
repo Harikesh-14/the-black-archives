@@ -600,6 +600,120 @@
       "status": "END OF STAGE 03 RECORD"
     }
   },
+  "SignalAcrossTheIndusStage04": {
+    "navigation": {
+      "returnToInvestigation": "RETURN TO INVESTIGATION",
+      "sessionStatus": "SECURE SESSION ACTIVE"
+    },
+    "header": {
+      "caseReference": "CASE RAW-001",
+      "stageIndicator": "STAGE 04 / 06",
+      "department": "SIGNAL INTELLIGENCE / GEOGRAPHICAL ANALYSIS",
+      "headline": {
+        "line1": "THE FINAL",
+        "line2": "COORDINATES."
+      },
+      "description": "Reconcile the target and code recovered from Stage 03 with the 9840.5 kHz transmission log to establish the adjusted coordinates and sector code."
+    },
+    "missionBriefing": {
+      "eyebrow": "FIELD INTELLIGENCE",
+      "title": "Mission briefing",
+      "paragraph1": "Stage 03 extracted a target coordinate and shift code from the reconnaissance image. Cross-checking those values against the 9840.5 kHz voice log points toward Kalar Nullah and a phonetic sector callout.",
+      "paragraph2": "Apply the coordinate offset indicated by the Stage 03 code and confirm the compact sector code so analysts can query the relay archive in Stage 05.",
+      "facts": {
+        "transmission": {
+          "label": "TRANSMISSION",
+          "value": "9840.5 kHz"
+        },
+        "geographicalReference": {
+          "label": "GEOGRAPHICAL REFERENCE",
+          "value": "Kalar Nullah"
+        },
+        "spokenSector": {
+          "label": "SPOKEN SECTOR",
+          "value": "One-Nine-Bravo"
+        }
+      }
+    },
+    "objective": {
+      "eyebrow": "PRIMARY OBJECTIVE",
+      "title": "Compute the shifted coordinates and confirm the sector code.",
+      "description": "Use the Stage 03 target and shift instruction alongside the intercepted voice transcript to submit the updated coordinates and sector designation.",
+      "expectedFormat": "REQUIRED RESPONSE: SHIFTED COORDINATES + SECTOR CODE"
+    },
+    "evidence": {
+      "eyebrow": "RECOVERED MATERIAL / 004",
+      "title": "Intercept report",
+      "description": "Original intelligence report recovered from the communications division.",
+      "files": {
+        "intercept": {
+          "filename": "intercept_04.txt",
+          "classification": "RESTRICTED // INTERCEPT REPORT",
+          "documentTitle": "INVESTIGATION 001 — THE DEAD FREQUENCY",
+          "document": "DOCUMENT: INTERCEPT REPORT",
+          "origin": "ORIGIN: UNKNOWN RADIO SOURCE",
+          "summaryHeading": "INTERCEPT SUMMARY",
+          "summary": "A low-power transmission was logged on 9840.5 kHz with a brief voice check before dropping back to carrier noise.",
+          "frequency": "FREQUENCY: 9840.5 kHz",
+          "fragmentHeading": "TRANSMISSION FRAGMENT",
+          "fragment": {
+            "line1": "\"Relay check on nine-eight-four-zero decimal five.",
+            "line2": "Sector one-nine-bravo, Kalar Nullah.",
+            "line3": "Confirm zero-seven.\""
+          },
+          "fieldNotesHeading": "FIELD NOTES",
+          "fieldNotes": "The voice check pairs sector one-nine-bravo with Kalar Nullah. Cross-reference this against the Stage 03 target and shift code to log the adjusted position.",
+          "endOfReport": "END OF INTERCEPT REPORT."
+        }
+      }
+    },
+    "investigationDirective": {
+      "eyebrow": "INVESTIGATION DIRECTIVE",
+      "items": {
+        "item1": "Apply the Stage 03 shift instruction to obtain the updated geographical coordinates.",
+        "item2": "Convert the spoken sector reference into its compact sector code."
+      }
+    },
+    "hints": {
+      "eyebrow": "ANALYST ASSISTANCE",
+      "title": "Investigation hints",
+      "description": "Open hints progressively if you need help applying the shift code or sector reference.",
+      "items": {
+        "hint1": "HINT 01 — THE SHIFT CODE\n\nRecall the code recovered alongside the target coordinates in Stage 03 (SHIFT-04).\n\nTreat that code as an instruction to offset the recovered coordinates rather than taking them at face value.",
+        "hint2": "HINT 02 — APPLYING THE OFFSET\n\nAdd 0.4 degrees to the northern latitude and subtract 0.4 degrees from the eastern longitude of the Stage 03 target (27.2000N, 70.2000E).\n\nKeep four decimal places when writing the shifted latitude and longitude.",
+        "hint3": "HINT 03 — SECTOR DESIGNATION\n\nTranslate the spoken phonetic reference (\"one-nine-bravo\") into its compact sector code (19B).\n\nOnce verified, carry the Kalar Nullah / NULLAH-19 reference into Stage 05's log archive."
+      }
+    },
+    "answerSubmission": {
+      "eyebrow": "ANALYST TERMINAL",
+      "title": "Submit your findings",
+      "errors": {
+        "empty": "INCOMPLETE FINDING. BOTH FIELDS ARE REQUIRED.",
+        "invalid": "INCORRECT FINDING. THE COORDINATES OR SECTOR DESIGNATION DO NOT MATCH."
+      },
+      "success": {
+        "status": "VERIFICATION SUCCESSFUL",
+        "heading": "Shifted coordinates and sector verified.",
+        "description": "Both findings are logged. Proceed to Stage 05 to search the relay logs using the Kalar Nullah / 19-B reference.",
+        "continue": "PROCEED TO STAGE 05"
+      },
+      "input": {
+        "description": "Enter the shifted geographical coordinates and sector code in their respective fields.",
+        "coordinates": {
+          "label": "FINDING 01 / SHIFTED COORDINATES"
+        },
+        "sector": {
+          "label": "FINDING 02 / SECTOR CODE"
+        },
+        "note": "Both fields must match the shifted coordinates and sector code.",
+        "submit": "VERIFY FINDINGS"
+      }
+    },
+    "footer": {
+      "caseReference": "THE BLACK ARCHIVES / IND-019",
+      "status": "END OF STAGE 04 RECORD"
+    }
+  },
   "SignalAcrossTheIndusStage05": {
     "navigation": {
       "returnToInvestigation": "RETURN TO INVESTIGATION",

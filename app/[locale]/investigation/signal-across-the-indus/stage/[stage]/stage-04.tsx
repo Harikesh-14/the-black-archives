@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import {
   ArrowLeft,
@@ -16,26 +17,6 @@ import {
 
 import { completeStage } from "../../progress";
 import HintPanel from "@/components/hints-panel";
-
-const hints = [
-  `HINT 01 — THE SHIFT CODE
-
-Recall the code recovered alongside the target coordinates in Stage 03 (SHIFT-04).
-
-Treat that code as an instruction to offset the recovered coordinates rather than taking them at face value.`,
-
-  `HINT 02 — APPLYING THE OFFSET
-
-Add 0.4 degrees to the northern latitude and subtract 0.4 degrees from the eastern longitude of the Stage 03 target (27.2000N, 70.2000E).
-
-Keep four decimal places when writing the shifted latitude and longitude.`,
-
-  `HINT 03 — SECTOR DESIGNATION
-
-Translate the spoken phonetic reference ("one-nine-bravo") into its compact sector code (19B).
-
-Once verified, carry the Kalar Nullah / NULLAH-19 reference into Stage 05's log archive.`,
-];
 
 const EXPECTED_SHIFTED_COORDS = "27.6000N69.8000E";
 const EXPECTED_SECTOR = "19B";
@@ -54,6 +35,7 @@ function EvidenceFile({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#86B98A]/10 bg-[#101411] px-5 py-4">
         <div className="flex items-center gap-3">
           <FileText size={15} className="text-[#86B98A]" />
+
           <span className="font-mono text-xs tracking-wider text-[#D5DED5]">
             {filename}
           </span>
@@ -80,6 +62,7 @@ function normalizeSector(value: string) {
 }
 
 export default function Stage04() {
+  const t = useTranslations("SignalAcrossTheIndusStage04");
   const router = useRouter();
 
   const [coordinates, setCoordinates] = useState("");
@@ -87,9 +70,15 @@ export default function Stage04() {
   const [error, setError] = useState("");
   const [solved, setSolved] = useState(false);
 
+  const hints = [
+    t("hints.items.hint1"),
+    t("hints.items.hint2"),
+    t("hints.items.hint3"),
+  ];
+
   function handleSubmit() {
     if (!coordinates.trim() || !sector.trim()) {
-      setError("INCOMPLETE FINDING. BOTH FIELDS ARE REQUIRED.");
+      setError(t("answerSubmission.errors.empty"));
       return;
     }
 
@@ -97,9 +86,7 @@ export default function Stage04() {
       normalizeCoords(coordinates) !== EXPECTED_SHIFTED_COORDS ||
       normalizeSector(sector) !== EXPECTED_SECTOR
     ) {
-      setError(
-        "INCORRECT FINDING. THE COORDINATES OR SECTOR DESIGNATION DO NOT MATCH."
-      );
+      setError(t("answerSubmission.errors.invalid"));
       return;
     }
 
@@ -120,12 +107,12 @@ export default function Stage04() {
             className="flex items-center gap-2 text-[10px] tracking-widest text-[#89968A] transition hover:text-[#86B98A]"
           >
             <ArrowLeft size={14} />
-            RETURN TO INVESTIGATION
+            {t("navigation.returnToInvestigation")}
           </button>
 
           <div className="flex items-center gap-2 text-[9px] tracking-widest text-[#86B98A]">
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#86B98A]" />
-            SECURE SESSION ACTIVE
+            {t("navigation.sessionStatus")}
           </div>
         </div>
 
@@ -133,28 +120,29 @@ export default function Stage04() {
         <section className="border-b border-[#86B98A]/15 pb-10">
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <span className="border border-[#B89559]/30 bg-[#B89559]/5 px-3 py-1.5 text-[9px] tracking-[0.2em] text-[#B89559]">
-              CASE RAW-001
+              {t("header.caseReference")}
             </span>
 
             <span className="border border-[#86B98A]/20 px-3 py-1.5 text-[9px] tracking-[0.2em] text-[#86B98A]">
-              STAGE 04 / 06
+              {t("header.stageIndicator")}
             </span>
           </div>
 
           <p className="mb-3 flex items-center gap-2 text-[10px] tracking-[0.3em] text-[#86B98A]">
             <Radio size={14} />
-            SIGNAL INTELLIGENCE / GEOGRAPHICAL ANALYSIS
+            {t("header.department")}
           </p>
 
           <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
-            THE FINAL
-            <span className="text-[#86B98A]"> COORDINATES.</span>
+            {t("header.headline.line1")}
+            <span className="text-[#86B98A]">
+              {" "}
+              {t("header.headline.line2")}
+            </span>
           </h1>
 
           <p className="mt-5 max-w-2xl text-sm leading-8 text-[#89968A]">
-            Reconcile the target and code recovered from Stage 03 with the
-            9840.5 kHz transmission log to establish the adjusted
-            coordinates and sector code.
+            {t("header.description")}
           </p>
         </section>
 
@@ -167,34 +155,34 @@ export default function Stage04() {
 
             <div>
               <p className="text-[9px] tracking-[0.25em] text-[#86B98A]">
-                FIELD INTELLIGENCE
+                {t("missionBriefing.eyebrow")}
               </p>
+
               <h2 className="mt-1 text-sm tracking-wide">
-                Mission briefing
+                {t("missionBriefing.title")}
               </h2>
             </div>
           </div>
 
           <div className="space-y-5 text-sm leading-8 text-[#AAB6AA]">
-            <p>
-              Stage 03 extracted a target coordinate and shift code from
-              the reconnaissance image. Cross-checking those values against
-              the 9840.5 kHz voice log points toward Kalar Nullah and a
-              phonetic sector callout.
-            </p>
-
-            <p>
-              Apply the coordinate offset indicated by the Stage 03 code
-              and confirm the compact sector code so analysts can query the
-              relay archive in Stage 05.
-            </p>
+            <p>{t("missionBriefing.paragraph1")}</p>
+            <p>{t("missionBriefing.paragraph2")}</p>
           </div>
 
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
             {[
-              ["TRANSMISSION", "9840.5 kHz"],
-              ["GEOGRAPHICAL REFERENCE", "Kalar Nullah"],
-              ["SPOKEN SECTOR", "One-Nine-Bravo"],
+              [
+                t("missionBriefing.facts.transmission.label"),
+                t("missionBriefing.facts.transmission.value"),
+              ],
+              [
+                t("missionBriefing.facts.geographicalReference.label"),
+                t("missionBriefing.facts.geographicalReference.value"),
+              ],
+              [
+                t("missionBriefing.facts.spokenSector.label"),
+                t("missionBriefing.facts.spokenSector.value"),
+              ],
             ].map(([label, value]) => (
               <div
                 key={label}
@@ -218,22 +206,20 @@ export default function Stage04() {
             <ShieldAlert size={17} className="text-[#B89559]" />
 
             <p className="text-[10px] tracking-[0.25em] text-[#B89559]">
-              PRIMARY OBJECTIVE
+              {t("objective.eyebrow")}
             </p>
           </div>
 
           <h2 className="text-lg font-medium">
-            Compute the shifted coordinates and confirm the sector code.
+            {t("objective.title")}
           </h2>
 
           <p className="mt-3 text-sm leading-7 text-[#89968A]">
-            Use the Stage 03 target and shift instruction alongside the
-            intercepted voice transcript to submit the updated coordinates
-            and sector designation.
+            {t("objective.description")}
           </p>
 
           <p className="mt-4 font-mono text-[10px] tracking-wider text-[#86B98A]">
-            REQUIRED RESPONSE: SHIFTED COORDINATES + SECTOR CODE
+            {t("objective.expectedFormat")}
           </p>
         </section>
 
@@ -241,68 +227,70 @@ export default function Stage04() {
         <section className="space-y-5">
           <div>
             <p className="text-[10px] tracking-[0.25em] text-[#86B98A]">
-              RECOVERED MATERIAL / 004
+              {t("evidence.eyebrow")}
             </p>
 
             <h2 className="mt-2 text-xl font-medium">
-              Intercept report
+              {t("evidence.title")}
             </h2>
 
             <p className="mt-2 text-xs leading-6 text-[#69766C]">
-              Original intelligence report recovered from the
-              communications division.
+              {t("evidence.description")}
             </p>
           </div>
 
           <EvidenceFile
-            filename="intercept_04.txt"
-            classification="RESTRICTED // INTERCEPT REPORT"
+            filename={t("evidence.files.intercept.filename")}
+            classification={t("evidence.files.intercept.classification")}
           >
             <p className="text-[#B89559]">
-              INVESTIGATION 001 — THE DEAD FREQUENCY
+              {t("evidence.files.intercept.documentTitle")}
             </p>
 
-            <p>DOCUMENT: INTERCEPT REPORT</p>
-            <p>ORIGIN: UNKNOWN RADIO SOURCE</p>
+            <p>{t("evidence.files.intercept.document")}</p>
+            <p>{t("evidence.files.intercept.origin")}</p>
 
             <div className="my-4 border-t border-[#86B98A]/10" />
 
-            <p className="text-[#86B98A]">INTERCEPT SUMMARY</p>
-
-            <p>
-              A low-power transmission was logged on 9840.5 kHz with a
-              brief voice check before dropping back to carrier noise.
+            <p className="text-[#86B98A]">
+              {t("evidence.files.intercept.summaryHeading")}
             </p>
 
-            <p className="mt-3 text-[#D5DED5]">FREQUENCY: 9840.5 kHz</p>
+            <p>{t("evidence.files.intercept.summary")}</p>
+
+            <p className="mt-3 text-[#D5DED5]">
+              {t("evidence.files.intercept.frequency")}
+            </p>
 
             <div className="my-4 border border-[#86B98A]/10 bg-[#080A09] p-4">
               <p className="mb-3 text-[9px] tracking-widest text-[#69766C]">
-                TRANSMISSION FRAGMENT
+                {t("evidence.files.intercept.fragmentHeading")}
               </p>
 
               <p className="text-[#B89559]">
-                &quot;Relay check on nine-eight-four-zero decimal five.
+                {t("evidence.files.intercept.fragment.line1")}
               </p>
 
               <p className="text-[#B89559]">
-                Sector one-nine-bravo, Kalar Nullah.
+                {t("evidence.files.intercept.fragment.line2")}
               </p>
 
-              <p className="text-[#B89559]">Confirm zero-seven.&quot;</p>
+              <p className="text-[#B89559]">
+                {t("evidence.files.intercept.fragment.line3")}
+              </p>
             </div>
 
-            <p className="text-[#86B98A]">FIELD NOTES</p>
-
-            <p>
-              The voice check pairs sector one-nine-bravo with Kalar
-              Nullah. Cross-reference this against the Stage 03 target and
-              shift code to log the adjusted position.
+            <p className="text-[#86B98A]">
+              {t("evidence.files.intercept.fieldNotesHeading")}
             </p>
+
+            <p>{t("evidence.files.intercept.fieldNotes")}</p>
 
             <div className="my-4 border-t border-[#86B98A]/10" />
 
-            <p className="text-[#69766C]">END OF INTERCEPT REPORT.</p>
+            <p className="text-[#69766C]">
+              {t("evidence.files.intercept.endOfReport")}
+            </p>
           </EvidenceFile>
         </section>
 
@@ -312,24 +300,24 @@ export default function Stage04() {
             <MapPin size={17} className="text-[#86B98A]" />
 
             <p className="text-[10px] tracking-[0.25em] text-[#86B98A]">
-              INVESTIGATION DIRECTIVE
+              {t("investigationDirective.eyebrow")}
             </p>
           </div>
 
           <ul className="space-y-3 text-sm leading-7 text-[#AAB6AA]">
             <li className="flex gap-3">
               <span className="font-mono text-[#86B98A]">01.</span>
+
               <span>
-                Apply the Stage 03 shift instruction to obtain the updated
-                geographical coordinates.
+                {t("investigationDirective.items.item1")}
               </span>
             </li>
 
             <li className="flex gap-3">
               <span className="font-mono text-[#86B98A]">02.</span>
+
               <span>
-                Convert the spoken sector reference into its compact sector
-                code.
+                {t("investigationDirective.items.item2")}
               </span>
             </li>
           </ul>
@@ -339,16 +327,15 @@ export default function Stage04() {
         <section className="mt-10 space-y-4">
           <div>
             <p className="text-[10px] tracking-[0.25em] text-[#86B98A]">
-              ANALYST ASSISTANCE
+              {t("hints.eyebrow")}
             </p>
 
             <h2 className="mt-2 text-xl font-medium">
-              Investigation hints
+              {t("hints.title")}
             </h2>
 
             <p className="mt-2 text-xs leading-6 text-[#69766C]">
-              Open hints progressively if you need help applying the shift
-              code or sector reference.
+              {t("hints.description")}
             </p>
           </div>
 
@@ -362,29 +349,33 @@ export default function Stage04() {
 
             <div>
               <p className="text-[9px] tracking-[0.25em] text-[#86B98A]">
-                ANALYST TERMINAL
+                {t("answerSubmission.eyebrow")}
               </p>
 
-              <h2 className="mt-1 text-sm">Submit your findings</h2>
+              <h2 className="mt-1 text-sm">
+                {t("answerSubmission.title")}
+              </h2>
             </div>
           </div>
 
           <div className="p-5 sm:p-7">
             {solved ? (
               <div className="border border-[#86B98A]/20 bg-[#86B98A]/5 p-6">
-                <CheckCircle2 size={28} className="mb-4 text-[#86B98A]" />
+                <CheckCircle2
+                  size={28}
+                  className="mb-4 text-[#86B98A]"
+                />
 
                 <p className="text-[10px] tracking-[0.25em] text-[#86B98A]">
-                  VERIFICATION SUCCESSFUL
+                  {t("answerSubmission.success.status")}
                 </p>
 
                 <h3 className="mt-3 text-xl">
-                  Shifted coordinates and sector verified.
+                  {t("answerSubmission.success.heading")}
                 </h3>
 
                 <p className="mt-3 text-sm leading-7 text-[#89968A]">
-                  Both findings are logged. Proceed to Stage 05 to search
-                  the relay logs using the Kalar Nullah / 19-B reference.
+                  {t("answerSubmission.success.description")}
                 </p>
 
                 <button
@@ -395,15 +386,14 @@ export default function Stage04() {
                   }
                   className="mt-6 flex items-center gap-3 border border-[#86B98A]/30 px-6 py-3 text-[10px] tracking-[0.2em] text-[#86B98A] transition hover:bg-[#86B98A]/10"
                 >
-                  PROCEED TO STAGE 05
+                  {t("answerSubmission.success.continue")}
                   <ArrowRight size={14} />
                 </button>
               </div>
             ) : (
               <>
                 <p className="mb-7 text-sm leading-7 text-[#89968A]">
-                  Enter the shifted geographical coordinates and sector code
-                  in their respective fields.
+                  {t("answerSubmission.input.description")}
                 </p>
 
                 {/* COORDINATES INPUT */}
@@ -412,7 +402,7 @@ export default function Stage04() {
                     htmlFor="coordinates"
                     className="mb-3 block text-[9px] tracking-[0.2em] text-[#69766C]"
                   >
-                    FINDING 01 / SHIFTED COORDINATES
+                    {t("answerSubmission.input.coordinates.label")}
                   </label>
 
                   <input
@@ -435,7 +425,7 @@ export default function Stage04() {
                     htmlFor="sector"
                     className="mb-3 block text-[9px] tracking-[0.2em] text-[#69766C]"
                   >
-                    FINDING 02 / SECTOR CODE
+                    {t("answerSubmission.input.sector.label")}
                   </label>
 
                   <input
@@ -458,20 +448,21 @@ export default function Stage04() {
                 </div>
 
                 {error && (
-                  <p className="mb-4 text-xs text-red-400">{error}</p>
+                  <p className="mb-4 text-xs text-red-400">
+                    {error}
+                  </p>
                 )}
 
                 <div className="flex flex-col justify-between gap-4 border-t border-[#86B98A]/10 pt-5 sm:flex-row sm:items-center">
                   <p className="text-[10px] leading-5 text-[#69766C]">
-                    Both fields must match the shifted coordinates and sector
-                    code.
+                    {t("answerSubmission.input.note")}
                   </p>
 
                   <button
                     onClick={handleSubmit}
                     className="flex items-center justify-center gap-3 border border-[#86B98A]/30 bg-[#86B98A]/5 px-7 py-4 text-[10px] tracking-[0.2em] text-[#86B98A] transition hover:bg-[#86B98A]/10"
                   >
-                    VERIFY FINDINGS
+                    {t("answerSubmission.input.submit")}
                     <ArrowRight size={14} />
                   </button>
                 </div>
@@ -482,8 +473,8 @@ export default function Stage04() {
 
         {/* FOOTER */}
         <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-[#86B98A]/10 pt-5 text-[9px] tracking-widest text-[#69766C]">
-          <span>THE BLACK ARCHIVES / IND-019</span>
-          <span>END OF STAGE 04 RECORD</span>
+          <span>{t("footer.caseReference")}</span>
+          <span>{t("footer.status")}</span>
         </div>
       </div>
     </main>
