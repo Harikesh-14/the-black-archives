@@ -934,5 +934,17 @@
     "restrictedAccess": "Restricted access.",
     "completePreviousStage": "You must complete Stage {stage} before accessing this stage.",
     "returnToInvestigation": "RETURN TO INVESTIGATION"
+  },
+  "Stage02Receiver": {
+    "terminal": "ANALYST TERMINAL",
+    "verification": "GRID DECRYPTION VERIFICATION",
+    "description": "Decode the attached packet fragment into the clear grid format and submit your finding below.",
+    "placeholder": "ENTER DECRYPTED GRID",
+    "errors": {
+      "empty": "NO RESPONSE DETECTED. ENTER YOUR FINDING.",
+      "incorrect": "INCORRECT RESPONSE. RE-EXAMINE THE TRANSMISSION."
+    },
+    "verified": "FINDING VERIFIED",
+    "submit": "SUBMIT FINDING"
   }
 }

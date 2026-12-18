@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { CheckCircle2, Terminal } from "lucide-react";
 
 interface Stage02ReceiverProps {
@@ -12,6 +13,8 @@ export default function Stage02Receiver({
   expectedAnswer,
   onCorrectAnswer,
 }: Stage02ReceiverProps) {
+  const t = useTranslations("Stage02Receiver");
+
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
   const [complete, setComplete] = useState(false);
@@ -20,7 +23,7 @@ export default function Stage02Receiver({
     setError("");
 
     if (!answer.trim()) {
-      setError("NO RESPONSE DETECTED. ENTER YOUR FINDING.");
+      setError(t("errors.empty"));
       return;
     }
 
@@ -28,7 +31,7 @@ export default function Stage02Receiver({
       answer.trim().toUpperCase() !==
       expectedAnswer.trim().toUpperCase()
     ) {
-      setError("INCORRECT RESPONSE. RE-EXAMINE THE TRANSMISSION.");
+      setError(t("errors.incorrect"));
       return;
     }
 
@@ -40,19 +43,20 @@ export default function Stage02Receiver({
     <div className="border border-[#86B98A]/20 bg-[#0C100D] p-5 sm:p-7">
       <div className="mb-5 flex items-center gap-3">
         <Terminal size={17} className="text-[#86B98A]" />
+
         <div>
           <p className="font-mono text-xs tracking-[0.2em] text-[#D5DED5]">
-            ANALYST TERMINAL
+            {t("terminal")}
           </p>
+
           <p className="mt-1 font-mono text-[10px] tracking-widest text-[#69766C]">
-            GRID DECRYPTION VERIFICATION
+            {t("verification")}
           </p>
         </div>
       </div>
 
       <p className="mb-4 text-sm leading-relaxed text-[#89968A]">
-        Decode the attached packet fragment into the clear grid format and
-        submit your finding below.
+        {t("description")}
       </p>
 
       <input
@@ -70,11 +74,14 @@ export default function Stage02Receiver({
         disabled={complete}
         autoComplete="off"
         spellCheck={false}
+        placeholder={t("placeholder")}
         className="w-full border border-[#86B98A]/20 bg-[#080A09] px-4 py-4 font-mono text-sm tracking-wider text-[#D5DED5] outline-none placeholder:text-[#465248] focus:border-[#86B98A]/50 disabled:cursor-not-allowed disabled:opacity-50"
       />
 
       {error && (
-        <p className="mt-3 font-mono text-xs text-red-400">{error}</p>
+        <p className="mt-3 font-mono text-xs text-red-400">
+          {error}
+        </p>
       )}
 
       <button
@@ -86,10 +93,10 @@ export default function Stage02Receiver({
         {complete ? (
           <>
             <CheckCircle2 size={15} />
-            FINDING VERIFIED
+            {t("verified")}
           </>
         ) : (
-          "SUBMIT FINDING"
+          t("submit")
         )}
       </button>
     </div>

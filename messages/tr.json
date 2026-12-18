@@ -934,5 +934,17 @@
     "restrictedAccess": "Erişim kısıtlandı.",
     "completePreviousStage": "Bu aşamaya erişmeden önce {stage}. Aşamayı tamamlamalısınız.",
     "returnToInvestigation": "SORUŞTURMAYA GERİ DÖN"
+  },
+  "Stage02Receiver": {
+    "terminal": "ANALİST TERMİNALİ",
+    "verification": "IZGARA ŞİFRE ÇÖZÜMÜ DOĞRULAMASI",
+    "description": "Ekli paket parçasının şifresini çözerek açık koordinat formatına dönüştürün ve bulgunuzu aşağıya girin.",
+    "placeholder": "ÇÖZÜLMÜŞ IZGARAYI GİRİN",
+    "errors": {
+      "empty": "YANIT ALGILANMADI. BULGUNUZU GİRİN.",
+      "incorrect": "HATALI YANIT. İLETİMİ YENİDEN İNCELEYİN."
+    },
+    "verified": "BULGU DOĞRULANDI",
+    "submit": "BULGUYU GÖNDER"
   }
 }
