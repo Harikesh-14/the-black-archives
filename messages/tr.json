@@ -251,5 +251,121 @@
       "copyright": "THE BLACK ARCHIVES / TÜM KAYITLAR SAKLIDIR",
       "status": "SİSTEM ÇALIŞIR DURUMDA"
     }
+  },
+  "SignalAcrossTheIndusStage05": {
+    "navigation": {
+      "returnToInvestigation": "SORUŞTURMAYA GERİ DÖN",
+      "sessionStatus": "GÜVENLİ OTURUM AKTİF"
+    },
+    "header": {
+      "caseReference": "DOSYA RAW-001",
+      "stageIndicator": "AŞAMA 05 / 06",
+      "department": "SİNYAL İSTİHBARATI / ARŞİV KORELASYONU",
+      "headline": {
+        "line1": "KAYIP",
+        "line2": "KAYITLAR."
+      },
+      "description": "Aşama 04'te elde edilen kaydırılmış koordinatlar ve 19B sektörü ipucunun ardından, dört günlük bir röle kayıt arşivi bulundu. Eşleşen kaydı bulun ve son aşama için sinyal kodunu çıkarın."
+    },
+    "missionBriefing": {
+      "title": "GÖREV BİLGİLENDİRMESİ",
+      "document": "BELGE: RÖLE ARŞİVİ KURTARMA RAPORU",
+      "description": "Analistler, bölgesel sektör izine bağlı dört günlük röle izleme kayıtlarını kurtardı. Kayıtların çoğu rutin taşıyıcı kontrollerini, ekipman durumunu ve arka plan gürültüsünü içeriyor.",
+      "instruction": {
+        "before": "Arşivi şu referansla karşılaştırın:",
+        "reference": "NULLAH-19",
+        "after": "İlgili kaydı belirlemek ve eşleştirilmiş sinyal tanımlayıcısını elde etmek için."
+      },
+      "requiredResponse": "GEREKLİ YANIT: SİNYAL KAYIT KODU (XXX-XX-X-XX)"
+    },
+    "evidencePackage": {
+      "title": "KANIT PAKETİ",
+      "archive": {
+        "filename": "RELAY_LOGS_05.ZIP",
+        "description": "Günlük röle izleme kayıtları",
+        "download": "ARŞİVİ İNDİR"
+      },
+      "directories": {
+        "date1": {
+          "name": "2026-12-09/",
+          "description": "İki röle kayıt dosyası"
+        },
+        "date2": {
+          "name": "2026-12-10/",
+          "description": "İki röle kayıt dosyası"
+        },
+        "date3": {
+          "name": "2026-12-11/",
+          "description": "İki röle kayıt dosyası"
+        },
+        "date4": {
+          "name": "2026-12-12/",
+          "description": "İki röle kayıt dosyası"
+        }
+      },
+      "analystInstruction": {
+        "title": "ANALİST TALİMATI",
+        "description": "Arşivi çıkarın ve eşleşen kaydı bulmak için günlük kayıt dosyalarını terminal araçları veya bir metin düzenleyicisi kullanarak inceleyin."
+      },
+      "statistics": {
+        "logFiles": "8 KAYIT DOSYASI",
+        "entries": "160 KAYIT",
+        "directories": "4 GÜNLÜK DİZİN"
+      }
+    },
+    "fieldNotes": {
+      "title": "SAHA NOTLARI",
+      "description": "Günlük kayıtlarındaki girdiler; zaman damgaları, kayıt tanımlayıcıları, olay notları ve yönlendirme ayrıntılarından oluşan tutarlı bir biçimi takip eder.",
+      "instruction": {
+        "before": "Şu referansla ilişkili kaydı bulun:",
+        "reference": "NULLAH-19",
+        "after": "ve Aşama 06'daki son kilide geçmeden önce sinyal kodunu kaydedin."
+      }
+    },
+    "hints": {
+      "eyebrow": "ANALİST DESTEĞİ",
+      "heading": "Soruşturma ipuçları",
+      "items": [
+        {
+          "title": "İPUCU 01 — TARİHLERİ TAKİP EDİN",
+          "description": "Arşiv, dört farklı tarihe ait günlük klasörler halinde düzenlenmiştir.\n\nHer rutin kaydı tek tek okumak yerine Kalar Nullah / Sektör 19B iziyle ilişkili anormallikleri veya referansları arayın."
+        },
+        {
+          "title": "İPUCU 02 — ETİKETİ ARAYIN",
+          "description": "Komut satırı arama araçlarını (grep gibi) kullanarak veya numaralandırılmış kayıtları doğrudan inceleyerek çıkarılmış günlük dosyalarında NULLAH-19 ifadesini arayın."
+        },
+        {
+          "title": "İPUCU 03 — EŞLEŞTİRİLMİŞ TANIMLAYICI",
+          "description": "NULLAH-19 içeren eşleşen kaydı bulduğunuzda, kaydın tamamını dikkatlice okuyun.\n\nSIG-XX-X-XX biçimindeki sinyal kodunu çıkarın. Bu kod, Aşama 06 ana anahtarının dördüncü parçası olarak gereklidir."
+        }
+      ]
+    },
+    "answerSubmission": {
+      "title": "ANALİST TERMİNALİ",
+      "heading": "Tanımlayıcı kurtarma terminali",
+      "input": {
+        "status": "ANALİST GİRDİSİ BEKLENİYOR",
+        "description": "Eşleşen röle kayıt girdisinden elde ettiğiniz sinyal tanımlayıcısını girin.",
+        "label": "SİNYAL TANIMLAYICISI",
+        "placeholder": "XXX-XX-X-XX",
+        "submit": "TANIMLAYICIYI DOĞRULA"
+      },
+      "errors": {
+        "empty": "YANIT ALGILANMADI. SİNYAL TANIMLAYICISINI GİRİN.",
+        "invalid": "TANIMLAYICI TANINMADI. KURTARILAN KAYITLARI YENİDEN İNCELEYİN."
+      },
+      "success": {
+        "status": "TANIMLAYICI DOĞRULANDI",
+        "description": "Röle kaydı başarıyla eşleştirildi.",
+        "investigationStatus": "SORUŞTURMA DURUMU",
+        "completion": "AŞAMA 05 TAMAMLANDI",
+        "message": "Kayıt tanımlayıcısı kaydedildi. Son anahtarı birleştirmek ve dead_frequency.enc dosyasının şifresini çözmek için Aşama 06'ya geçin.",
+        "continue": "AŞAMA 06'YA GEÇ"
+      }
+    },
+    "footer": {
+      "copyright": "THE BLACK ARCHIVES / IND-019",
+      "status": "AŞAMA 05 KAYDININ SONU"
+    }
   }
 }

@@ -166,7 +166,11 @@
       "case01Reference": "CASE REF / RAW-001-SATI",
       "title01": "SIGNAL ACROSS",
       "title02": "THE INDUS",
-      "tags": ["DIGITAL FORENSICS", "SIGNAL INTELLIGENCE", "CRYPTOGRAPHY"],
+      "tags": [
+        "DIGITAL FORENSICS",
+        "SIGNAL INTELLIGENCE",
+        "CRYPTOGRAPHY"
+      ],
       "restricted": "RESTRICTED",
       "advanced": "ADVANCED",
       "mixed": "MIXED"
@@ -246,6 +250,122 @@
     "footer": {
       "copyright": "THE BLACK ARCHIVES / ALL RECORDS RESERVED",
       "status": "SYSTEM OPERATIONAL"
+    }
+  },
+  "SignalAcrossTheIndusStage05": {
+    "navigation": {
+      "returnToInvestigation": "RETURN TO INVESTIGATION",
+      "sessionStatus": "SECURE SESSION ACTIVE"
+    },
+    "header": {
+      "caseReference": "CASE RAW-001",
+      "stageIndicator": "STAGE 05 / 06",
+      "department": "SIGNAL INTELLIGENCE / ARCHIVE CORRELATION",
+      "headline": {
+        "line1": "THE MISSING",
+        "line2": "LOGS."
+      },
+      "description": "Following the shifted coordinates and sector 19B lead from Stage 04, a four-day relay log archive was recovered. Locate the matching record and extract its signal code for the final stage."
+    },
+    "missionBriefing": {
+      "title": "MISSION BRIEFING",
+      "document": "DOCUMENT: RELAY ARCHIVE RECOVERY REPORT",
+      "description": "Analysts recovered four days of daily relay monitoring logs tied to the regional sector trail. Most entries record routine carrier checks, equipment status, and background noise.",
+      "instruction": {
+        "before": "Correlate the archive against the",
+        "reference": "NULLAH-19",
+        "after": "reference to isolate the relevant record and retrieve its paired signal identifier."
+      },
+      "requiredResponse": "REQUIRED RESPONSE: SIGNAL LOG CODE (XXX-XX-X-XX)"
+    },
+    "evidencePackage": {
+      "title": "EVIDENCE PACKAGE",
+      "archive": {
+        "filename": "RELAY_LOGS_05.ZIP",
+        "description": "Daily relay monitoring records",
+        "download": "DOWNLOAD ARCHIVE"
+      },
+      "directories": {
+        "date1": {
+          "name": "2026-12-09/",
+          "description": "Two relay log files"
+        },
+        "date2": {
+          "name": "2026-12-10/",
+          "description": "Two relay log files"
+        },
+        "date3": {
+          "name": "2026-12-11/",
+          "description": "Two relay log files"
+        },
+        "date4": {
+          "name": "2026-12-12/",
+          "description": "Two relay log files"
+        }
+      },
+      "analystInstruction": {
+        "title": "ANALYST INSTRUCTION",
+        "description": "Extract the archive and inspect the daily log files using terminal utilities or a text editor to locate the matching entry."
+      },
+      "statistics": {
+        "logFiles": "8 LOG FILES",
+        "entries": "160 ENTRIES",
+        "directories": "4 DAILY DIRECTORIES"
+      }
+    },
+    "fieldNotes": {
+      "title": "FIELD NOTES",
+      "description": "Entries across the daily logs follow a consistent format with timestamps, record identifiers, event notes, and routing details.",
+      "instruction": {
+        "before": "Identify the entry tied to",
+        "reference": "NULLAH-19",
+        "after": "and record its signal code before moving to the final lock in Stage 06."
+      }
+    },
+    "hints": {
+      "eyebrow": "ANALYST ASSISTANCE",
+      "heading": "Investigation hints",
+      "items": [
+        {
+          "title": "HINT 01 — FOLLOW THE DATES",
+          "description": "The archive is organized into daily folders across four dates.\n\nScan for anomalies or references tied to the Kalar Nullah / Sector 19B trail rather than reading every routine entry line by line."
+        },
+        {
+          "title": "HINT 02 — SEARCH THE TAG",
+          "description": "Search the extracted daily logs for NULLAH-19 using command-line search tools (such as grep) or by inspecting the numbered entries directly."
+        },
+        {
+          "title": "HINT 03 — THE PAIRED IDENTIFIER",
+          "description": "Once you locate the matching record containing NULLAH-19, read the full entry carefully.\n\nExtract the signal code in SIG-XX-X-XX format—it will be required as the fourth part of the Stage 06 master key."
+        }
+      ]
+    },
+    "answerSubmission": {
+      "title": "ANALYST TERMINAL",
+      "heading": "Identifier recovery terminal",
+      "input": {
+        "status": "AWAITING ANALYST INPUT",
+        "description": "Enter the signal identifier recovered from the matching relay log entry.",
+        "label": "SIGNAL IDENTIFIER",
+        "placeholder": "XXX-XX-X-XX",
+        "submit": "VERIFY IDENTIFIER"
+      },
+      "errors": {
+        "empty": "NO RESPONSE DETECTED. ENTER THE SIGNAL IDENTIFIER.",
+        "invalid": "IDENTIFIER NOT RECOGNIZED. RE-EXAMINE THE RECOVERED LOGS."
+      },
+      "success": {
+        "status": "IDENTIFIER VERIFIED",
+        "description": "Relay record successfully matched.",
+        "investigationStatus": "INVESTIGATION STATUS",
+        "completion": "STAGE 05 COMPLETE",
+        "message": "Log identifier recorded. Proceed to Stage 06 to assemble the final key and decrypt dead_frequency.enc.",
+        "continue": "PROCEED TO STAGE 06"
+      }
+    },
+    "footer": {
+      "copyright": "THE BLACK ARCHIVES / IND-019",
+      "status": "END OF STAGE 05 RECORD"
     }
   }
 }
