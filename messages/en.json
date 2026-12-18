@@ -367,6 +367,98 @@
       "acknowledge": "ACKNOWLEDGE"
     }
   },
+  "SignalAcrossTheIndusStage01": {
+    "navigation": {
+      "returnToInvestigation": "RETURN TO INVESTIGATION",
+      "sessionStatus": "SECURE SESSION ACTIVE"
+    },
+    "header": {
+      "caseReference": "CASE RAW-001",
+      "stageIndicator": "STAGE 01 / 06",
+      "department": "SIGNAL ACQUISITION / INITIAL ANALYSIS",
+      "headline": {
+        "line1": "THE FIRST",
+        "line2": "TRANSMISSION."
+      },
+      "description": "Decode the initial burst captured on node RJR-04 to recover the follow-on frequency and key tag needed to continue the investigation."
+    },
+    "missionBriefing": {
+      "eyebrow": "FIELD INTELLIGENCE",
+      "title": "Mission briefing",
+      "paragraph1": "At 02:14 AM during a humid monsoon night near the western border of Rajasthan, receiving node RJR-04 logs an anomalous 1.8-second burst on 14,285.0 kHz. Unlike typical static or drift, the carrier locks cleanly with a sharp digital-voice sideband before cutting out.",
+      "paragraph2": "A short five-digit preamble precedes a calm, disciplined Urdu voice reading a check sequence under callsign UNK-00. No external relay station is confirmed on adjacent bands, and the burst behaves more like a targeted test packet than random border chatter.",
+      "paragraph3": "Extracting the hidden routing line from this packet reveals both where to tune next and the key identifier required for downstream verification.",
+      "facts": {
+        "callsign": {
+          "label": "GHOST CALLSIGN"
+        },
+        "frequency": {
+          "label": "INITIAL FREQUENCY"
+        },
+        "node": {
+          "label": "RECEIVING NODE"
+        }
+      }
+    },
+    "objective": {
+      "eyebrow": "PRIMARY OBJECTIVE",
+      "title": "Recover the hidden routing frequency and key tag.",
+      "description": {
+        "before": "Decode the payload inside",
+        "after": "to extract the next radio frequency and key identifier. Record both values carefully—the key tag will be needed again later in the archive."
+      },
+      "expectedFormat": "EXPECTED FORMAT: RF <FREQUENCY> KHZ / KEY: <KEY_TAG>"
+    },
+    "evidence": {
+      "eyebrow": "RECOVERED MATERIAL / 001",
+      "title": "Evidence files",
+      "description": "Two recovered files have been attached to this case. Inspect both before submitting your finding.",
+      "recovered": "RECOVERED",
+      "files": {
+        "intercept": {
+          "description": "RAW BURST / INDUS-WEST RELAY"
+        },
+        "techNote": {
+          "description": "RECOVERY NOTE / NODE RJR-04",
+          "heading": "RECOVERY NOTE — NODE RJR-04 (RAJASTHAN SECTOR)",
+          "loggedBy": "Logged by: Field Listener #04",
+          "time": "Time: 02:14 IST (2026-12-11 20:44 UTC)",
+          "paragraph1": "The burst lasted 1.8 seconds on a narrow digital-voice sideband. Standard ASCII framing failed on the first pass, leaving a single line of printable characters ending with an equals sign (=).",
+          "paragraph2": "A follow-on voice capture was logged right after the burst, but the operator's routing line is locked inside the encoded payload. Decode the string to recover the target frequency and key tag."
+        }
+      }
+    },
+    "hints": {
+      "items": {
+        "hint1": "HINT 1 — PATTERN RECOGNITION\n\nThe intercepted payload is not random noise.\n\nLook closely at its character set and trailing '=' padding. That pattern is a classic clue about how the data was encoded before transport.",
+        "hint2": "HINT 2 — CIPHER IDENTIFICATION\n\nThe burst uses two distinct layers: one shifts alphabetic letters by a fixed offset, while the other encodes byte representations.\n\nReverse the outer framing layer first, then handle the letter shift in the right order.",
+        "hint3": "HINT 3 — PIPELINE EXECUTION\n\nFollow the transform order noted in the raw burst header:\n\n1. Apply ROT13 to the payload string.\n2. Decode the Base64 result into hex bytes.\n3. Convert the hex bytes into ASCII text.\n\nKeep the recovered frequency and key tag—both feed directly into later stages of the case."
+      }
+    },
+    "answerSubmission": {
+      "eyebrow": "ANALYST TERMINAL",
+      "title": "Submit your findings",
+      "errors": {
+        "empty": "NO RESPONSE DETECTED. ENTER YOUR FINDING.",
+        "invalid": "INCORRECT FINDING. EVIDENCE DOES NOT MATCH."
+      },
+      "success": {
+        "status": "VERIFICATION SUCCESSFUL",
+        "heading": "Routing frequency and key recovered.",
+        "description": "Your finding is verified. Proceed to Stage 02 to tune the receiver and trace the follow-on transmission.",
+        "continue": "PROCEED TO STAGE 02"
+      },
+      "input": {
+        "label": "RECOVERED DATA / YOUR ANSWER",
+        "note": "Case-insensitive matching is active; preserve hyphens and decimal values accurately.",
+        "submit": "VERIFY FINDING"
+      }
+    },
+    "footer": {
+      "caseReference": "THE BLACK ARCHIVES / IND-019",
+      "status": "END OF STAGE 01 RECORD"
+    }
+  },
   "SignalAcrossTheIndusStage05": {
     "navigation": {
       "returnToInvestigation": "RETURN TO INVESTIGATION",

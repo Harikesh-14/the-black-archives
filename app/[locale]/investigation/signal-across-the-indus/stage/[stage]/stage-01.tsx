@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,30 +18,6 @@ import {
 import { completeStage } from "../../progress";
 import HintPanel from "@/components/hints-panel";
 
-const hints = [
-  `HINT 1 — PATTERN RECOGNITION
-
-The intercepted payload is not random noise.
-
-Look closely at its character set and trailing '=' padding. That pattern is a classic clue about how the data was encoded before transport.`,
-
-  `HINT 2 — CIPHER IDENTIFICATION
-
-The burst uses two distinct layers: one shifts alphabetic letters by a fixed offset, while the other encodes byte representations.
-
-Reverse the outer framing layer first, then handle the letter shift in the right order.`,
-
-  `HINT 3 — PIPELINE EXECUTION
-
-Follow the transform order noted in the raw burst header:
-
-1. Apply ROT13 to the payload string.
-2. Decode the Base64 result into hex bytes.
-3. Convert the hex bytes into ASCII text.
-
-Keep the recovered frequency and key tag—both feed directly into later stages of the case.`,
-];
-
 const STAGE_01_ANSWER = "RF 9840.5 KHZ / KEY: INDUS-07";
 
 function normalizeAnswer(value: string) {
@@ -55,10 +32,12 @@ function normalizeAnswer(value: string) {
 function EvidenceFile({
   filename,
   description,
+  status,
   children,
 }: {
   filename: string;
   description: string;
+  status: string;
   children: React.ReactNode;
 }) {
   return (
@@ -77,7 +56,7 @@ function EvidenceFile({
         </div>
 
         <span className="border border-[#86B98A]/20 px-2 py-1 text-[8px] tracking-widest text-[#86B98A]">
-          RECOVERED
+          {status}
         </span>
       </div>
 
@@ -88,19 +67,26 @@ function EvidenceFile({
 
 export default function Stage01() {
   const router = useRouter();
+  const t = useTranslations("SignalAcrossTheIndusStage01");
 
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
   const [solved, setSolved] = useState(false);
 
+  const hints = [
+    t("hints.items.hint1"),
+    t("hints.items.hint2"),
+    t("hints.items.hint3"),
+  ];
+
   function handleSubmit() {
     if (!answer.trim()) {
-      setError("NO RESPONSE DETECTED. ENTER YOUR FINDING.");
+      setError(t("answerSubmission.errors.empty"));
       return;
     }
 
     if (normalizeAnswer(answer) !== normalizeAnswer(STAGE_01_ANSWER)) {
-      setError("INCORRECT FINDING. EVIDENCE DOES NOT MATCH.");
+      setError(t("answerSubmission.errors.invalid"));
       return;
     }
 
@@ -121,12 +107,12 @@ export default function Stage01() {
             className="flex items-center gap-2 text-[10px] tracking-widest text-[#89968A] transition hover:text-[#86B98A]"
           >
             <ArrowLeft size={14} />
-            RETURN TO INVESTIGATION
+            {t("navigation.returnToInvestigation")}
           </button>
 
           <div className="flex items-center gap-2 text-[9px] tracking-widest text-[#86B98A]">
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#86B98A]" />
-            SECURE SESSION ACTIVE
+            {t("navigation.sessionStatus")}
           </div>
         </div>
 
@@ -134,28 +120,28 @@ export default function Stage01() {
         <section className="border-b border-[#86B98A]/15 pb-10">
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <span className="border border-[#B89559]/30 bg-[#B89559]/5 px-3 py-1.5 text-[9px] tracking-[0.2em] text-[#B89559]">
-              CASE RAW-001
+              {t("header.caseReference")}
             </span>
 
             <span className="border border-[#86B98A]/20 px-3 py-1.5 text-[9px] tracking-[0.2em] text-[#86B98A]">
-              STAGE 01 / 06
+              {t("header.stageIndicator")}
             </span>
           </div>
 
           <p className="mb-3 flex items-center gap-2 text-[10px] tracking-[0.3em] text-[#86B98A]">
             <Radio size={14} />
-            SIGNAL ACQUISITION / INITIAL ANALYSIS
+            {t("header.department")}
           </p>
 
           <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
-            THE FIRST
-            <span className="text-[#86B98A]"> TRANSMISSION.</span>
+            {t("header.headline.line1")}
+            <span className="text-[#86B98A]">
+              {" "}{t("header.headline.line2")}
+            </span>
           </h1>
 
           <p className="mt-5 max-w-2xl text-sm leading-8 text-[#89968A]">
-            Decode the initial burst captured on node RJR-04 to recover
-            the follow-on frequency and key tag needed to continue the
-            investigation.
+            {t("header.description")}
           </p>
         </section>
 
@@ -168,43 +154,25 @@ export default function Stage01() {
 
             <div>
               <p className="text-[9px] tracking-[0.25em] text-[#86B98A]">
-                FIELD INTELLIGENCE
+                {t("missionBriefing.eyebrow")}
               </p>
               <h2 className="mt-1 text-sm tracking-wide">
-                Mission briefing
+                {t("missionBriefing.title")}
               </h2>
             </div>
           </div>
 
           <div className="space-y-5 text-sm leading-8 text-[#AAB6AA]">
-            <p>
-              At 02:14 AM during a humid monsoon night near the western
-              border of Rajasthan, receiving node RJR-04 logs an anomalous
-              1.8-second burst on 14,285.0 kHz. Unlike typical static or
-              drift, the carrier locks cleanly with a sharp digital-voice
-              sideband before cutting out.
-            </p>
-
-            <p>
-              A short five-digit preamble precedes a calm, disciplined Urdu
-              voice reading a check sequence under callsign UNK-00. No
-              external relay station is confirmed on adjacent bands, and
-              the burst behaves more like a targeted test packet than random
-              border chatter.
-            </p>
-
-            <p>
-              Extracting the hidden routing line from this packet reveals
-              both where to tune next and the key identifier required for
-              downstream verification.
-            </p>
+            <p>{t("missionBriefing.paragraph1")}</p>
+            <p>{t("missionBriefing.paragraph2")}</p>
+            <p>{t("missionBriefing.paragraph3")}</p>
           </div>
 
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
             {[
-              ["GHOST CALLSIGN", "UNK-00"],
-              ["INITIAL FREQUENCY", "14,285.0 kHz"],
-              ["RECEIVING NODE", "RJR-04"],
+              [t("missionBriefing.facts.callsign.label"), "UNK-00"],
+              [t("missionBriefing.facts.frequency.label"), "14,285.0 kHz"],
+              [t("missionBriefing.facts.node.label"), "RJR-04"],
             ].map(([label, value]) => (
               <div
                 key={label}
@@ -226,24 +194,22 @@ export default function Stage01() {
           <div className="mb-4 flex items-center gap-3">
             <ShieldAlert size={17} className="text-[#B89559]" />
             <p className="text-[10px] tracking-[0.25em] text-[#B89559]">
-              PRIMARY OBJECTIVE
+              {t("objective.eyebrow")}
             </p>
           </div>
 
           <h2 className="text-lg font-medium">
-            Recover the hidden routing frequency and key tag.
+            {t("objective.title")}
           </h2>
 
           <p className="mt-3 text-sm leading-7 text-[#89968A]">
-            Decode the payload inside{" "}
+            {t("objective.description.before")}{" "}
             <span className="font-mono text-[#D5DED5]">intercept_01.txt</span>{" "}
-            to extract the next radio frequency and key identifier. Record
-            both values carefully—the key tag will be needed again later in
-            the archive.
+            {t("objective.description.after")}
           </p>
 
           <p className="mt-4 font-mono text-[10px] tracking-wider text-[#86B98A]">
-            EXPECTED FORMAT: RF &lt;FREQUENCY&gt; KHZ / KEY: &lt;KEY_TAG&gt;
+            {t("objective.expectedFormat")}
           </p>
         </section>
 
@@ -251,20 +217,20 @@ export default function Stage01() {
         <section className="space-y-5">
           <div className="mb-2">
             <p className="text-[10px] tracking-[0.25em] text-[#86B98A]">
-              RECOVERED MATERIAL / 001
+              {t("evidence.eyebrow")}
             </p>
             <h2 className="mt-2 text-xl font-medium">
-              Evidence files
+              {t("evidence.title")}
             </h2>
             <p className="mt-2 text-xs leading-6 text-[#69766C]">
-              Two recovered files have been attached to this case.
-              Inspect both before submitting your finding.
+              {t("evidence.description")}
             </p>
           </div>
 
           <EvidenceFile
             filename="intercept_01.txt"
-            description="RAW BURST / INDUS-WEST RELAY"
+            description={t("evidence.files.intercept.description")}
+            status={t("evidence.recovered")}
           >
             <pre className="min-w-0 whitespace-pre-wrap font-mono text-xs leading-7 text-[#AAB6AA]">
               {`=== BEGIN RAW BURST // INDUS-WEST RELAY ===
@@ -282,32 +248,23 @@ HxLtBGt0ZP41VRgVJvNiVRgSJGbtFH5RIIZgZQp=
 
           <EvidenceFile
             filename="tech_note_01.txt"
-            description="RECOVERY NOTE / NODE RJR-04"
+            description={t("evidence.files.techNote.description")}
+            status={t("evidence.recovered")}
           >
             <div className="space-y-4 font-mono text-xs leading-7 text-[#AAB6AA]">
               <p className="text-[#B89559]">
-                RECOVERY NOTE — NODE RJR-04 (RAJASTHAN SECTOR)
+                {t("evidence.files.techNote.heading")}
               </p>
 
               <p>
-                Logged by: Field Listener #04
+                {t("evidence.files.techNote.loggedBy")}
                 <br />
-                Time: 02:14 IST (2026-12-11 20:44 UTC)
+                {t("evidence.files.techNote.time")}
               </p>
 
-              <p>
-                The burst lasted 1.8 seconds on a narrow digital-voice
-                sideband. Standard ASCII framing failed on the first
-                pass, leaving a single line of printable characters
-                ending with an equals sign (=).
-              </p>
+              <p>{t("evidence.files.techNote.paragraph1")}</p>
 
-              <p>
-                A follow-on voice capture was logged right after the
-                burst, but the operator&apos;s routing line is locked
-                inside the encoded payload. Decode the string to recover
-                the target frequency and key tag.
-              </p>
+              <p>{t("evidence.files.techNote.paragraph2")}</p>
             </div>
           </EvidenceFile>
 
@@ -321,10 +278,10 @@ HxLtBGt0ZP41VRgVJvNiVRgSJGbtFH5RIIZgZQp=
             <Terminal size={17} className="text-[#86B98A]" />
             <div>
               <p className="text-[9px] tracking-[0.25em] text-[#86B98A]">
-                ANALYST TERMINAL
+                {t("answerSubmission.eyebrow")}
               </p>
               <h2 className="mt-1 text-sm">
-                Submit your findings
+                {t("answerSubmission.title")}
               </h2>
             </div>
           </div>
@@ -338,16 +295,15 @@ HxLtBGt0ZP41VRgVJvNiVRgSJGbtFH5RIIZgZQp=
                 />
 
                 <p className="text-[10px] tracking-[0.25em] text-[#86B98A]">
-                  VERIFICATION SUCCESSFUL
+                  {t("answerSubmission.success.status")}
                 </p>
 
                 <h3 className="mt-3 text-xl">
-                  Routing frequency and key recovered.
+                  {t("answerSubmission.success.heading")}
                 </h3>
 
                 <p className="mt-3 text-sm leading-7 text-[#89968A]">
-                  Your finding is verified. Proceed to Stage 02 to tune
-                  the receiver and trace the follow-on transmission.
+                  {t("answerSubmission.success.description")}
                 </p>
 
                 <button
@@ -358,7 +314,7 @@ HxLtBGt0ZP41VRgVJvNiVRgSJGbtFH5RIIZgZQp=
                   }
                   className="mt-6 flex items-center gap-3 border border-[#86B98A]/30 px-6 py-3 text-[10px] tracking-[0.2em] text-[#86B98A] transition hover:bg-[#86B98A]/10"
                 >
-                  PROCEED TO STAGE 02
+                  {t("answerSubmission.success.continue")}
                   <ArrowRight size={14} />
                 </button>
               </div>
@@ -368,7 +324,7 @@ HxLtBGt0ZP41VRgVJvNiVRgSJGbtFH5RIIZgZQp=
                   htmlFor="stage-answer"
                   className="mb-3 block text-[9px] tracking-[0.2em] text-[#69766C]"
                 >
-                  RECOVERED DATA / YOUR ANSWER
+                  {t("answerSubmission.input.label")}
                 </label>
 
                 <input
@@ -392,8 +348,7 @@ HxLtBGt0ZP41VRgVJvNiVRgSJGbtFH5RIIZgZQp=
 
                 <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <p className="text-[10px] leading-5 text-[#69766C]">
-                    Case-insensitive matching is active; preserve hyphens
-                    and decimal values accurately.
+                    {t("answerSubmission.input.note")}
                   </p>
 
                   <button
@@ -401,7 +356,7 @@ HxLtBGt0ZP41VRgVJvNiVRgSJGbtFH5RIIZgZQp=
                     className="flex items-center justify-center gap-3 border border-[#86B98A]/30 bg-[#86B98A]/5 px-7 py-4 text-[10px] tracking-[0.2em] text-[#86B98A] transition hover:bg-[#86B98A]/10"
                   >
                     <AudioLines size={15} />
-                    VERIFY FINDING
+                    {t("answerSubmission.input.submit")}
                     <ArrowRight size={14} />
                   </button>
                 </div>
@@ -412,8 +367,8 @@ HxLtBGt0ZP41VRgVJvNiVRgSJGbtFH5RIIZgZQp=
 
         {/* FOOTER */}
         <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-[#86B98A]/10 pt-5 text-[9px] tracking-widest text-[#69766C]">
-          <span>THE BLACK ARCHIVES / IND-019</span>
-          <span>END OF STAGE 01 RECORD</span>
+          <span>{t("footer.caseReference")}</span>
+          <span>{t("footer.status")}</span>
         </div>
       </div>
     </main>

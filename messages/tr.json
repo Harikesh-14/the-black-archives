@@ -367,6 +367,98 @@
       "acknowledge": "ANLADIM"
     }
   },
+  "SignalAcrossTheIndusStage01": {
+    "navigation": {
+      "returnToInvestigation": "SORUŞTURMAYA GERİ DÖN",
+      "sessionStatus": "GÜVENLİ OTURUM AKTİF"
+    },
+    "header": {
+      "caseReference": "DOSYA RAW-001",
+      "stageIndicator": "AŞAMA 01 / 06",
+      "department": "SİNYAL EDİNİMİ / İLK ANALİZ",
+      "headline": {
+        "line1": "İLK",
+        "line2": "İLETİM."
+      },
+      "description": "Soruşturmaya devam etmek için gereken sonraki frekansı ve anahtar etiketini elde etmek üzere RJR-04 düğümünde yakalanan ilk sinyal patlamasını çözün."
+    },
+    "missionBriefing": {
+      "eyebrow": "SAHA İSTİHBARATI",
+      "title": "Görev brifingi",
+      "paragraph1": "Rajasthan'ın batı sınırına yakın nemli bir muson gecesinde saat 02:14'te, RJR-04 alıcı düğümü 14.285,0 kHz frekansında olağandışı, 1,8 saniyelik bir sinyal patlaması kaydeder. Alışılmış parazit veya frekans kaymasından farklı olarak taşıyıcı sinyal, kesilmeden önce keskin bir dijital ses yan bandıyla net biçimde kilitlenir.",
+      "paragraph2": "Sakin ve disiplinli bir Urduca sesin UNK-00 çağrı koduyla kontrol dizisini okumasından önce kısa, beş haneli bir ön ek duyulur. Bitişik bantlarda harici bir röle istasyonu doğrulanamamıştır ve sinyal, rastgele sınır iletişiminden çok hedefli bir test paketi gibi davranır.",
+      "paragraph3": "Bu paketteki gizli yönlendirme satırını çıkarmak, hem bir sonraki ayarlanacak frekansı hem de sonraki doğrulama için gereken anahtar tanımlayıcısını ortaya çıkarır.",
+      "facts": {
+        "callsign": {
+          "label": "HAYALET ÇAĞRI KODU"
+        },
+        "frequency": {
+          "label": "İLK FREKANS"
+        },
+        "node": {
+          "label": "ALICI DÜĞÜM"
+        }
+      }
+    },
+    "objective": {
+      "eyebrow": "BİRİNCİL HEDEF",
+      "title": "Gizli yönlendirme frekansını ve anahtar etiketini kurtarın.",
+      "description": {
+        "before": "Sonraki radyo frekansını ve anahtar tanımlayıcısını çıkarmak için",
+        "after": "dosyasındaki yükü çözün. Her iki değeri de dikkatlice kaydedin; anahtar etiketi arşivin ilerleyen bölümlerinde yeniden gerekecek."
+      },
+      "expectedFormat": "BEKLENEN BİÇİM: RF <FREKANS> KHZ / KEY: <ANAHTAR_ETİKETİ>"
+    },
+    "evidence": {
+      "eyebrow": "KURTARILAN MATERYAL / 001",
+      "title": "Kanıt dosyaları",
+      "description": "Bu dosyaya kurtarılan iki dosya eklendi. Bulgularınızı göndermeden önce ikisini de inceleyin.",
+      "recovered": "KURTARILDI",
+      "files": {
+        "intercept": {
+          "description": "HAM SİNYAL PATLAMASI / İNDUS-BATI RÖLESİ"
+        },
+        "techNote": {
+          "description": "KURTARMA NOTU / RJR-04 DÜĞÜMÜ",
+          "heading": "KURTARMA NOTU — RJR-04 DÜĞÜMÜ (RAJASTHAN SEKTÖRÜ)",
+          "loggedBy": "Kaydeden: Saha Dinleyicisi #04",
+          "time": "Saat: 02:14 IST (2026-12-11 20:44 UTC)",
+          "paragraph1": "Sinyal patlaması dar bir dijital ses yan bandında 1,8 saniye sürdü. Standart ASCII çerçevelemesi ilk denemede başarısız oldu ve sonunda eşittir işareti (=) bulunan tek satırlık yazdırılabilir karakter dizisi kaldı.",
+          "paragraph2": "Sinyal patlamasının hemen ardından gelen bir ses kaydı da kaydedildi ancak operatörün yönlendirme satırı kodlanmış yükün içine kilitlenmiş durumda. Hedef frekansı ve anahtar etiketini elde etmek için diziyi çözün."
+        }
+      }
+    },
+    "hints": {
+      "items": {
+        "hint1": "İPUCU 1 — ÖRÜNTÜ TANIMA\n\nYakalanan veri rastgele gürültü değil.\n\nKarakter kümesine ve sondaki '=' dolgusuna dikkatlice bakın. Bu örüntü, verinin aktarılmadan önce nasıl kodlandığına dair klasik bir ipucudur.",
+        "hint2": "İPUCU 2 — ŞİFRE TANIMLAMA\n\nSinyal iki ayrı katman kullanıyor: biri alfabetik harfleri sabit bir miktarda kaydırırken diğeri bayt gösterimlerini kodluyor.\n\nÖnce dış çerçeveleme katmanını tersine çevirin, ardından harf kaydırmasını doğru sırayla ele alın.",
+        "hint3": "İPUCU 3 — İŞLEM SIRASINI UYGULAMA\n\nHam sinyal başlığında belirtilen dönüşüm sırasını izleyin:\n\n1. Yük dizisine ROT13 uygulayın.\n2. Base64 sonucunu hex baytlarına çözün.\n3. Hex baytlarını ASCII metnine dönüştürün.\n\nKurtarılan frekansı ve anahtar etiketini saklayın; ikisi de dosyanın sonraki aşamalarında kullanılacak."
+      }
+    },
+    "answerSubmission": {
+      "eyebrow": "ANALİST TERMİNALİ",
+      "title": "Bulgularınızı gönderin",
+      "errors": {
+        "empty": "YANIT ALGILANMADI. BULGUNUZU GİRİN.",
+        "invalid": "HATALI BULGU. KANITLAR EŞLEŞMİYOR."
+      },
+      "success": {
+        "status": "DOĞRULAMA BAŞARILI",
+        "heading": "Yönlendirme frekansı ve anahtar kurtarıldı.",
+        "description": "Bulgunuz doğrulandı. Alıcıyı ayarlamak ve sonraki iletimin izini sürmek için Aşama 02'ye geçin.",
+        "continue": "AŞAMA 02'YE GEÇ"
+      },
+      "input": {
+        "label": "KURTARILAN VERİ / YANITINIZ",
+        "note": "Büyük/küçük harf duyarsız eşleştirme etkindir; tireleri ve ondalık değerleri doğru koruyun.",
+        "submit": "BULGUYU DOĞRULA"
+      }
+    },
+    "footer": {
+      "caseReference": "THE BLACK ARCHIVES / IND-019",
+      "status": "AŞAMA 01 KAYDININ SONU"
+    }
+  },
   "SignalAcrossTheIndusStage05": {
     "navigation": {
       "returnToInvestigation": "SORUŞTURMAYA GERİ DÖN",
