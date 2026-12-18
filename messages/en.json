@@ -407,7 +407,7 @@
         "before": "Decode the payload inside",
         "after": "to extract the next radio frequency and key identifier. Record both values carefully—the key tag will be needed again later in the archive."
       },
-      "expectedFormat": "EXPECTED FORMAT: RF <FREQUENCY> KHZ / KEY: <KEY_TAG>"
+      "expectedFormat": "EXPECTED FORMAT: RF [FREQUENCY] KHZ / KEY: [KEY_TAG]"
     },
     "evidence": {
       "eyebrow": "RECOVERED MATERIAL / 001",
@@ -509,7 +509,7 @@
       "items": {
         "hint1": "HINT 1 — FOLLOWING THE CLUE\n\nLook at the geographical context and the maintenance annotation together:\n\n\"The river's name is the key. It repeats where the signal begins.\"\n\nFocus on how a keyword tied to the region's river can act as a repeating shift across alphabetic characters.",
         "hint2": "HINT 2 — UNDERSTANDING THE CIPHER\n\nUnlike a single fixed shift such as ROT13, a repeating keyword changes the shift letter-by-letter and cycles back to its first letter once exhausted.\n\nExamine which characters in the ciphered fragment are letters versus numbers or punctuation.",
-        "hint3": "HINT 3 — THE DECRYPTION APPROACH\n\nUse the river name associated with the case sector as a Vigenère key starting at the beginning of the encrypted fragment.\n\nOnce decoded into the grid format (GRID: <LAT>-<LON>), retain that grid coordinate for Stage 03."
+        "hint3": "HINT 3 — THE DECRYPTION APPROACH\n\nUse the river name associated with the case sector as a Vigenère key starting at the beginning of the encrypted fragment.\n\nOnce decoded into the grid format (GRID: [LAT]-[LON]), retain that grid coordinate for Stage 03."
       }
     },
     "completion": {

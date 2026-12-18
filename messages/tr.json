@@ -407,7 +407,7 @@
         "before": "Sonraki radyo frekansını ve anahtar tanımlayıcısını çıkarmak için",
         "after": "dosyasındaki yükü çözün. Her iki değeri de dikkatlice kaydedin; anahtar etiketi arşivin ilerleyen bölümlerinde yeniden gerekecek."
       },
-      "expectedFormat": "BEKLENEN BİÇİM: RF <FREKANS> KHZ / KEY: <ANAHTAR_ETİKETİ>"
+      "expectedFormat": "BEKLENEN BİÇİM: RF [FREKANS> KHZ / KEY: [ANAHTAR_ETİKETİ]"
     },
     "evidence": {
       "eyebrow": "KURTARILAN MATERYAL / 001",
@@ -509,7 +509,7 @@
       "items": {
         "hint1": "İPUCU 1 — İZİ TAKİP ETME\n\nCoğrafi bağlamı ve bakım notunu birlikte değerlendir:\n\n\"Nehrin adı anahtardır. Sinyalin başladığı yerde tekrar eder.\"\n\nBölgedeki nehirle ilişkili bir kelimenin alfabetik karakterler üzerinde tekrarlanan bir kaydırma anahtarı olarak nasıl kullanılabileceğine odaklan.",
         "hint2": "İPUCU 2 — ŞİFREYİ ANLAMA\n\nROT13 gibi sabit bir kaydırmanın aksine, tekrarlanan bir anahtar kelime her harfin kaydırma miktarını değiştirir ve anahtar bittiğinde ilk harfe geri döner.\n\nŞifreli metindeki karakterlerden hangilerinin harf, hangilerinin sayı veya noktalama işareti olduğunu incele.",
-        "hint3": "İPUCU 3 — ŞİFRE ÇÖZME YÖNTEMİ\n\nVigenère anahtarı olarak bölgeyle ilişkili nehrin adını kullan ve şifreli metnin başından itibaren uygula.\n\nMetni koordinat biçimine (GRID: <LAT>-<LON>) çözdükten sonra bu koordinatı Aşama 03 için sakla."
+        "hint3": "İPUCU 3 — ŞİFRE ÇÖZME YÖNTEMİ\n\nVigenère anahtarı olarak bölgeyle ilişkili nehrin adını kullan ve şifreli metnin başından itibaren uygula.\n\nMetni koordinat biçimine (GRID: [LAT]-[LON]) çözdükten sonra bu koordinatı Aşama 03 için sakla."
       }
     },
     "completion": {

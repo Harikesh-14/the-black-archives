@@ -1,18 +1,27 @@
+
 "use client";
 
 import { useState } from "react";
-import { Eye, EyeOff, Lightbulb, LockKeyhole, ChevronRight } from "lucide-react";
+import { useTranslations } from "next-intl";
+import {
+  Eye,
+  EyeOff,
+  Lightbulb,
+  LockKeyhole,
+  ChevronRight,
+} from "lucide-react";
 
 interface HintPanelProps {
   hints: string[];
 }
 
 export default function HintPanel({ hints }: HintPanelProps) {
+  const t = useTranslations("HintPanel");
+
   const [revealedCount, setRevealedCount] = useState(0);
 
-  const currentHint = revealedCount > 0
-    ? hints[revealedCount - 1]
-    : null;
+  const currentHint =
+    revealedCount > 0 ? hints[revealedCount - 1] : null;
 
   const hasMoreHints = revealedCount < hints.length;
 
@@ -32,16 +41,18 @@ export default function HintPanel({ hints }: HintPanelProps) {
 
           <div>
             <p className="text-[10px] tracking-[0.25em] text-[#B89559]">
-              ASSISTANCE PROTOCOL
+              {t("protocol")}
             </p>
+
             <h3 className="mt-1 text-sm text-[#D5DED5]">
-              Investigation hints
+              {t("title")}
             </h3>
           </div>
         </div>
 
         <span className="font-mono text-[10px] tracking-widest text-[#69766C]">
-          {String(revealedCount).padStart(2, "0")} / {String(hints.length).padStart(2, "0")} ACCESSED
+          {String(revealedCount).padStart(2, "0")} /{" "}
+          {String(hints.length).padStart(2, "0")} {t("accessed")}
         </span>
       </div>
 
@@ -64,8 +75,10 @@ export default function HintPanel({ hints }: HintPanelProps) {
           <div className="border border-[#B89559]/10 bg-[#080A09] p-5">
             <div className="mb-4 flex items-center gap-2">
               <Eye size={13} className="text-[#B89559]" />
+
               <span className="text-[9px] tracking-[0.25em] text-[#B89559]">
-                HINT {String(revealedCount).padStart(2, "0")} / DECLASSIFIED
+                HINT {String(revealedCount).padStart(2, "0")} /{" "}
+                {t("declassified")}
               </span>
             </div>
 
@@ -76,18 +89,20 @@ export default function HintPanel({ hints }: HintPanelProps) {
         ) : (
           <div className="flex flex-col items-center justify-center border border-dashed border-[#B89559]/15 bg-[#080A09] px-5 py-9 text-center">
             <EyeOff size={22} className="mb-4 text-[#69766C]" />
+
             <p className="text-xs tracking-widest text-[#89968A]">
-              NO HINTS DECLASSIFIED
+              {t("noHints")}
             </p>
+
             <p className="mt-2 text-xs text-[#69766C]">
-              Request assistance to access the first hint.
+              {t("emptyDescription")}
             </p>
           </div>
         )}
 
         <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <p className="text-[10px] leading-5 text-[#69766C]">
-            Each hint reveals an additional piece of guidance.
+            {t("progressDescription")}
           </p>
 
           <button
@@ -98,11 +113,15 @@ export default function HintPanel({ hints }: HintPanelProps) {
             {hasMoreHints ? (
               <>
                 <LockKeyhole size={13} />
-                {revealedCount === 0 ? "REVEAL FIRST HINT" : "REVEAL NEXT HINT"}
+
+                {revealedCount === 0
+                  ? t("revealFirst")
+                  : t("revealNext")}
+
                 <ChevronRight size={13} />
               </>
             ) : (
-              "ALL HINTS ACCESSED"
+              t("allAccessed")
             )}
           </button>
         </div>
