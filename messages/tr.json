@@ -518,6 +518,88 @@
       "continue": "AŞAMA 03'E GEÇ"
     }
   },
+  "SignalAcrossTheIndusStage03": {
+    "navigation": {
+      "returnToInvestigation": "SORUŞTURMAYA GERİ DÖN",
+      "sessionStatus": "GÜVENLİ OTURUM AKTİF"
+    },
+    "header": {
+      "caseReference": "DOSYA RAW-001",
+      "stageIndicator": "AŞAMA 03 / 06",
+      "category": "DİJİTAL ADLİ İNCELEME / GÖRÜNTÜ KEŞFİ",
+      "headline": {
+        "before": "SESSİZ",
+        "highlight": " FOTOĞRAF."
+      },
+      "description": "Aşama 02'de elde edilen koordinat bilgisi doğrultusunda, bölgeden alınan bir keşif görüntüsü adli inceleme için iletildi. Bir sonraki araştırma konumunu ve tanımlayıcı kodu ortaya çıkarmak için ham dosyayı incele."
+    },
+    "missionBriefing": {
+      "eyebrow": "SAHA İSTİHBARATI",
+      "title": "Görev bilgilendirmesi",
+      "paragraph1": "İkincil sinyalden elde edilen koordinat bilgisi doğrultusunda bir saha birimi, Rajasthan bölgesindeki kurak bir sırt ve çalılık alandan tek bir görüntü elde etti.",
+      "paragraph2": "Görüntüde güneş altında kavrulmuş toprak, seyrek çalılıklar ve görünür herhangi bir işaret veya yapı bulunmuyor. Analistler, dosyanın kapsayıcı yapısında ve kanal verilerinde anormallikler fark ettikten sonra dosyayı incelemeye aldı.",
+      "paragraph3": "Aşama 04'e ilerleyebilmek için dosyanın içine gömülü araştırma koordinatlarını ve bunlarla ilişkili tanımlayıcı kodu ortaya çıkar.",
+      "facts": {
+        "reconGrid": {
+          "label": "KEŞİF KOORDİNATI"
+        },
+        "fileIdentifier": {
+          "label": "DOSYA TANIMLAYICISI"
+        },
+        "imageFormat": {
+          "label": "GÖRÜNTÜ BİÇİMİ"
+        }
+      }
+    },
+    "objective": {
+      "eyebrow": "TEMEL HEDEF",
+      "title": "Gizlenmiş araştırma koordinatlarını ve tanımlayıcı kodu ortaya çıkar.",
+      "description": "Soruşturmayı sürdürebilmek için yeni araştırma koordinatlarını ve eşleştirilmiş tanımlayıcı kodu elde etmek üzere indirilen PNG dosyasını incele.",
+      "requiredResponse": "GEREKLİ YANIT: ARAŞTIRMA KOORDİNATLARI + TANIMLAYICI KOD"
+    },
+    "photograph": {
+      "eyebrow": "ELE GEÇİRİLEN MATERYAL / 003",
+      "title": "Keşif fotoğrafı",
+      "description": "Belirlenen keşif bölgesinden elde edilen orijinal fotoğrafik kanıt.",
+      "originalEvidence": "ORİJİNAL KANIT",
+      "imageAlt": "Seyrek çalılıklarla çevrili, kurak ve aşınmış bir sırtı gösteren keşif fotoğrafı.",
+      "fileDescription": "DİJİTAL ADLİ İNCELEME KANITI",
+      "download": "ORİJİNAL PNG DOSYASINI İNDİR",
+      "downloadNote": "Gömülü baytların korunması için ekran görüntüleri veya yeniden kodlanmış kopyalar yerine orijinal dosyayı doğrudan indir."
+    },
+    "hints": {
+      "eyebrow": "ANALİST DESTEĞİ",
+      "title": "Soruşturma ipuçları",
+      "description": "Görüntünün içinde verilerin nerede saklandığı konusunda yardıma ihtiyacın varsa ipuçlarını sırayla aç.",
+      "items": {
+        "hint1": "İPUCU 1 — FOTOĞRAFIN ÖTESİNDE\n\nFotoğraf sıradan görünebilir ancak görüntüler insan gözünün görebildiğinin ötesinde bilgiler içerebilir.\n\nYalnızca manzaraya odaklanmak yerine dosyanın kendisini incele.\n\nDosyanın meta verilerini inceleyerek başla.",
+        "hint2": "İPUCU 2 — GİZLİ KATMANLAR\n\nStandart görüntü meta verileri, bilgilerin gizlenebileceği tek yer değildir.\n\nPNG dosyalarının tanımlanmış bir iç yapısı vardır. Görüntünün görünür kısmının ötesinde, hatta dosyanın standart bitiş noktasından sonra bile ek veriler bulunabilir.\n\nPiksel değerlerinin nasıl saklandığını da araştırmalısın.\n\nExifTool, xxd, strings ve Python gibi araçlar işine yarayabilir.",
+        "hint3": "İPUCU 3 — ADLİ İNCELEME İZİ\n\nOrtaya çıkarılması gereken üç ayrı kanıt parçası var:\n\n1. Bir referans kimliği ve zaman damgası bulmak için meta verileri incele.\n2. Koordinat kaymasını bulmak için PNG IEND parçasından sonraki baytları incele.\n3. Kırmızı renk kanalının en düşük anlamlı bitlerini (LSB) araştır.\n\nSon gizli mesaj yeni bir coğrafi koordinat ve tanımlayıcı kod içeriyor.\n\nÖnceki aşamadaki keşif konumunu yeni araştırma hedefiyle karıştırma."
+      }
+    },
+    "answerSubmission": {
+      "eyebrow": "ANALİST TERMİNALİ",
+      "title": "Bulgularını gönder",
+      "description": "Adli incelemen sonucunda elde ettiğin araştırma koordinatlarını ve tanımlayıcı kodu gir.",
+      "inputLabel": "ELDE EDİLEN VERİ / YANITIN",
+      "inputNote": "Elde edilen veri içindeki araştırma koordinatlarını ve tanımlayıcı kodu gir.",
+      "submit": "BULGUYU DOĞRULA",
+      "errors": {
+        "empty": "YANIT ALGILANMADI. BULGUNU GİR.",
+        "invalid": "HATALI BULGU. ELDE EDİLEN KOORDİNATLAR VE TANIMLAYICI KOD EŞLEŞMİYOR."
+      },
+      "success": {
+        "eyebrow": "DOĞRULAMA BAŞARILI",
+        "title": "Gizli kanıt ortaya çıkarıldı.",
+        "description": "Araştırma koordinatları doğrulandı. Bu koordinatları sektör ve aktarma istihbaratıyla ilişkilendirmek için Aşama 04'e geç.",
+        "continue": "AŞAMA 04'E GEÇ"
+      }
+    },
+    "footer": {
+      "caseReference": "THE BLACK ARCHIVES / IND-019",
+      "status": "AŞAMA 03 KAYDININ SONU"
+    }
+  },
   "SignalAcrossTheIndusStage05": {
     "navigation": {
       "returnToInvestigation": "SORUŞTURMAYA GERİ DÖN",

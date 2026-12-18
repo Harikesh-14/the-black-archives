@@ -518,6 +518,88 @@
       "continue": "PROCEED TO STAGE 03"
     }
   },
+  "SignalAcrossTheIndusStage03": {
+    "navigation": {
+      "returnToInvestigation": "RETURN TO INVESTIGATION",
+      "sessionStatus": "SECURE SESSION ACTIVE"
+    },
+    "header": {
+      "caseReference": "CASE RAW-001",
+      "stageIndicator": "STAGE 03 / 06",
+      "category": "DIGITAL FORENSICS / IMAGE RECONNAISSANCE",
+      "headline": {
+        "before": "THE SILENT",
+        "highlight": " PHOTOGRAPH."
+      },
+      "description": "Following the grid recovered in Stage 02, a reconnaissance capture from the sector was returned for forensic review. Inspect the raw file to extract the next survey location and identifier."
+    },
+    "missionBriefing": {
+      "eyebrow": "FIELD INTELLIGENCE",
+      "title": "Mission briefing",
+      "paragraph1": "Acting on the grid designation from the secondary signal, a field unit recovered a single image from a dry ridge and scrubland stretch in the Rajasthan sector.",
+      "paragraph2": "Visually, the frame shows sun-baked earth, sparse scrub, and no visible markers or structures. Analysts flagged the file after noting anomalies in its container and channel data.",
+      "paragraph3": "Recover the survey coordinates and associated identifier embedded within the file to advance the trace toward Stage 04.",
+      "facts": {
+        "reconGrid": {
+          "label": "RECON GRID"
+        },
+        "fileIdentifier": {
+          "label": "FILE IDENTIFIER"
+        },
+        "imageFormat": {
+          "label": "IMAGE FORMAT"
+        }
+      }
+    },
+    "objective": {
+      "eyebrow": "PRIMARY OBJECTIVE",
+      "title": "Extract the concealed survey coordinates and identifier.",
+      "description": "Examine the downloaded PNG file to recover the new survey coordinates and paired identifier required to continue the investigation.",
+      "requiredResponse": "REQUIRED RESPONSE: SURVEY COORDINATES + IDENTIFIER"
+    },
+    "photograph": {
+      "eyebrow": "RECOVERED MATERIAL / 003",
+      "title": "Reconnaissance photograph",
+      "description": "Original photographic evidence recovered from the designated reconnaissance sector.",
+      "originalEvidence": "ORIGINAL EVIDENCE",
+      "imageAlt": "Reconnaissance photograph depicting a dry, eroded ridge surrounded by sparse scrubland.",
+      "fileDescription": "DIGITAL FORENSIC EVIDENCE",
+      "download": "DOWNLOAD ORIGINAL PNG",
+      "downloadNote": "Download the original file directly rather than using screenshots or re-encoded copies so embedded bytes remain intact."
+    },
+    "hints": {
+      "eyebrow": "ANALYST ASSISTANCE",
+      "title": "Investigation hints",
+      "description": "Open hints progressively if you need guidance on where data is stored inside the image.",
+      "items": {
+        "hint1": "HINT 1 — BEYOND THE PHOTOGRAPH\n\nThe photograph may look ordinary, but images can contain information beyond what is visible to the human eye.\n\nInvestigate the file itself rather than focusing exclusively on the landscape.\n\nStart by examining its metadata.",
+        "hint2": "HINT 2 — HIDDEN LAYERS\n\nStandard image metadata is only one place where information can be concealed.\n\nPNG files have a defined internal structure. Additional data may exist beyond the visible image or even beyond the standard ending of the file.\n\nYou should also investigate how individual pixel values are stored.\n\nTools such as ExifTool, xxd, strings, and Python may prove useful.",
+        "hint3": "HINT 3 — THE FORENSIC TRAIL\n\nThere are three separate pieces of evidence to recover:\n\n1. Inspect the metadata for a reference identifier and timestamp.\n2. Examine the bytes following the PNG IEND chunk for a coordinate offset.\n3. Investigate the least significant bits (LSBs) of the red colour channel.\n\nThe final hidden message contains a new geographical coordinate and an identifier.\n\nDo not confuse the reconnaissance location from the previous stage with the new survey destination."
+      }
+    },
+    "answerSubmission": {
+      "eyebrow": "ANALYST TERMINAL",
+      "title": "Submit your findings",
+      "description": "Enter the survey coordinates and identifier recovered from your forensic examination.",
+      "inputLabel": "RECOVERED DATA / YOUR ANSWER",
+      "inputNote": "Include the survey coordinates and identifier from the recovered payload.",
+      "submit": "VERIFY FINDING",
+      "errors": {
+        "empty": "NO RESPONSE DETECTED. ENTER YOUR FINDING.",
+        "invalid": "INCORRECT FINDING. THE RECOVERED COORDINATES AND IDENTIFIER DO NOT MATCH."
+      },
+      "success": {
+        "eyebrow": "VERIFICATION SUCCESSFUL",
+        "title": "Hidden evidence recovered.",
+        "description": "Survey coordinates verified. Proceed to Stage 04 to correlate these coordinates with sector and relay intelligence.",
+        "continue": "PROCEED TO STAGE 04"
+      }
+    },
+    "footer": {
+      "caseReference": "THE BLACK ARCHIVES / IND-019",
+      "status": "END OF STAGE 03 RECORD"
+    }
+  },
   "SignalAcrossTheIndusStage05": {
     "navigation": {
       "returnToInvestigation": "RETURN TO INVESTIGATION",

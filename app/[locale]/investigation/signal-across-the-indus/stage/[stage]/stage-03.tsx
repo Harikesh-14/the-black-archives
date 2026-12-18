@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import {
   ArrowLeft,
@@ -17,52 +18,27 @@ import {
 import { completeStage } from "../../progress";
 import HintPanel from "@/components/hints-panel";
 
-const hints = [
-  `HINT 1 — BEYOND THE PHOTOGRAPH
-
-The photograph may look ordinary, but images can contain information beyond what is visible to the human eye.
-
-Investigate the file itself rather than focusing exclusively on the landscape.
-
-Start by examining its metadata.`,
-
-  `HINT 2 — HIDDEN LAYERS
-
-Standard image metadata is only one place where information can be concealed.
-
-PNG files have a defined internal structure. Additional data may exist beyond the visible image or even beyond the standard ending of the file.
-
-You should also investigate how individual pixel values are stored.
-
-Tools such as ExifTool, xxd, strings, and Python may prove useful.`,
-
-  `HINT 3 — THE FORENSIC TRAIL
-
-There are three separate pieces of evidence to recover:
-
-1. Inspect the metadata for a reference identifier and timestamp.
-2. Examine the bytes following the PNG IEND chunk for a coordinate offset.
-3. Investigate the least significant bits (LSBs) of the red colour channel.
-
-The final hidden message contains a new geographical coordinate and an identifier.
-
-Do not confuse the reconnaissance location from the previous stage with the new survey destination.`,
-];
-
 function normalizeAnswer(value: string) {
   return value.trim().toUpperCase().replace(/[^A-Z0-9.]/g, "");
 }
 
 export default function Stage03() {
+  const t = useTranslations("SignalAcrossTheIndusStage03");
   const router = useRouter();
 
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
   const [solved, setSolved] = useState(false);
 
+  const hints = [
+    t("hints.items.hint1"),
+    t("hints.items.hint2"),
+    t("hints.items.hint3"),
+  ];
+
   function handleSubmit() {
     if (!answer.trim()) {
-      setError("NO RESPONSE DETECTED. ENTER YOUR FINDING.");
+      setError(t("answerSubmission.errors.empty"));
       return;
     }
 
@@ -70,9 +46,7 @@ export default function Stage03() {
     const hasCoordinate = normalized.includes("27.2000N70.2000E");
 
     if (!hasCoordinate) {
-      setError(
-        "INCORRECT FINDING. THE RECOVERED COORDINATES AND IDENTIFIER DO NOT MATCH."
-      );
+      setError(t("answerSubmission.errors.invalid"));
       return;
     }
 
@@ -84,7 +58,7 @@ export default function Stage03() {
   return (
     <main className="min-h-screen bg-[#080A09] px-5 pb-20 pt-28 text-[#D5DED5] sm:px-8">
       <div className="mx-auto max-w-5xl">
-        {/* BREADCRUMB */}
+        {/* Breadcrumb */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() =>
@@ -93,46 +67,45 @@ export default function Stage03() {
             className="flex items-center gap-2 text-[10px] tracking-widest text-[#89968A] transition hover:text-[#86B98A]"
           >
             <ArrowLeft size={14} />
-            RETURN TO INVESTIGATION
+            {t("navigation.returnToInvestigation")}
           </button>
 
           <div className="flex items-center gap-2 text-[9px] tracking-widest text-[#86B98A]">
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#86B98A]" />
-            SECURE SESSION ACTIVE
+            {t("navigation.sessionStatus")}
           </div>
         </div>
 
-        {/* STAGE HEADER */}
+        {/* Stage Header */}
         <section className="border-b border-[#86B98A]/15 pb-10">
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <span className="border border-[#B89559]/30 bg-[#B89559]/5 px-3 py-1.5 text-[9px] tracking-[0.2em] text-[#B89559]">
-              CASE RAW-001
+              {t("header.caseReference")}
             </span>
 
             <span className="border border-[#86B98A]/20 px-3 py-1.5 text-[9px] tracking-[0.2em] text-[#86B98A]">
-              STAGE 03 / 06
+              {t("header.stageIndicator")}
             </span>
           </div>
 
           <p className="mb-3 flex items-center gap-2 text-[10px] tracking-[0.3em] text-[#86B98A]">
             <ScanSearch size={14} />
-            DIGITAL FORENSICS / IMAGE RECONNAISSANCE
+            {t("header.category")}
           </p>
 
           <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
-            THE SILENT
-            <span className="text-[#86B98A]"> PHOTOGRAPH.</span>
+            {t("header.headline.before")}
+            <span className="text-[#86B98A]">
+              {t("header.headline.highlight")}
+            </span>
           </h1>
 
           <p className="mt-5 max-w-2xl text-sm leading-8 text-[#89968A]">
-            Following the grid recovered in Stage 02, a reconnaissance
-            capture from the sector was returned for forensic review.
-            Inspect the raw file to extract the next survey location and
-            identifier.
+            {t("header.description")}
           </p>
         </section>
 
-        {/* MISSION BRIEFING */}
+        {/* Mission Briefing */}
         <section className="py-10">
           <div className="mb-6 flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center border border-[#86B98A]/20 text-[#86B98A]">
@@ -141,94 +114,85 @@ export default function Stage03() {
 
             <div>
               <p className="text-[9px] tracking-[0.25em] text-[#86B98A]">
-                FIELD INTELLIGENCE
+                {t("missionBriefing.eyebrow")}
               </p>
               <h2 className="mt-1 text-sm tracking-wide">
-                Mission briefing
+                {t("missionBriefing.title")}
               </h2>
             </div>
           </div>
 
           <div className="space-y-5 text-sm leading-8 text-[#AAB6AA]">
-            <p>
-              Acting on the grid designation from the secondary signal, a
-              field unit recovered a single image from a dry ridge and
-              scrubland stretch in the Rajasthan sector.
-            </p>
-
-            <p>
-              Visually, the frame shows sun-baked earth, sparse scrub, and
-              no visible markers or structures. Analysts flagged the file
-              after noting anomalies in its container and channel data.
-            </p>
-
-            <p>
-              Recover the survey coordinates and associated identifier
-              embedded within the file to advance the trace toward Stage 04.
-            </p>
+            <p>{t("missionBriefing.paragraph1")}</p>
+            <p>{t("missionBriefing.paragraph2")}</p>
+            <p>{t("missionBriefing.paragraph3")}</p>
           </div>
 
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
-            {[
-              ["RECON GRID", "26.8000° N, 70.4000° E"],
-              ["FILE IDENTIFIER", "RECON_03.PNG"],
-              ["IMAGE FORMAT", "PNG / RGB"],
-            ].map(([label, value]) => (
-              <div
-                key={label}
-                className="border border-[#86B98A]/10 bg-[#0C100D] p-4"
-              >
-                <p className="text-[9px] tracking-[0.2em] text-[#69766C]">
-                  {label}
-                </p>
+            <div className="border border-[#86B98A]/10 bg-[#0C100D] p-4">
+              <p className="text-[9px] tracking-[0.2em] text-[#69766C]">
+                {t("missionBriefing.facts.reconGrid.label")}
+              </p>
+              <p className="mt-2 font-mono text-sm text-[#D5DED5]">
+                26.8000° N, 70.4000° E
+              </p>
+            </div>
 
-                <p className="mt-2 font-mono text-sm text-[#D5DED5]">
-                  {value}
-                </p>
-              </div>
-            ))}
+            <div className="border border-[#86B98A]/10 bg-[#0C100D] p-4">
+              <p className="text-[9px] tracking-[0.2em] text-[#69766C]">
+                {t("missionBriefing.facts.fileIdentifier.label")}
+              </p>
+              <p className="mt-2 font-mono text-sm text-[#D5DED5]">
+                RECON_03.PNG
+              </p>
+            </div>
+
+            <div className="border border-[#86B98A]/10 bg-[#0C100D] p-4">
+              <p className="text-[9px] tracking-[0.2em] text-[#69766C]">
+                {t("missionBriefing.facts.imageFormat.label")}
+              </p>
+              <p className="mt-2 font-mono text-sm text-[#D5DED5]">
+                PNG / RGB
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* PRIMARY OBJECTIVE */}
+        {/* Primary Objective */}
         <section className="mb-10 border border-[#B89559]/20 bg-[#0C100D] p-5 sm:p-6">
           <div className="mb-4 flex items-center gap-3">
             <ShieldAlert size={17} className="text-[#B89559]" />
-
             <p className="text-[10px] tracking-[0.25em] text-[#B89559]">
-              PRIMARY OBJECTIVE
+              {t("objective.eyebrow")}
             </p>
           </div>
 
           <h2 className="text-lg font-medium">
-            Extract the concealed survey coordinates and identifier.
+            {t("objective.title")}
           </h2>
 
           <p className="mt-3 text-sm leading-7 text-[#89968A]">
-            Examine the downloaded PNG file to recover the new survey
-            coordinates and paired identifier required to continue the
-            investigation.
+            {t("objective.description")}
           </p>
 
           <p className="mt-4 font-mono text-[10px] tracking-wider text-[#86B98A]">
-            REQUIRED RESPONSE: SURVEY COORDINATES + IDENTIFIER
+            {t("objective.requiredResponse")}
           </p>
         </section>
 
-        {/* PHOTOGRAPH */}
+        {/* Photograph */}
         <section className="mb-12">
           <div className="mb-5">
             <p className="text-[10px] tracking-[0.25em] text-[#86B98A]">
-              RECOVERED MATERIAL / 003
+              {t("photograph.eyebrow")}
             </p>
 
             <h2 className="mt-2 text-xl font-medium">
-              Reconnaissance photograph
+              {t("photograph.title")}
             </h2>
 
             <p className="mt-2 text-xs leading-6 text-[#69766C]">
-              Original photographic evidence recovered from the
-              designated reconnaissance sector.
+              {t("photograph.description")}
             </p>
           </div>
 
@@ -236,21 +200,20 @@ export default function Stage03() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#86B98A]/10 bg-[#101411] px-4 py-3">
               <div className="flex items-center gap-2">
                 <ImageIcon size={15} className="text-[#86B98A]" />
-
                 <span className="font-mono text-xs tracking-wider text-[#D5DED5]">
                   recon_03.png
                 </span>
               </div>
 
               <span className="font-mono text-[9px] tracking-widest text-[#69766C]">
-                ORIGINAL EVIDENCE
+                {t("photograph.originalEvidence")}
               </span>
             </div>
 
             <div className="bg-[#080A09] p-3 sm:p-5">
               <img
                 src="/recon_03.png"
-                alt="Reconnaissance photograph depicting a dry, eroded ridge surrounded by sparse scrubland."
+                alt={t("photograph.imageAlt")}
                 className="mx-auto h-auto max-h-140 w-full object-contain"
               />
             </div>
@@ -261,7 +224,7 @@ export default function Stage03() {
                   RECON_03.PNG
                 </p>
                 <p className="mt-1 text-[9px] tracking-wider text-[#69766C]">
-                  DIGITAL FORENSIC EVIDENCE
+                  {t("photograph.fileDescription")}
                 </p>
               </div>
 
@@ -271,50 +234,47 @@ export default function Stage03() {
                 className="flex items-center gap-2 border border-[#86B98A]/30 bg-[#86B98A]/5 px-4 py-3 text-[9px] tracking-[0.15em] text-[#86B98A] transition hover:bg-[#86B98A]/10"
               >
                 <Download size={14} />
-                DOWNLOAD ORIGINAL PNG
+                {t("photograph.download")}
               </a>
             </div>
           </div>
 
           <p className="mt-3 text-[10px] leading-6 text-[#69766C]">
-            Download the original file directly rather than using
-            screenshots or re-encoded copies so embedded bytes remain
-            intact.
+            {t("photograph.downloadNote")}
           </p>
         </section>
 
-        {/* HINTS */}
+        {/* Hints */}
         <section className="mt-10 space-y-4">
           <div>
             <p className="text-[10px] tracking-[0.25em] text-[#86B98A]">
-              ANALYST ASSISTANCE
+              {t("hints.eyebrow")}
             </p>
 
             <h2 className="mt-2 text-xl font-medium">
-              Investigation hints
+              {t("hints.title")}
             </h2>
 
             <p className="mt-2 text-xs leading-6 text-[#69766C]">
-              Open hints progressively if you need guidance on where data
-              is stored inside the image.
+              {t("hints.description")}
             </p>
           </div>
 
           <HintPanel hints={hints} />
         </section>
 
-        {/* ANSWER SUBMISSION */}
+        {/* Answer Submission */}
         <section className="mt-12 border border-[#86B98A]/20 bg-[#0C100D]">
           <div className="flex items-center gap-3 border-b border-[#86B98A]/10 p-5">
             <Terminal size={17} className="text-[#86B98A]" />
 
             <div>
               <p className="text-[9px] tracking-[0.25em] text-[#86B98A]">
-                ANALYST TERMINAL
+                {t("answerSubmission.eyebrow")}
               </p>
 
               <h2 className="mt-1 text-sm">
-                Submit your findings
+                {t("answerSubmission.title")}
               </h2>
             </div>
           </div>
@@ -328,17 +288,15 @@ export default function Stage03() {
                 />
 
                 <p className="text-[10px] tracking-[0.25em] text-[#86B98A]">
-                  VERIFICATION SUCCESSFUL
+                  {t("answerSubmission.success.eyebrow")}
                 </p>
 
                 <h3 className="mt-3 text-xl">
-                  Hidden evidence recovered.
+                  {t("answerSubmission.success.title")}
                 </h3>
 
                 <p className="mt-3 text-sm leading-7 text-[#89968A]">
-                  Survey coordinates verified. Proceed to Stage 04 to
-                  correlate these coordinates with sector and relay
-                  intelligence.
+                  {t("answerSubmission.success.description")}
                 </p>
 
                 <button
@@ -349,22 +307,21 @@ export default function Stage03() {
                   }
                   className="mt-6 flex items-center gap-3 border border-[#86B98A]/30 px-6 py-3 text-[10px] tracking-[0.2em] text-[#86B98A] transition hover:bg-[#86B98A]/10"
                 >
-                  PROCEED TO STAGE 04
+                  {t("answerSubmission.success.continue")}
                   <ArrowRight size={14} />
                 </button>
               </div>
             ) : (
               <>
                 <p className="mb-5 text-sm leading-7 text-[#89968A]">
-                  Enter the survey coordinates and identifier recovered
-                  from your forensic examination.
+                  {t("answerSubmission.description")}
                 </p>
 
                 <label
                   htmlFor="stage-answer"
                   className="mb-3 block text-[9px] tracking-[0.2em] text-[#69766C]"
                 >
-                  RECOVERED DATA / YOUR ANSWER
+                  {t("answerSubmission.inputLabel")}
                 </label>
 
                 <input
@@ -390,15 +347,14 @@ export default function Stage03() {
 
                 <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <p className="text-[10px] leading-5 text-[#69766C]">
-                    Include the survey coordinates and identifier from the
-                    recovered payload.
+                    {t("answerSubmission.inputNote")}
                   </p>
 
                   <button
                     onClick={handleSubmit}
                     className="flex items-center justify-center gap-3 border border-[#86B98A]/30 bg-[#86B98A]/5 px-7 py-4 text-[10px] tracking-[0.2em] text-[#86B98A] transition hover:bg-[#86B98A]/10"
                   >
-                    VERIFY FINDING
+                    {t("answerSubmission.submit")}
                     <ArrowRight size={14} />
                   </button>
                 </div>
@@ -407,10 +363,10 @@ export default function Stage03() {
           </div>
         </section>
 
-        {/* FOOTER */}
+        {/* Footer */}
         <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-[#86B98A]/10 pt-5 text-[9px] tracking-widest text-[#69766C]">
-          <span>THE BLACK ARCHIVES / IND-019</span>
-          <span>END OF STAGE 03 RECORD</span>
+          <span>{t("footer.caseReference")}</span>
+          <span>{t("footer.status")}</span>
         </div>
       </div>
     </main>
