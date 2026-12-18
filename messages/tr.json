@@ -252,6 +252,121 @@
       "status": "SİSTEM ÇALIŞIR DURUMDA"
     }
   },
+  "SignalAcrossTheIndusPage": {
+    "navigation": {
+      "investigationIndex": "SORUŞTURMA DİZİNİ",
+      "activeInvestigation": "AKTİF SORUŞTURMA"
+    },
+    "header": {
+      "caseFile": "DOSYA / IND-019",
+      "title": {
+        "line1": "İNDUS BOYUNCA",
+        "line2": "SİNYAL."
+      },
+      "story": {
+        "paragraph1": "Rajasthan'ın batı sınırına yakın, nemli bir muson gecesinde saat 02:14. SDR cihazınızın başında otururken ekranınız aniden daha önce hiç duymadığınız garip bir sinyal yakalıyor.",
+        "paragraph2": "Sinyal kısıtlı bir frekanstan geliyor. Önce beş sayıdan oluşan net bir dizi duyuluyor, ardından askerî bir üsluba sahip, Urduca konuşan sakin bir ses geliyor.",
+        "paragraph3": "Hindistan'da bağımsız bir sinyal analistisiniz. Gecelerinizi Kontrol Hattı ve Thar Çölü yakınlarındaki olağandışı radyo sinyallerini araştırarak geçiriyorsunuz.",
+        "paragraph4": "Kayıtları kontrol etmeye, sınır iletişimlerini karşılaştırmaya ve sinyalin sınır boyunca izlediği yolu takip etmeye başlıyorsunuz. Üç gün sonra, dinleme istasyonundaki bağlantınız aniden yanıt vermeyi kesiyor. Kendi röle istasyonlarınız da birer birer çevrimdışı oluyor.",
+        "paragraph5": "Ardından bilgisayarınızda kilitli bir klasör beliriyor. Klasör, son oturumunuzdan kurtarılan veri parçalarını içeriyor."
+      },
+      "anomalies": {
+        "heading": "ÜÇ ANOMALİ / İLK BULGULAR",
+        "ghostCallsign": {
+          "title": "01. HAYALET ÇAĞRI KODU",
+          "description": "İletimde kayıtlı olmayan ve bilinen hiçbir Hint veya Pakistan askerî ya da sivil çağrı koduyla eşleşmeyen bir istasyon adı kullanılıyor."
+        },
+        "impossibleTimestamp": {
+          "title": "02. İMKÂNSIZ ZAMAN DAMGASI",
+          "description": "Dosya ayrıntıları ve sinyal kayıtları, mesajın gelecekteki bir tarihte, on dört ay sonra gönderildiğini gösteriyor. Ancak sinyal örüntüsü, bu gece İndus Havzası üzerindeki iyonosferik hava koşullarıyla eşleşiyor."
+        },
+        "phantomSector": {
+          "title": "03. HAYALET SEKTÖR",
+          "description": {
+            "before": "Ses, sürekli olarak şu adlı bir koordinat kodundan bahsediyor:",
+            "reference": "Sektör 19-B, Kalar Nullah",
+            "after": ". Bir sırtı ve kuru bir nehir yatağını tarif ediyor ancak bunların hiçbiri bilinen bir haritada veya uydu görüntüsünde bulunmuyor."
+          }
+        }
+      },
+      "mission": {
+        "heading": "GÖREVİNİZ",
+        "description": "Sinyali kimin gönderdiğini öğrenin, gizemli koordinatları bulun ve sınır yakınındaki tuhaf radyo iletimlerinin arkasında gerçekte neler olduğunu keşfedin."
+      },
+      "statistics": {
+        "caseStatus": {
+          "label": "DOSYA DURUMU",
+          "value": "SORUŞTURMA ALTINDA"
+        },
+        "totalStages": {
+          "label": "TOPLAM AŞAMA",
+          "value": "06"
+        },
+        "unlocked": {
+          "label": "KİLİDİ AÇILAN",
+          "value": "{count} / 06"
+        },
+        "classification": {
+          "label": "GİZLİLİK DERECESİ",
+          "value": "ÇOK GİZLİ"
+        }
+      }
+    },
+    "stages": {
+      "eyebrow": "SORUŞTURMA / İLERLEME",
+      "heading": "Soruşturma aşamaları",
+      "description": "Bir sonraki aşamaya erişmek için mevcut aşamayı tamamlayın.",
+      "progress": "DOSYA İLERLEMESİ",
+      "completed": "TAMAMLANDI",
+      "accessGranted": "ERİŞİM ONAYLANDI",
+      "accessRestricted": "ERİŞİM KISITLI",
+      "items": {
+        "stage1": {
+          "title": "İlk İletim",
+          "subtitle": "Sinyal Edinimi",
+          "type": "İLK ANALİZ"
+        },
+        "stage2": {
+          "title": "İkincil Sinyal",
+          "subtitle": "Kimlik Doğrulama",
+          "type": "SİNYAL ANALİZİ"
+        },
+        "stage3": {
+          "title": "Sessiz Fotoğraf",
+          "subtitle": "Meta Veri İncelemesi",
+          "type": "DİJİTAL ADLİ İNCELEME"
+        },
+        "stage4": {
+          "title": "Son Koordinatlar",
+          "subtitle": "Coğrafi Anomali",
+          "type": "KANIT ANALİZİ"
+        },
+        "stage5": {
+          "title": "Kayıp Kayıtlar",
+          "subtitle": "Arşiv İncelemesi",
+          "type": "KAYIT ARAMASI"
+        },
+        "stage6": {
+          "title": "Son İletim",
+          "subtitle": "Dosyanın Çözümlenmesi",
+          "type": "SON RAPOR"
+        }
+      }
+    },
+    "lockedModal": {
+      "close": "Kapat",
+      "clearance": "GÜVENLİK YETKİSİ / REDDEDİLDİ",
+      "heading": "Erişim kısıtlandı.",
+      "description": "Aşama 0{stage} şu anda kilitli. Bu dosyaya erişebilmek için önce Aşama 0{previousStage} tamamlanmalıdır.",
+      "systemMessage": "SİSTEM MESAJI",
+      "terminal": {
+        "line1": "ERİŞİM REDDEDİLDİ",
+        "line2": "ÖNCEKİ AŞAMA TAMAMLANMADI",
+        "line3": "DEVAM ETMEK İÇİN GEREKLİ HEDEFLERİ TAMAMLAYIN."
+      },
+      "acknowledge": "ANLADIM"
+    }
+  },
   "SignalAcrossTheIndusStage05": {
     "navigation": {
       "returnToInvestigation": "SORUŞTURMAYA GERİ DÖN",

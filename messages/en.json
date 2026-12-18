@@ -252,6 +252,121 @@
       "status": "SYSTEM OPERATIONAL"
     }
   },
+  "SignalAcrossTheIndusPage": {
+    "navigation": {
+      "investigationIndex": "INVESTIGATION INDEX",
+      "activeInvestigation": "ACTIVE INVESTIGATION"
+    },
+    "header": {
+      "caseFile": "CASE FILE / IND-019",
+      "title": {
+        "line1": "SIGNAL ACROSS",
+        "line2": "THE INDUS."
+      },
+      "story": {
+        "paragraph1": "At 2:14 AM on a humid monsoon night near the western border of Rajasthan, you are sitting in front of your SDR when your screen suddenly picks up a strange signal you have never heard before.",
+        "paragraph2": "The signal comes from a restricted frequency. It begins with a clear sequence of five numbers, followed by a calm voice speaking in Urdu with a military-style tone.",
+        "paragraph3": "You are an independent signal analyst in India, spending your nights searching for unusual radio signals near the Line of Control and the Thar Desert.",
+        "paragraph4": "You begin checking the logs, comparing border communications, and following the signal's path across the frontier. Three days later, your contact at the listening post suddenly stops responding. One by one, your own relay stations go offline.",
+        "paragraph5": "Then, a locked folder appears on your computer. It contains pieces of data recovered from your last session."
+      },
+      "anomalies": {
+        "heading": "THREE ANOMALIES / INITIAL FINDINGS",
+        "ghostCallsign": {
+          "title": "01. GHOST CALLSIGN",
+          "description": "The transmission uses a station name that is not registered and does not match any known Indian or Pakistani military or civilian callsign."
+        },
+        "impossibleTimestamp": {
+          "title": "02. IMPOSSIBLE TIMESTAMP",
+          "description": "The file details and signal logs show that the message was sent fourteen months in the future. However, the signal pattern matches the ionospheric weather over the Indus Basin tonight."
+        },
+        "phantomSector": {
+          "title": "03. PHANTOM SECTOR",
+          "description": {
+            "before": "The voice repeatedly mentions a grid code called",
+            "reference": "Sector 19-B, Kalar Nullah",
+            "after": ". It describes a ridge and a dry riverbed, but neither appears on any known survey map or satellite image."
+          }
+        }
+      },
+      "mission": {
+        "heading": "YOUR MISSION",
+        "description": "Find out who sent the signal, locate the mysterious coordinates, and discover what is really happening behind the strange radio transmissions near the border."
+      },
+      "statistics": {
+        "caseStatus": {
+          "label": "CASE STATUS",
+          "value": "UNDER INVESTIGATION"
+        },
+        "totalStages": {
+          "label": "TOTAL STAGES",
+          "value": "06"
+        },
+        "unlocked": {
+          "label": "UNLOCKED",
+          "value": "{count} / 06"
+        },
+        "classification": {
+          "label": "CLASSIFICATION",
+          "value": "TOP SECRET"
+        }
+      }
+    },
+    "stages": {
+      "eyebrow": "INVESTIGATION / PROGRESSION",
+      "heading": "Investigation stages",
+      "description": "Complete each stage to gain access to the next.",
+      "progress": "CASE PROGRESS",
+      "completed": "COMPLETED",
+      "accessGranted": "ACCESS GRANTED",
+      "accessRestricted": "ACCESS RESTRICTED",
+      "items": {
+        "stage1": {
+          "title": "The First Transmission",
+          "subtitle": "Signal Acquisition",
+          "type": "INITIAL ANALYSIS"
+        },
+        "stage2": {
+          "title": "The Secondary Signal",
+          "subtitle": "Identity Verification",
+          "type": "SIGNAL ANALYSIS"
+        },
+        "stage3": {
+          "title": "The Silent Photograph",
+          "subtitle": "Metadata Investigation",
+          "type": "DIGITAL FORENSICS"
+        },
+        "stage4": {
+          "title": "The Final Coordinates",
+          "subtitle": "Geographic Anomaly",
+          "type": "EVIDENCE ANALYSIS"
+        },
+        "stage5": {
+          "title": "The Missing Logs",
+          "subtitle": "Archive Investigation",
+          "type": "RECORDS SEARCH"
+        },
+        "stage6": {
+          "title": "The Final Transmission",
+          "subtitle": "Case Resolution",
+          "type": "FINAL REPORT"
+        }
+      }
+    },
+    "lockedModal": {
+      "close": "Close",
+      "clearance": "SECURITY CLEARANCE / DENIED",
+      "heading": "Restricted access.",
+      "description": "Stage 0{stage} is currently locked. You must complete Stage 0{previousStage} before this file can be accessed.",
+      "systemMessage": "SYSTEM MESSAGE",
+      "terminal": {
+        "line1": "ACCESS DENIED",
+        "line2": "PREVIOUS STAGE INCOMPLETE",
+        "line3": "COMPLETE REQUIRED OBJECTIVES TO PROCEED."
+      },
+      "acknowledge": "ACKNOWLEDGE"
+    }
+  },
   "SignalAcrossTheIndusStage05": {
     "navigation": {
       "returnToInvestigation": "RETURN TO INVESTIGATION",

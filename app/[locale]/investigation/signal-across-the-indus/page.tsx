@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   ArrowLeft,
   ArrowRight,
@@ -18,15 +19,17 @@ import {
 } from "./progress";
 
 const stages = [
-  { id: 1, title: "The First Transmission", subtitle: "Signal Acquisition", type: "INITIAL ANALYSIS" },
-  { id: 2, title: "The Secondary Signal", subtitle: "Identity Verification", type: "SIGNAL ANALYSIS" },
-  { id: 3, title: "The Silent Photograph", subtitle: "Metadata Investigation", type: "DIGITAL FORENSICS" },
-  { id: 4, title: "The Final Coordinates", subtitle: "Geographic Anomaly", type: "EVIDENCE ANALYSIS" },
-  { id: 5, title: "The Missing Logs", subtitle: "Archive Investigation", type: "RECORDS SEARCH" },
-  { id: 6, title: "The Final Transmission", subtitle: "Case Resolution", type: "FINAL REPORT" },
-];
+  { id: 1, key: "stage1" },
+  { id: 2, key: "stage2" },
+  { id: 3, key: "stage3" },
+  { id: 4, key: "stage4" },
+  { id: 5, key: "stage5" },
+  { id: 6, key: "stage6" },
+] as const;
 
 export default function SignalAcrossTheIndusPage() {
+  const t = useTranslations("SignalAcrossTheIndusPage");
+
   const [completed, setCompleted] = useState<number[]>([]);
   const [ready, setReady] = useState(false);
   const [lockedStage, setLockedStage] = useState<number | null>(null);
@@ -48,7 +51,8 @@ export default function SignalAcrossTheIndusPage() {
     <main className="min-h-screen bg-[#080A09] pt-18 text-[#D5DED5]">
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-[#86B98A]/10 px-6 py-20">
-        <div className="absolute inset-0 opacity-[0.04]"
+        <div
+          className="absolute inset-0 opacity-[0.04]"
           style={{
             backgroundImage:
               "linear-gradient(#86B98A 1px, transparent 1px), linear-gradient(90deg, #86B98A 1px, transparent 1px)",
@@ -63,121 +67,108 @@ export default function SignalAcrossTheIndusPage() {
               className="flex items-center gap-2 text-xs tracking-widest text-[#89968A] transition hover:text-[#86B98A]"
             >
               <ArrowLeft size={14} />
-              INVESTIGATION INDEX
+              {t("navigation.investigationIndex")}
             </Link>
 
             <span className="flex items-center gap-2 text-[10px] tracking-widest text-[#86B98A]">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#86B98A]" />
-              ACTIVE INVESTIGATION
+              {t("navigation.activeInvestigation")}
             </span>
           </div>
 
           <div className="mb-5 flex items-center gap-3 text-xs tracking-[0.3em] text-[#B89559]">
             <Radio size={16} />
-            CASE FILE / IND-019
+            {t("header.caseFile")}
           </div>
 
           <h1 className="max-w-4xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
-            SIGNAL ACROSS
+            {t("header.title.line1")}
             <br />
-            <span className="text-[#86B98A]">THE INDUS.</span>
+            <span className="text-[#86B98A]">
+              {t("header.title.line2")}
+            </span>
           </h1>
 
-
           <div className="mt-8 max-w-3xl space-y-6 text-sm leading-8 text-[#89968A]">
-            <p>
-              At 2:14 AM on a humid monsoon night near the western
-              border of Rajasthan, you are sitting in front of your
-              SDR when your screen suddenly picks up a strange signal
-              you have never heard before.
-            </p>
+            <p>{t("header.story.paragraph1")}</p>
 
-            <p>
-              The signal comes from a restricted frequency. It begins
-              with a clear sequence of five numbers, followed by a
-              calm voice speaking in Urdu with a military-style tone.
-            </p>
+            <p>{t("header.story.paragraph2")}</p>
 
-            <p>
-              You are an independent signal analyst in India, spending
-              your nights searching for unusual radio signals near
-              the Line of Control and the Thar Desert.
-            </p>
+            <p>{t("header.story.paragraph3")}</p>
 
             <div className="border-l-2 border-[#B89559]/50 bg-[#0C100D] p-5 sm:p-6">
               <p className="mb-5 text-[10px] tracking-[0.25em] text-[#B89559]">
-                THREE ANOMALIES / INITIAL FINDINGS
+                {t("header.anomalies.heading")}
               </p>
 
               <div className="space-y-5">
                 <div>
                   <p className="text-xs font-semibold tracking-wide text-[#D5DED5]">
-                    01. GHOST CALLSIGN
+                    {t("header.anomalies.ghostCallsign.title")}
                   </p>
                   <p className="mt-2 text-xs leading-7 text-[#89968A]">
-                    The transmission uses a station name that is not
-                    registered and does not match any known Indian or
-                    Pakistani military or civilian callsign.
+                    {t("header.anomalies.ghostCallsign.description")}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-xs font-semibold tracking-wide text-[#D5DED5]">
-                    02. IMPOSSIBLE TIMESTAMP
+                    {t("header.anomalies.impossibleTimestamp.title")}
                   </p>
                   <p className="mt-2 text-xs leading-7 text-[#89968A]">
-                    The file details and signal logs show that the
-                    message was sent fourteen months in the future.
-                    However, the signal pattern matches the ionospheric
-                    weather over the Indus Basin tonight.
+                    {t("header.anomalies.impossibleTimestamp.description")}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-xs font-semibold tracking-wide text-[#D5DED5]">
-                    03. PHANTOM SECTOR
+                    {t("header.anomalies.phantomSector.title")}
                   </p>
                   <p className="mt-2 text-xs leading-7 text-[#89968A]">
-                    The voice repeatedly mentions a grid code called
-                    <span className="text-[#B89559]"> Sector 19-B, Kalar Nullah</span>.
-                    It describes a ridge and a dry riverbed, but neither
-                    appears on any known survey map or satellite image.
+                    {t("header.anomalies.phantomSector.description.before")}{" "}
+                    <span className="text-[#B89559]">
+                      {t("header.anomalies.phantomSector.description.reference")}
+                    </span>
+                    {t("header.anomalies.phantomSector.description.after")}
                   </p>
                 </div>
               </div>
             </div>
 
-            <p>
-              You begin checking the logs, comparing border
-              communications, and following the signal&apos;s path
-              across the frontier. Three days later, your contact at
-              the listening post suddenly stops responding. One by
-              one, your own relay stations go offline.
-            </p>
+            <p>{t("header.story.paragraph4")}</p>
 
-            <p>
-              Then, a locked folder appears on your computer. It
-              contains pieces of data recovered from your last session.
-            </p>
+            <p>{t("header.story.paragraph5")}</p>
 
             <div className="border border-[#86B98A]/20 bg-[#86B98A]/3 p-5 sm:p-6">
               <p className="text-[10px] tracking-[0.25em] text-[#86B98A]">
-                YOUR MISSION
+                {t("header.mission.heading")}
               </p>
               <p className="mt-3 text-sm leading-8 text-[#D5DED5]">
-                Find out who sent the signal, locate the mysterious
-                coordinates, and discover what is really happening
-                behind the strange radio transmissions near the border.
+                {t("header.mission.description")}
               </p>
             </div>
           </div>
 
           <div className="mt-10 grid grid-cols-2 gap-4 border-y border-[#86B98A]/10 py-6 sm:grid-cols-4">
             {[
-              ["CASE STATUS", "UNDER INVESTIGATION"],
-              ["TOTAL STAGES", "06"],
-              ["UNLOCKED", `${String(unlockedCount).padStart(2, "0")} / 06`],
-              ["CLASSIFICATION", "TOP SECRET"],
+              [
+                t("header.statistics.caseStatus.label"),
+                t("header.statistics.caseStatus.value"),
+              ],
+              [
+                t("header.statistics.totalStages.label"),
+                t("header.statistics.totalStages.value"),
+              ],
+              [
+                t("header.statistics.unlocked.label"),
+                t("header.statistics.unlocked.value", {
+                  count: String(unlockedCount).padStart(2, "0"),
+                }),
+              ],
+              [
+                t("header.statistics.classification.label"),
+                t("header.statistics.classification.value"),
+              ],
             ].map(([label, value]) => (
               <div key={label}>
                 <p className="text-[9px] tracking-[0.2em] text-[#69766C]">
@@ -197,19 +188,19 @@ export default function SignalAcrossTheIndusPage() {
         <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <p className="mb-3 text-[10px] tracking-[0.3em] text-[#86B98A]">
-              INVESTIGATION / PROGRESSION
+              {t("stages.eyebrow")}
             </p>
             <h2 className="text-2xl font-semibold tracking-wide">
-              Investigation stages
+              {t("stages.heading")}
             </h2>
             <p className="mt-2 text-sm text-[#69766C]">
-              Complete each stage to gain access to the next.
+              {t("stages.description")}
             </p>
           </div>
 
           <div className="w-full sm:w-56">
             <div className="mb-2 flex justify-between text-[10px] tracking-widest">
-              <span className="text-[#69766C]">CASE PROGRESS</span>
+              <span className="text-[#69766C]">{t("stages.progress")}</span>
               <span className="text-[#86B98A]">{progress}%</span>
             </div>
             <div className="h-1 overflow-hidden bg-[#101411]">
@@ -238,10 +229,11 @@ export default function SignalAcrossTheIndusPage() {
                   window.location.href =
                     `/investigation/signal-across-the-indus/stage/${stage.id}`;
                 }}
-                className={`group flex w-full items-center gap-5 border p-5 text-left transition ${unlocked
+                className={`group flex w-full items-center gap-5 border p-5 text-left transition ${
+                  unlocked
                     ? "border-[#86B98A]/20 bg-[#0C100D] hover:border-[#86B98A]/50"
                     : "cursor-not-allowed border-[#86B98A]/5 bg-[#0A0D0B] opacity-60 hover:border-[#B89559]/30"
-                  }`}
+                }`}
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#86B98A]/15 text-sm text-[#86B98A]">
                   {isCompleted ? (
@@ -256,25 +248,27 @@ export default function SignalAcrossTheIndusPage() {
                 <div className="min-w-0 flex-1">
                   <div className="mb-2 flex flex-wrap items-center gap-3">
                     <span className="text-[9px] tracking-[0.2em] text-[#B89559]">
-                      {stage.type}
+                      {t(`stages.items.${stage.key}.type`)}
                     </span>
                     {isCompleted && (
                       <span className="text-[9px] tracking-widest text-[#86B98A]">
-                        COMPLETED
+                        {t("stages.completed")}
                       </span>
                     )}
                   </div>
 
                   <h3 className="truncate text-sm font-medium tracking-wide">
-                    {stage.title}
+                    {t(`stages.items.${stage.key}.title`)}
                   </h3>
                   <p className="mt-1 text-xs text-[#69766C]">
-                    {stage.subtitle}
+                    {t(`stages.items.${stage.key}.subtitle`)}
                   </p>
                 </div>
 
                 <div className="hidden text-[9px] tracking-widest text-[#69766C] sm:block">
-                  {unlocked ? "ACCESS GRANTED" : "ACCESS RESTRICTED"}
+                  {unlocked
+                    ? t("stages.accessGranted")
+                    : t("stages.accessRestricted")}
                 </div>
 
                 {unlocked ? (
@@ -301,7 +295,7 @@ export default function SignalAcrossTheIndusPage() {
             <button
               onClick={() => setLockedStage(null)}
               className="absolute right-5 top-5 text-[#69766C] hover:text-white"
-              aria-label="Close"
+              aria-label={t("lockedModal.close")}
             >
               <X size={18} />
             </button>
@@ -311,29 +305,31 @@ export default function SignalAcrossTheIndusPage() {
             </div>
 
             <p className="text-[10px] tracking-[0.3em] text-[#B89559]">
-              SECURITY CLEARANCE / DENIED
+              {t("lockedModal.clearance")}
             </p>
 
             <h3 className="mt-3 text-xl font-semibold tracking-wide">
-              Restricted access.
+              {t("lockedModal.heading")}
             </h3>
 
             <p className="mt-4 text-sm leading-7 text-[#89968A]">
-              Stage 0{lockedStage} is currently locked. You must complete
-              Stage 0{lockedStage - 1} before this file can be accessed.
+              {t("lockedModal.description", {
+                stage: lockedStage,
+                previousStage: lockedStage - 1,
+              })}
             </p>
 
             <div className="mt-6 border border-[#86B98A]/10 bg-[#080A09] p-4">
               <div className="flex items-center gap-2 text-[10px] tracking-widest text-[#69766C]">
                 <Terminal size={13} />
-                SYSTEM MESSAGE
+                {t("lockedModal.systemMessage")}
               </div>
               <p className="mt-3 font-mono text-xs leading-6 text-[#86B98A]">
-                ACCESS DENIED
+                {t("lockedModal.terminal.line1")}
                 <br />
-                PREVIOUS STAGE INCOMPLETE
+                {t("lockedModal.terminal.line2")}
                 <br />
-                COMPLETE REQUIRED OBJECTIVES TO PROCEED.
+                {t("lockedModal.terminal.line3")}
               </p>
             </div>
 
@@ -341,7 +337,7 @@ export default function SignalAcrossTheIndusPage() {
               onClick={() => setLockedStage(null)}
               className="mt-6 w-full border border-[#86B98A]/30 bg-[#86B98A]/5 px-5 py-3 text-[10px] tracking-[0.2em] text-[#86B98A] transition hover:bg-[#86B98A]/10"
             >
-              ACKNOWLEDGE
+              {t("lockedModal.acknowledge")}
             </button>
           </div>
         </div>
